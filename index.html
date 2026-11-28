@@ -2194,7 +2194,7 @@ body.retro-mode #global-progress-percent {
     box-shadow:
 
         inset 0 0 0 2px #FFD34D,
-        0 0 10px rgba(255, 211, 77, 0.5);
+        0 0 10px rgba(255, 211, 77, 0.6);
     z-index: 3;
 }
 
@@ -10949,6 +10949,202 @@ body.season-7-5 .variant-segment[data-variant="gold"] {
     box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
     pointer-events: none;
     z-index: 10;
+}
+
+/* =====================================================
+   FIX: BORDO MASTERED MARCATO SU TUTTI GLI ORO
+   ===================================================== */
+
+/* Bordo doppio: linea nera interna + linea gialla neon esterna */
+.variant-segment.gold.mastered,
+.variant-segment[data-variant="gold"].mastered {
+    box-shadow: 
+        inset 0 0 0 2px #000000, /* 1. Bordo nero per staccare */
+        inset 0 0 0 4px #FFEA00, /* 2. Bordo giallo neon brillante */
+        0 0 12px rgba(255, 234, 0, 0.8) !important; /* Bagliore esterno */
+    z-index: 5;
+}
+
+/* Stato Hover: mantiene il doppio bordo e si ingrandisce */
+.variant-segment.gold.mastered:hover,
+.variant-segment[data-variant="gold"].mastered:hover,
+.grid-card .variant-segment.gold.mastered:hover {
+    box-shadow: 
+        inset 0 0 0 2px #000000,
+        inset 0 0 0 4px #FFEA00,
+        0 6px 14px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(255, 234, 0, 1) !important;
+}
+
+/* =====================================================
+   FIX: BORDO MASTERED SPECIFICO PER LA STAGIONE 5 (Liquid Gold)
+   ===================================================== */
+
+/* Bordo marcato per l'oro della Stagione 5 */
+body.season-7-5 .variant-segment.gold.mastered,
+body.season-7-5 [data-variant="gold"].variant-segment.mastered {
+    box-shadow: 
+        inset 0 0 0 2px #000000, /* Linea nera interna */
+        inset 0 0 0 4px #FFEA00, /* Linea giallo neon */
+        0 0 15px rgba(255, 234, 0, 1) !important; /* Bagliore forte */
+    z-index: 5;
+}
+
+/* Hover per l'oro della Stagione 5 */
+body.season-7-5 .variant-segment.gold.mastered:hover,
+body.season-7-5 [data-variant="gold"].variant-segment.mastered:hover,
+body.season-7-5 .grid-card .variant-segment.gold.mastered:hover {
+    box-shadow: 
+        inset 0 0 0 2px #000000,
+        inset 0 0 0 4px #FFEA00,
+        0 6px 14px rgba(0, 0, 0, 0.6),
+        0 0 25px rgba(255, 234, 0, 1) !important;
+}
+
+/* =====================================================
+   FIX: BORDO MASTERED PER LE VARIANTI CHE LO NASCONDEVANO
+   (Holofoil, Gummy, Cube, Gem, Loot Hacker)
+   ===================================================== */
+
+.variant-segment.holo.mastered,
+.variant-segment.hacker.mastered,
+.variant-segment.gummy.mastered,
+.variant-segment.cube.mastered,
+.variant-segment.gem.mastered,
+.variant-segment[data-variant="holo"].mastered,
+.variant-segment[data-variant="hacker"].mastered,
+.variant-segment[data-variant="gummy"].mastered,
+.variant-segment[data-variant="cube"].mastered,
+.variant-segment[data-variant="gem"].mastered {
+    /* Forza il bordo giallo e il bagliore, mantenendo l'effetto */
+    box-shadow: 
+        inset 0 0 0 2px #FFD34D, 
+        0 0 10px rgba(255, 211, 77, 0.6) !important;
+    z-index: 3;
+}
+
+/* Hover: mantiene il bordo giallo quando ci passi sopra */
+.variant-segment.holo.mastered:hover,
+.variant-segment.hacker.mastered:hover,
+.variant-segment.gummy.mastered:hover,
+.variant-segment.cube.mastered:hover,
+.variant-segment.gem.mastered:hover,
+.variant-segment[data-variant="holo"].mastered:hover,
+.variant-segment[data-variant="hacker"].mastered:hover,
+.variant-segment[data-variant="gummy"].mastered:hover,
+.variant-segment[data-variant="cube"].mastered:hover,
+.variant-segment[data-variant="gem"].mastered:hover {
+    box-shadow: 
+        inset 0 0 0 2px #FFD34D, 
+        0 0 22px rgba(255, 211, 77, 0.9) !important;
+}
+
+/* =====================================================
+   FIX DEFINITIVO: BORDO MASTERED SU GUMMY, HOLO, ECC.
+   ===================================================== */
+
+/* 1. STATO NORMALE: Bordo giallo quando è Masterato */
+.variant-segment.gummy.mastered,
+.variant-segment[data-variant="gummy"].mastered,
+.variant-segment.holo.mastered,
+.variant-segment[data-variant="holo"].mastered,
+.variant-segment.hacker.mastered,
+.variant-segment[data-variant="hacker"].mastered,
+.variant-segment.cube.mastered,
+.variant-segment[data-variant="cube"].mastered,
+.variant-segment.gem.mastered,
+.variant-segment[data-variant="gem"].mastered {
+    box-shadow: 
+        inset 0 0 0 2px #FFD34D, 
+        0 0 10px rgba(255, 211, 77, 0.6) !important;
+    z-index: 5 !important;
+}
+
+/* 2. STATO HOVER (Locker View): Mantiene il bordo giallo quando passi il mouse */
+.variant-segment.gummy.mastered:hover,
+.variant-segment[data-variant="gummy"].mastered:hover,
+.variant-segment.holo.mastered:hover,
+.variant-segment[data-variant="holo"].mastered:hover,
+.variant-segment.hacker.mastered:hover,
+.variant-segment[data-variant="hacker"].mastered:hover,
+.variant-segment.cube.mastered:hover,
+.variant-segment[data-variant="cube"].mastered:hover,
+.variant-segment.gem.mastered:hover,
+.variant-segment[data-variant="gem"].mastered:hover {
+    box-shadow: 
+        inset 0 0 0 2px #FFD34D, 
+        0 6px 14px rgba(0, 0, 0, 0.5),
+        0 0 22px rgba(255, 211, 77, 0.85) !important;
+}
+
+/* 3. STATO HOVER (Grid View): Per la griglia degli sprite */
+.grid-card .variant-segment.gummy.mastered:hover,
+.grid-card .variant-segment.holo.mastered:hover,
+.grid-card .variant-segment.hacker.mastered:hover,
+.grid-card .variant-segment.cube.mastered:hover,
+.grid-card .variant-segment.gem.mastered:hover {
+    box-shadow: 
+        inset 0 0 0 2px #FFD34D, 
+        0 0 22px rgba(255, 211, 77, 0.9) !important;
+}
+
+/* =====================================================
+   FIX DEFINITIVO: BORDO GIALLO PER TUTTE LE MASTERATE
+   ===================================================== */
+
+/* Forza il bordo giallo su qualsiasi variante abbia la classe .mastered */
+body .variant-segment.mastered,
+body [class*="variant-segment"].mastered {
+    box-shadow: 
+        inset 0 0 0 2px #FFD34D, 
+        0 0 10px rgba(255, 211, 77, 0.6) !important;
+    z-index: 5 !important;
+}
+
+/* Forza il bordo giallo in hover (quando passi il mouse) */
+body .variant-segment.mastered:hover,
+body [class*="variant-segment"].mastered:hover {
+    box-shadow: 
+        inset 0 0 0 2px #FFD34D, 
+        0 6px 14px rgba(0, 0, 0, 0.5), 
+        0 0 22px rgba(255, 211, 77, 0.85) !important;
+}
+
+/* Per la vista Grid */
+body .grid-card .variant-segment.mastered:hover {
+    box-shadow: 
+        inset 0 0 0 2px #FFD34D, 
+        0 0 22px rgba(255, 211, 77, 0.9) !important;
+}
+
+/* =====================================================
+   UNIFORMA IL BORDO DORATO SU TUTTE LE TACCHETTE (GRID)
+   ===================================================== */
+
+/* Effetto Hover (quando passi il mouse sopra) per renderlo ancora più luminoso */
+.grid-card .variant-segment.mastered:hover,
+.variant-segment.mastered:hover {
+    box-shadow: 
+        inset 0 0 0 1.5px #FFD34D, 
+        0 0 12px rgba(255, 211, 77, 1) !important;
+}
+
+/* =====================================================
+   FIX HOVER: BORDO NERO SULL'ORO (GRID VIEW) - STAGIONI 3 e 4
+   ===================================================== */
+
+body.season-7-3 .grid-card .variant-segment.gold.mastered:hover,
+body.season-7-3 .grid-card [data-variant="gold"].variant-segment.mastered:hover,
+body.season-7-4 .grid-card .variant-segment.gold.mastered:hover,
+body.season-7-4 .grid-card [data-variant="gold"].variant-segment.mastered:hover {
+    /* Mantiene il doppio bordo (nero + giallo) e aggiunge il bagliore dell'hover */
+    box-shadow: 
+        inset 0 0 0 2px #000000, /* Bordo nero */
+        inset 0 0 0 4px #FFEA00, /* Bordo giallo */
+        0 0 22px rgba(255, 234, 0, 1) !important; /* Bagliore luminoso */
+        
+    /* Mantiene l'effetto di espansione della Grid View */
+    transform: scale(1.15, 1.45) !important;
 }
 
 </style>
