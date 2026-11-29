@@ -31347,7 +31347,7 @@ function toggleRetroMode() {
 
   const currentLvl = parseInt(document.getElementById('level-slider')?.value, 10) || 1;
      updateSliderFill(currentLvl);
-  const imgs = document.querySelectorAll('img:not(.no-retro)');
+  const imgs = document.querySelectorAll('img:not(.no-retro):not(.site-logo)');
   imgs.forEach(img => {
     if (retroModeActive) {
       if (!img.dataset.origSrc) img.dataset.origSrc = img.src;
