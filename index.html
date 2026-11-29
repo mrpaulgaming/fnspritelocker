@@ -12,6 +12,7 @@
 <link rel="preload" as="image" href="assets/ui/background-all.png" fetchpriority="high">
 <link rel="preload" as="image" href="assets/ui/background-c7s3.png" fetchpriority="high">
 <link rel="preload" as="image" href="assets/ui/background-c7s4.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/ui/background-c8s1.png" fetchpriority="high">
 <link rel="preload" as="image" href="assets/ui/fortnitemares-bg.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -56,6 +57,14 @@ body.season-7-5 {
   --season-accent-2:#005A8E;
   --season-glow:    rgba(0, 212, 255, 0.30);
   --season-bg-soft: rgba(0, 212, 255, 0.07);
+}
+
+/* Chapter 8 S1 - Emerald */
+body.season-8-1 {
+  --season-accent:  #10B981;
+  --season-accent-2:#047857;
+  --season-glow:    rgba(16, 185, 129, 0.30);
+  --season-bg-soft: rgba(16, 185, 129, 0.07);
 }
 
 body.season-6-1 {
@@ -2194,7 +2203,7 @@ body.retro-mode #global-progress-percent {
     box-shadow:
 
         inset 0 0 0 2px #FFD34D,
-        0 0 10px rgba(255, 211, 77, 0.6);
+        0 0 10px rgba(255, 211, 77, 0.5);
     z-index: 3;
 }
 
@@ -10912,241 +10921,6 @@ body.season-7-5 .variant-segment[data-variant="gold"] {
     transform: translateY(-3px) scale(1.05);
 }
 
-/* =====================================================
-   OGGETTI REPLAY (Ispirato al Tick Oro della Season 5)
-   ===================================================== */
-
-/* Bordo azzurro della card */
-.treasure-item-card.checked.checked-replay {
-    border: 2px solid #00D4FF !important;
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2) !important;
-}
-
-/* Cronometro azzurro in alto a destra (stessa logica del tick oro) */
-.treasure-item-card.checked.checked-replay::after {
-    content: '⏱️'; /* Cronometro invece della spunta ✓ */
-    position: absolute;
-    
-    /* Posizione: usa -8px o -12px per farlo sporgere fuori dalla card come nell'immagine */
-    top: -8px; 
-    right: -8px; 
-    
-    width: 24px;  /* Leggermente più grande per far entrare il cronometro */
-    height: 24px;
-    border-radius: 50%;
-    
-    /* Gradiente Azzurro (come quello oro, ma in azzurro) */
-    background: linear-gradient(135deg, #00D4FF, #0099CC);
-    color: #04121a; /* Colore scuro per l'emoji */
-    font-size: 12px;
-    font-weight: 900;
-    
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    /* Bagliore azzurro (identico all'oro, ma azzurro) */
-    box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
-    pointer-events: none;
-    z-index: 10;
-}
-
-/* =====================================================
-   FIX: BORDO MASTERED MARCATO SU TUTTI GLI ORO
-   ===================================================== */
-
-/* Bordo doppio: linea nera interna + linea gialla neon esterna */
-.variant-segment.gold.mastered,
-.variant-segment[data-variant="gold"].mastered {
-    box-shadow: 
-        inset 0 0 0 2px #000000, /* 1. Bordo nero per staccare */
-        inset 0 0 0 4px #FFEA00, /* 2. Bordo giallo neon brillante */
-        0 0 12px rgba(255, 234, 0, 0.8) !important; /* Bagliore esterno */
-    z-index: 5;
-}
-
-/* Stato Hover: mantiene il doppio bordo e si ingrandisce */
-.variant-segment.gold.mastered:hover,
-.variant-segment[data-variant="gold"].mastered:hover,
-.grid-card .variant-segment.gold.mastered:hover {
-    box-shadow: 
-        inset 0 0 0 2px #000000,
-        inset 0 0 0 4px #FFEA00,
-        0 6px 14px rgba(0, 0, 0, 0.6),
-        0 0 20px rgba(255, 234, 0, 1) !important;
-}
-
-/* =====================================================
-   FIX: BORDO MASTERED SPECIFICO PER LA STAGIONE 5 (Liquid Gold)
-   ===================================================== */
-
-/* Bordo marcato per l'oro della Stagione 5 */
-body.season-7-5 .variant-segment.gold.mastered,
-body.season-7-5 [data-variant="gold"].variant-segment.mastered {
-    box-shadow: 
-        inset 0 0 0 2px #000000, /* Linea nera interna */
-        inset 0 0 0 4px #FFEA00, /* Linea giallo neon */
-        0 0 15px rgba(255, 234, 0, 1) !important; /* Bagliore forte */
-    z-index: 5;
-}
-
-/* Hover per l'oro della Stagione 5 */
-body.season-7-5 .variant-segment.gold.mastered:hover,
-body.season-7-5 [data-variant="gold"].variant-segment.mastered:hover,
-body.season-7-5 .grid-card .variant-segment.gold.mastered:hover {
-    box-shadow: 
-        inset 0 0 0 2px #000000,
-        inset 0 0 0 4px #FFEA00,
-        0 6px 14px rgba(0, 0, 0, 0.6),
-        0 0 25px rgba(255, 234, 0, 1) !important;
-}
-
-/* =====================================================
-   FIX: BORDO MASTERED PER LE VARIANTI CHE LO NASCONDEVANO
-   (Holofoil, Gummy, Cube, Gem, Loot Hacker)
-   ===================================================== */
-
-.variant-segment.holo.mastered,
-.variant-segment.hacker.mastered,
-.variant-segment.gummy.mastered,
-.variant-segment.cube.mastered,
-.variant-segment.gem.mastered,
-.variant-segment[data-variant="holo"].mastered,
-.variant-segment[data-variant="hacker"].mastered,
-.variant-segment[data-variant="gummy"].mastered,
-.variant-segment[data-variant="cube"].mastered,
-.variant-segment[data-variant="gem"].mastered {
-    /* Forza il bordo giallo e il bagliore, mantenendo l'effetto */
-    box-shadow: 
-        inset 0 0 0 2px #FFD34D, 
-        0 0 10px rgba(255, 211, 77, 0.6) !important;
-    z-index: 3;
-}
-
-/* Hover: mantiene il bordo giallo quando ci passi sopra */
-.variant-segment.holo.mastered:hover,
-.variant-segment.hacker.mastered:hover,
-.variant-segment.gummy.mastered:hover,
-.variant-segment.cube.mastered:hover,
-.variant-segment.gem.mastered:hover,
-.variant-segment[data-variant="holo"].mastered:hover,
-.variant-segment[data-variant="hacker"].mastered:hover,
-.variant-segment[data-variant="gummy"].mastered:hover,
-.variant-segment[data-variant="cube"].mastered:hover,
-.variant-segment[data-variant="gem"].mastered:hover {
-    box-shadow: 
-        inset 0 0 0 2px #FFD34D, 
-        0 0 22px rgba(255, 211, 77, 0.9) !important;
-}
-
-/* =====================================================
-   FIX DEFINITIVO: BORDO MASTERED SU GUMMY, HOLO, ECC.
-   ===================================================== */
-
-/* 1. STATO NORMALE: Bordo giallo quando è Masterato */
-.variant-segment.gummy.mastered,
-.variant-segment[data-variant="gummy"].mastered,
-.variant-segment.holo.mastered,
-.variant-segment[data-variant="holo"].mastered,
-.variant-segment.hacker.mastered,
-.variant-segment[data-variant="hacker"].mastered,
-.variant-segment.cube.mastered,
-.variant-segment[data-variant="cube"].mastered,
-.variant-segment.gem.mastered,
-.variant-segment[data-variant="gem"].mastered {
-    box-shadow: 
-        inset 0 0 0 2px #FFD34D, 
-        0 0 10px rgba(255, 211, 77, 0.6) !important;
-    z-index: 5 !important;
-}
-
-/* 2. STATO HOVER (Locker View): Mantiene il bordo giallo quando passi il mouse */
-.variant-segment.gummy.mastered:hover,
-.variant-segment[data-variant="gummy"].mastered:hover,
-.variant-segment.holo.mastered:hover,
-.variant-segment[data-variant="holo"].mastered:hover,
-.variant-segment.hacker.mastered:hover,
-.variant-segment[data-variant="hacker"].mastered:hover,
-.variant-segment.cube.mastered:hover,
-.variant-segment[data-variant="cube"].mastered:hover,
-.variant-segment.gem.mastered:hover,
-.variant-segment[data-variant="gem"].mastered:hover {
-    box-shadow: 
-        inset 0 0 0 2px #FFD34D, 
-        0 6px 14px rgba(0, 0, 0, 0.5),
-        0 0 22px rgba(255, 211, 77, 0.85) !important;
-}
-
-/* 3. STATO HOVER (Grid View): Per la griglia degli sprite */
-.grid-card .variant-segment.gummy.mastered:hover,
-.grid-card .variant-segment.holo.mastered:hover,
-.grid-card .variant-segment.hacker.mastered:hover,
-.grid-card .variant-segment.cube.mastered:hover,
-.grid-card .variant-segment.gem.mastered:hover {
-    box-shadow: 
-        inset 0 0 0 2px #FFD34D, 
-        0 0 22px rgba(255, 211, 77, 0.9) !important;
-}
-
-/* =====================================================
-   FIX DEFINITIVO: BORDO GIALLO PER TUTTE LE MASTERATE
-   ===================================================== */
-
-/* Forza il bordo giallo su qualsiasi variante abbia la classe .mastered */
-body .variant-segment.mastered,
-body [class*="variant-segment"].mastered {
-    box-shadow: 
-        inset 0 0 0 2px #FFD34D, 
-        0 0 10px rgba(255, 211, 77, 0.6) !important;
-    z-index: 5 !important;
-}
-
-/* Forza il bordo giallo in hover (quando passi il mouse) */
-body .variant-segment.mastered:hover,
-body [class*="variant-segment"].mastered:hover {
-    box-shadow: 
-        inset 0 0 0 2px #FFD34D, 
-        0 6px 14px rgba(0, 0, 0, 0.5), 
-        0 0 22px rgba(255, 211, 77, 0.85) !important;
-}
-
-/* Per la vista Grid */
-body .grid-card .variant-segment.mastered:hover {
-    box-shadow: 
-        inset 0 0 0 2px #FFD34D, 
-        0 0 22px rgba(255, 211, 77, 0.9) !important;
-}
-
-/* =====================================================
-   UNIFORMA IL BORDO DORATO SU TUTTE LE TACCHETTE (GRID)
-   ===================================================== */
-
-/* Effetto Hover (quando passi il mouse sopra) per renderlo ancora più luminoso */
-.grid-card .variant-segment.mastered:hover,
-.variant-segment.mastered:hover {
-    box-shadow: 
-        inset 0 0 0 1.5px #FFD34D, 
-        0 0 12px rgba(255, 211, 77, 1) !important;
-}
-
-/* =====================================================
-   FIX HOVER: BORDO NERO SULL'ORO (GRID VIEW) - STAGIONI 3 e 4
-   ===================================================== */
-
-body.season-7-3 .grid-card .variant-segment.gold.mastered:hover,
-body.season-7-3 .grid-card [data-variant="gold"].variant-segment.mastered:hover,
-body.season-7-4 .grid-card .variant-segment.gold.mastered:hover,
-body.season-7-4 .grid-card [data-variant="gold"].variant-segment.mastered:hover {
-    /* Mantiene il doppio bordo (nero + giallo) e aggiunge il bagliore dell'hover */
-    box-shadow: 
-        inset 0 0 0 2px #000000, /* Bordo nero */
-        inset 0 0 0 4px #FFEA00, /* Bordo giallo */
-        0 0 22px rgba(255, 234, 0, 1) !important; /* Bagliore luminoso */
-        
-    /* Mantiene l'effetto di espansione della Grid View */
-    transform: scale(1.15, 1.45) !important;
-}
-
 </style>
 </head>
 <style>
@@ -11856,7 +11630,6 @@ body.retro-mode select option {
     background: #000800 !important;
     color: #33ff33 !important;
 }
-
 </style>
 <body>
 <div id="bg-layer-a" class="bg-layer" aria-hidden="true"></div>
@@ -12149,11 +11922,8 @@ body.retro-mode select option {
    		  <button id="map-toggle-season6-3" class="btn-adaptive ghost map-season-btn" data-season="6-3" data-i18n="map_season_6_3">C6S3 · Super</button>
 		  <button id="map-toggle-season3"   class="btn-adaptive ghost map-season-btn" data-season="7-3" data-i18n="map_season_7_3">C7S3 · Runners</button>
 		  <button id="map-toggle-season4"   class="btn-adaptive ghost map-season-btn" data-season="7-4" data-i18n="map_season_7_4">C7S4 · Override</button>
-
-		  <button id="map-toggle-season5" class="btn-adaptive ghost map-season-btn"
-
-        data-season="7-5" data-i18n="map_season_7_5">C7S5 · Treasure Hunters</button>
-
+		  <button id="map-toggle-season5" class="btn-adaptive ghost map-season-btn" data-season="7-5" data-i18n="map_season_7_5">C7S5 · Treasure Hunters</button>
+		  <button id="map-toggle-season8-1" class="btn-adaptive ghost map-season-btn" data-season="8-1" data-i18n="map_season_8_1">C8S1 · Emerald</button>
 	  </div>
 
       <!-- PULSANTI ZOOM -->
@@ -13421,7 +13191,8 @@ body.retro-mode select option {
 			  <option value="6-3" data-i18n="season_6_3">C6S3 - Super</option>
 			  <option value="7-3" data-i18n="season_7_3">C7S3 - Runners</option>
 			  <option value="7-4" data-i18n="season_7_4">C7S4 - Override</option>
-                          <option value="7-5" data-i18n="season_7_5">C7S5 - Treasure Hunters</option>
+              <option value="7-5" data-i18n="season_7_5">C7S5 - Treasure Hunters</option>
+			  <option value="8-1" data-i18n="season_8_1" disabled>C8S1 - Emerald (COMING SOON)</option>
 			</select>
 			<select id="filter-rarity" class="filter-select">
 			  <option value="all" data-i18n="filter_all_rarities">All rarities</option>
@@ -13811,6 +13582,7 @@ body.retro-mode select option {
     'assets/ui/background-c7s3.png',
     'assets/ui/background-c7s4.png',
     'assets/ui/background-c7s5.png',
+	'assets/ui/background-c8s1.png',
   ];
   backgrounds.forEach(src => {
     const img = new Image();
@@ -16275,21 +16047,6 @@ const SPRITES = [
   levelUp: "📦 Chests | 💀 Eliminations",
   prices: { basic: 2000, fortune: 2400, cursed: 2400 }
 },
-	
-{
-  id: "miku_teto", 
-  name: "Miku & Teto", 
-  season: "7-5",
-  passive: "Passive ability coming soon.",
-  variants: ["basic"],
-  unreleasedVariants: [],
-  rarity: "rare",
-  unreleased: true,
-  spawn: { basic: "0%" },
-  obtain: { basic: "code" },
-  levelUp: "📦 Chests | 💀 Eliminations",
-  prices: { basic: 100 }
-},
 
 {
     id: "oscar",
@@ -16762,6 +16519,37 @@ const ACHIEVEMENTS = [
 },
 
 {
+  id: 'collector_s8_1',
+  icon: 'assets/ui/collector_s8s1.png',
+  check: (state) => {
+    const sprites = SPRITES.filter(
+      s => s.season === "8-1" && !s.unreleased && !s.legacy
+    );
+
+    if (sprites.length === 0) return false;
+
+    return sprites.every(s => {
+      const released = getReleasedVariants(s);
+      return released.some(v => state[s.id].variants[v]);
+    });
+  }
+},
+
+{
+  id: 'master_s8_1',
+  icon: 'assets/ui/master_s8s1.png',
+  check: (state) => {
+    const sprites = SPRITES.filter(
+      s => s.season === "8-1" && !s.unreleased && !s.legacy
+    );
+
+    if (sprites.length === 0) return false;
+
+    return sprites.every(s => isSpriteMastered(s, state));
+  }
+},
+
+{
   id: 'fortune_collector',
   icon: 'assets/ui/fortune-relic-chest.png',
   check: (state) => {
@@ -17225,17 +17013,15 @@ const SPRITE_NAME_TRANSLATIONS = {
 		"The Deer": "Cervo",
 		"Vampire": "Vampiro",
 		"Obsession": "Salice dei desideri",
-		"Spirit": "Spirito",
-		"Miku & Teto": "Miku & Teto",
 		"Halfpeel'd": "Sbucciato A Metà",
-"Wayfinder": "PuntaPista",
-"Sweet Dreams": "Dolci Sogni",
-"Kelper": "Alga",
-"Exmarks": "Contrassegni",
-"Lil' Squibbly": "Mini Squibbly",
-"Transponder Snail": "Lumacofono",
-"Plundarrgh": "Saccheggiarr",
-"Squiplash": "Tentacolpo",
+		"Wayfinder": "PuntaPista",
+		"Sweet Dreams": "Dolci Sogni",
+		"Kelper": "Alga",
+		"Exmarks": "Contrassegni",
+		"Lil' Squibbly": "Mini Squibbly",
+		"Transponder Snail": "Lumacofono",
+		"Plundarrgh": "Saccheggiarr",
+		"Squiplash": "Tentacolpo",
     },
 
     en: {
@@ -17286,9 +17072,6 @@ const SPRITE_NAME_TRANSLATIONS = {
 		"The Deer": "The Deer",
 		"Vampire": "Vampire",
 		"Obsession": "One Wish Willow",
-		"Spirit": "Spirit",
-		"Miku & Teto": "Miku & Teto",
-		"Pirate Cat": "Pirate Cat",
     },
 
     es: {
@@ -17345,16 +17128,14 @@ const SPRITE_NAME_TRANSLATIONS = {
 		"The Deer": "El Ciervo",
 		"Vampire": "Vampiro",
 		"Obsession": "One Wish Willow",
-		"Spirit": "Spirit",
-		"Miku & Teto": "Miku & Teto",
 		"Halfpeel'd": "Medio Pelado",
-"Re-Pete": "Repite",
-"Barry O'Fish": "Barry O'Fish",
-"Wayfinder": "Rastreador",
-"Sweet Dreams": "Dulces Sueños",
-"Lil' Squibbly": "Pequeño Squibbly",
-"Lil' Flacko": "Pequeño Flacko",
-"Transponder Snail": "Caracol Transmisor",
+		"Re-Pete": "Repite",
+		"Barry O'Fish": "Barry O'Fish",
+		"Wayfinder": "Rastreador",
+		"Sweet Dreams": "Dulces Sueños",
+		"Lil' Squibbly": "Pequeño Squibbly",
+		"Lil' Flacko": "Pequeño Flacko",
+		"Transponder Snail": "Caracol Transmisor",
     },
 
     fr: {
@@ -17411,15 +17192,13 @@ const SPRITE_NAME_TRANSLATIONS = {
 		"The Deer": "Le Cerf",
 		"Vampire": "Vampire",
 		"Obsession": "One Wish Willow",
-		"Spirit": "Spirit",
-		"Miku & Teto": "Miku & Teto",
 		"Halfpeel'd": "À Moitié Pelé",
-"Re-Pete": "Répète",
-"Wayfinder": "Pisteur",
-"Sweet Dreams": "Doux Rêves",
-"Lil' Squibbly": "Petit Squibbly",
-"Lil' Flacko": "Petit Flacko",
-"Transponder Snail": "Escargot Transpondeur",
+		"Re-Pete": "Répète",
+		"Wayfinder": "Pisteur",
+		"Sweet Dreams": "Doux Rêves",
+		"Lil' Squibbly": "Petit Squibbly",
+		"Lil' Flacko": "Petit Flacko",
+		"Transponder Snail": "Escargot Transpondeur",
     }
 };
 
@@ -17491,14 +17270,15 @@ const SEASON_CONFIG = {
   "6-3": { label: 'Super',    color: '#FFB84D', bg: '#FFAE2E', textColor: '#FFFFFF' },
   "7-3": { label: 'Runners',  color: '#FF6B35', bg: '#E05A2A', textColor: '#FFFFFF' },
   "7-4": { label: 'Override', color: '#A855F7', bg: '#7C3AED', textColor: '#FFFFFF' },
-  "7-5":     {   label: 'Treasure Hunters', color: '#00D4FF', bg: '#005A8E', textColor: '#FFFFFF'    },
+  "7-5": { label: 'Treasure Hunters', color: '#00D4FF', bg: '#005A8E', textColor: '#FFFFFF'    },
+  "8-1": { label: 'Emerald', color: '#10B981', bg: '#047857', textColor: '#FFFFFF' },
 };
 
 const SEASON_ABBR = {
-  it: { "6-1": "C6S1", "6-3": "C6S3", "7-3": "C7S3", "7-4": "C7S4", "7-5": "C7S5" },
-  en: { "6-1": "C6S1", "6-3": "C6S3", "7-3": "C7S3", "7-4": "C7S4", "7-5": "C7S5" },
-  es: { "6-1": "C6T1", "6-3": "C6T3", "7-3": "C7T3", "7-4": "C7T4", "7-5": "C7T5" },
-  fr: { "6-1": "C6S1", "6-3": "C6S3", "7-3": "C7S3", "7-4": "C7S4", "7-5": "C7S5" }
+  it: { "6-1": "C6S1", "6-3": "C6S3", "7-3": "C7S3", "7-4": "C7S4", "7-5": "C7S5", "8-1": "C8S1" },
+  en: { "6-1": "C6S1", "6-3": "C6S3", "7-3": "C7S3", "7-4": "C7S4", "7-5": "C7S5", "8-1": "C8S1" },
+  es: { "6-1": "C6T1", "6-3": "C6T3", "7-3": "C7T3", "7-4": "C7T4", "7-5": "C7T5", "8-1": "C8T1" },
+  fr: { "6-1": "C6S1", "6-3": "C6S3", "7-3": "C7S3", "7-4": "C7S4", "7-5": "C7S5", "8-1": "C8S1" }
 };
 
 const SEASON_NAME_TRANSLATIONS = {
@@ -17507,6 +17287,7 @@ const SEASON_NAME_TRANSLATIONS = {
         "Season 4 - Override": "Stagione 4 - Override",
 		"All Seasons": "Tutte le stagioni",
         "Chapter 7 S5 - Treasure Hunters": "Capitolo 7 S5 - Cacciatori di Tesori",
+		"Chapter 8 S1 - Emerald": "Capitolo 8 S1 - Emerald",
     },
 
     en: {
@@ -17514,6 +17295,7 @@ const SEASON_NAME_TRANSLATIONS = {
         "Season 4 - Override": "Season 4 - Override",
 		"All Seasons": "All seasons",
         "Chapter 7 S5 - Treasure Hunters": "Chapter 7  S5 - Treasure Hunters",
+		"Chapter 8 S1 - Emerald": "Chapter 8 S1 - Emerald",
     },
 
     es: {
@@ -17521,6 +17303,7 @@ const SEASON_NAME_TRANSLATIONS = {
         "Season 4 - Override": "Temporada 4 - Glitch",
 		"All Seasons": "Todas las temporadas",
         "Chapter 7 S5 - Treasure Hunters": "Capítulo 7 T5 - Cazadores de Tesoros",
+		"Chapter 8 S1 - Emerald": "Capítulo 8 T1 - Emerald",
     },
 
     fr: {
@@ -17528,6 +17311,7 @@ const SEASON_NAME_TRANSLATIONS = {
         "Season 4 - Override": "Saison 4 - Système Hacké",
 		"All Seasons": "Toutes les saisons",
         "Chapter 7 S5 - Treasure Hunters": "Chapitre 7 S5 - Chasseurs de Trésors",
+		"Chapter 8 S1 - Emerald": "Chapitre 8 S1 - Emerald",
     }
 };
 
@@ -18435,6 +18219,8 @@ const TRANSLATIONS = {
 		map_season_7_3: "C7S3 · Staffette",
 		map_season_7_4: "C7S4 · Override",
 		map_season_7_5: "C7S5 · Cacciatori di Tesori",
+		map_season_8_1: "C8S1 · Emerald",
+		map_title_season_8_1: "Mappa Capitolo 8 S1 - EMERALD",
 		map_title_season5: "Mappa Capitolo 7 S5 - CACCIATORI DI TESORI",
 		map_line: "✏️ Linea",
 		map_marker: "📍 Segnaposto",
@@ -18535,6 +18321,10 @@ const TRANSLATIONS = {
 		achievement_master_s4_title: "Maestro C7S4",
 		achievement_master_s4_desc: "Padroneggia tutti gli Sprite della Stagione 4 del Capitolo 7 (tutte le varianti al livello 5)",
 		achievement_level_master_desc: "Porta almeno una singola variante al Livello 5",
+		achievement_collector_s8_1_title: "Collezionista C8S1",
+		achievement_collector_s8_1_desc: "Ottieni almeno una variante di ogni Sprite della Stagione 1 del Capitolo 8",
+		achievement_master_s8_1_title: "Maestro C8S1",
+		achievement_master_s8_1_desc: "Padroneggia tutti gli Sprite della Stagione 1 del Capitolo 8 (tutte le varianti al livello 5)",
 		achievement_chill_bruh_title: "Chill Bruh",
 		achievement_chill_bruh_desc: "Padroneggia completamente un singolo Sprite (tutte le varianti al livello 5)",
 		achievement_master_all_title: "Collezionista Completo",
@@ -18860,6 +18650,7 @@ const TRANSLATIONS = {
 		sm_hunt_level_4: "Labirinto",
 		sm_hunt_level_5: "Caos",
 		season_7_5: "Capitolo 7 S5 - Cacciatori di Tesori",
+		season_8_1: "Capitolo 8 S1 - Emerald",
 		banner_title_season5: "CAPITOLO 7 • STAGIONE 5",
 		variant_fortune: "Fortuna",
 		variant_cursed: "Maledetto",
@@ -18933,9 +18724,9 @@ const TRANSLATIONS = {
         treasure_name_sea_shanty: "Canto Marinaresco",
         treasure_name_oscars_wraps: "Bende di Oscar",
         treasure_name_solid_gold_captain_x: "Capitano X d'Oro Massiccio",
-        treasure_name_gold_gwagon: "G-Wagon d'Oro v2",
+        treasure_name_gold_gwagon: "Classe G d'Oro v2",
         treasure_name_roasted_meat: "Carne Arrostita d'Oro Massiccio",
-        treasure_name_i_follow_rivers: "I Follow Rivers (Remix del Mago)",
+        treasure_name_i_follow_rivers: "I Follow Rivers (Remix del mago)",
         treasure_name_jones_straw_hats: "Jones e i Cappelli di Paglia",
 		treasure_name_solid_gold_high_tide: "Alta Marea e Wavecutter d'Oro Massiccio",
 		treasure_name_wellerman: "Wellerman",
@@ -19160,6 +18951,8 @@ const TRANSLATIONS = {
 		map_season_7_3: "C7S3 · Runners",
 		map_season_7_4: "C7S4 · Override",
 		map_season_7_5: "C7S5 · Treasure Hunters",
+		map_season_8_1: "C8S1 · Emerald",
+		map_title_season_8_1: "Chapter 8 S1 Map - EMERALD",
 		map_title_season5: "Chapter 7 S5 Map - TREASURE HUNTERS",
 		map_line: "✏️ Line",
 		map_marker: "📍 Marker",
@@ -19259,6 +19052,10 @@ const TRANSLATIONS = {
 		achievement_master_s3_desc: "Master all Chapter 7 Season 3 Sprites (all variants at level 5)",
 		achievement_master_s4_title: "C7S4 Master",
 		achievement_master_s4_desc: "Master all Chapter 7 Season 4 Sprites (all variants at level 5)",
+		achievement_collector_s8_1_title: "C8S1 Collector",
+		achievement_collector_s8_1_desc: "Acquire at least one variant of every Chapter 8 Season 1 Sprite",
+		achievement_master_s8_1_title: "C8S1 Master",
+		achievement_master_s8_1_desc: "Master all Chapter 8 Season 1 Sprites (all variants at level 5)",
 		achievement_level_master_title: "Level Master",
 		achievement_level_master_desc: "Bring at least one single variant to Level 5",
 		achievement_chill_bruh_title: "Chill Bruh",
@@ -19585,6 +19382,7 @@ const TRANSLATIONS = {
     					sm_hunt_level_4: "Maze",
     					sm_hunt_level_5: "Chaos",
 		season_7_5: "Chapter 7 S5 - Treasure Hunters",
+		season_8_1: "Chapter 8 S1 - Emerald",
 		banner_title_season5: "CHAPTER 7 • SEASON 5",
 		variant_fortune: "Fortune",
 		variant_cursed: "Cursed",
@@ -19885,6 +19683,8 @@ const TRANSLATIONS = {
 		map_season_7_3: "C7T3 · Corredores",
 		map_season_7_4: "C7T4 · Glitch",
 		map_season_7_5: "C7T5 · Cazadores de Tesoros",
+		map_season_8_1: "C8S1 · Emerald",
+		map_title_season_8_1: "Mapa Capítulo 8 T1 - EMERALD",
 		map_line: "✏️ Línea",
 		map_marker: "📍 Marcador",
 		map_undo: "↩️ Deshacer",
@@ -19982,6 +19782,10 @@ const TRANSLATIONS = {
 		achievement_master_s3_title: "Maestro C7T3",
 		achievement_master_s3_desc: "Domina todos los Sprite de la Temporada 3 del Capítulo 7 (todas las variantes al nivel 5)",
 		achievement_master_s4_title: "Maestro C7T4",
+		achievement_collector_s8_1_title: "Coleccionista C8S1",
+		achievement_collector_s8_1_desc: "Consigue al menos una variante de cada Sprite de la Temporada 1 del Capítulo 8",
+		achievement_master_s8_1_title: "Maestro C8S1",
+		achievement_master_s8_1_desc: "Domina todos los Sprite de la Temporada 1 del Capítulo 8 (todas las variantes al nivel 5)",
 		achievement_master_s4_desc: "Domina todos los Sprite de la Temporada 4 del Capítulo 7 (todas las variantes al nivel 5)",
 		achievement_level_master_title: "Maestro de Niveles",
 		achievement_level_master_desc: "Lleva al menos una variante al Nivel 5",
@@ -20311,6 +20115,7 @@ const TRANSLATIONS = {
     					sm_hunt_level_4: "Laberinto",
     					sm_hunt_level_5: "Caos",
 		season_7_5: "Capítulo 7 T5 - Cazadores de Tesoros",
+		season_8_1: "Capítulo 8 T1 - Emerald",
 		banner_title_season5: "CAPÍTULO 7 • TEMPORADA 5",
 		variant_fortune: "Fortuna",
 		variant_cursed: "Maldito",
@@ -20611,6 +20416,8 @@ const TRANSLATIONS = {
 		map_season_7_3: "C7S3 · Runners",
 		map_season_7_4: "C7S4 · Système Hacké",
 		map_season_7_5: "C7S5 · Chasseurs de Trésors",
+		map_season_8_1: "C8S1 · Emerald",
+		map_title_season_8_1: "Carte Chapitre 8 Saison 1 - EMERALD",
 		map_line: "✏️ Ligne",
 		map_marker: "📍 Marqueur",
 		map_undo: "↩️ Annuler",
@@ -20708,6 +20515,10 @@ const TRANSLATIONS = {
 		achievement_master_s3_title: "Maître C7S3",
 		achievement_master_s3_desc: "Maîtrisez tous les Sprite de la Saison 3 du Chapitre 7 (toutes les variantes au niveau 5)",
 		achievement_master_s4_title: "Maître C7S4",
+		achievement_collector_s8_1_title: "Collectionneur C8S1",
+		achievement_collector_s8_1_desc: "Obtenez au moins une variante de chaque Sprite de la Saison 1 du Chapitre 8",
+		achievement_master_s8_1_title: "Maître C8S1",
+		achievement_master_s8_1_desc: "Maîtrisez tous les Sprites de la Saison 1 du Chapitre 8 (toutes les variantes au niveau 5)",
 		achievement_master_s4_desc: "Maîtrisez tous les Sprite de la Saison 4 du Chapitre 7 (toutes les variantes au niveau 5)",
 		achievement_level_master_title: "Maître des Niveaux",
 		achievement_level_master_desc: "Amenez au moins une variante au Niveau 5",
@@ -21035,6 +20846,7 @@ const TRANSLATIONS = {
     					sm_hunt_level_4: "Labyrinthe",
     					sm_hunt_level_5: "Chaos",
 		season_7_5: "Chapitre 7 S5 - Chasseurs de Trésors",
+		season_8_1: "Chapitre 8 S1 - Emerald",
 		banner_title_season5: "CHAPITRE 7 • SAISON 5",
 		variant_fortune: "Fortune",
 		variant_cursed: "Maudit",
@@ -22267,6 +22079,7 @@ function getSpritemanProgress() {
   const season7_3 = sprites.filter(sp => sp.season === '7-3');
   const season7_4 = sprites.filter(sp => sp.season === '7-4');
   const season7_5 = sprites.filter(sp => sp.season === '7-5');
+  const season8_1 = sprites.filter(sp => sp.season === '8-1');
   function isSeasonComplete(list) {
     return list.length > 0 && list.every(sp =>
 
@@ -22277,10 +22090,12 @@ function getSpritemanProgress() {
   const s3Complete = isSeasonComplete(season7_3);
   const s4Complete = isSeasonComplete(season7_4);
   const s5Complete = isSeasonComplete(season7_5);
+  const s8Complete = isSeasonComplete(season8_1);
   const unlockedSeasons = [];
   if (s3Complete) unlockedSeasons.push('7-3');
   if (s4Complete) unlockedSeasons.push('7-4');
   if (s5Complete) unlockedSeasons.push('7-5');
+  if (s8Complete) unlockedSeasons.push('8-1');
   let total = 0, owned = 0;
   sprites.forEach(sp => {
     getReleasedVariants(sp).forEach(v => {
@@ -22293,7 +22108,7 @@ function getSpritemanProgress() {
     total,
     owned,
     percent: total === 0 ? 0 : Math.round((owned / total) * 100),
-    unlocked: s3Complete || s4Complete,
+    unlocked: s3Complete || s4Complete || s8Complete,
     unlockedSeasons,
   };
 }
@@ -22326,7 +22141,7 @@ function updateSpritemanButton() {
     const progress = getSpritemanProgress();
     const forceUnlocked = localStorage.getItem('hunt_unlocked') === 'true';
     if (!progress.unlocked && !forceUnlocked) {
-      const msg = `🔒 Complete all variants of at least one season (C7S3 or C7S4) to unlock Sprite-Man! (${progress.owned}/${progress.total} · ${progress.percent}%)`;
+      const msg = `🔒 Complete all variants of at least one season (C7S3, C7S4 or C8S1) to unlock Sprite-Man! (${progress.owned}/${progress.total} · ${progress.percent}%)`;
       if (typeof showToast === 'function') showToast(msg, 3200);
       return;
     }
@@ -24549,7 +24364,7 @@ document.getElementById('footer-season').addEventListener('click', function() {
     } else if (season === '7-5') {
         toggleGoldMode();
     } else {
-        showToast('📌 Effects available in Season 4 (Retro) or Season 5 (Coin Rain)');
+        showToast('📌 Effects available in Season 4 (Retro) or Season 5 (Golden Mode)');
     }
 });
 
@@ -29546,6 +29361,7 @@ function getSeasonAccentColor() {
     '7-3':  '#FF6B35',
     '7-4':  '#A855F7',
     '7-5':  '#00D4FF',
+	'8-1':  '#10B981',
   };
   return map[season] || '#2fb6ff';
 }
@@ -31225,6 +31041,26 @@ function showSeasonModal(season, fromKonami = false) {
 
 /* ===== GOLDEN MODE — S5 only ===== */
 
+function updateSiteLogo() {
+    const logoDefault = document.querySelector('.site-logo-default');
+    const logoHover = document.querySelector('.site-logo-hover');
+
+    if (!logoDefault || !logoHover) return;
+
+    if (retroModeActive) {
+        logoDefault.src = 'assets/ui/retro-logo.png';
+        logoHover.src = 'assets/ui/retro-logo-hover.png';
+    } 
+    else if (goldModeActive) {
+        logoDefault.src = 'assets/ui/gold-logo.png';
+        logoHover.src = 'assets/ui/gold-logo-hover.png';
+    } 
+    else {
+        logoDefault.src = 'assets/icons/logo.png';
+        logoHover.src = 'assets/icons/logo-yay.png';
+    }
+}
+
 function toggleGoldMode() {
     const season = document.getElementById('filter-season')?.value;
     if (season !== '7-5') {
@@ -31245,8 +31081,8 @@ function toggleGoldMode() {
     const logoHover = document.querySelector('.site-logo-hover');
     const bgLayer = document.getElementById('bg-layer-a');
     if (goldModeActive) {
-        if (logoDefault) logoDefault.src = 'assets/ui/gold-logo.png';
-        if (logoHover) logoHover.src = 'assets/ui/gold-logo-hover.png';
+        if (logoDefault) logoDefault.src = 'assets/icons/gold-logo.png';
+        if (logoHover) logoHover.src = 'assets/icons/gold-logo-hover.png';
         if (bgLayer) bgLayer.style.backgroundImage = 'url("assets/ui/gold-bg.png")';
         triggerGoldBurst();
         showToast('👑 Golden mode activated');
@@ -31274,7 +31110,7 @@ function showGoldModeOverlay() {
     clearTimeout(window._goldOverlayTimer);
     window._goldOverlayTimer = setTimeout(() => {
         overlay.classList.remove('active');
-    }, 2000);
+    }, 3000);
     overlay.onclick = () => {
         overlay.classList.remove('active');
         clearTimeout(window._goldOverlayTimer);
@@ -31491,6 +31327,18 @@ function toggleRetroMode() {
   retroModeActive = !retroModeActive;
   document.body.classList.toggle('retro-mode', retroModeActive);
   localStorage.setItem('retro_mode_active', retroModeActive ? 'true' : 'false');
+  // Cambio logo Retro Mode
+  const logoDefault = document.querySelector('.site-logo-default');
+  const logoHover = document.querySelector('.site-logo-hover');
+
+  if (retroModeActive) {
+    if (logoDefault) logoDefault.src = 'assets/icons/retro-logo.png';
+    if (logoHover) logoHover.src = 'assets/icons/retro-logo-hover.png';
+  } else {
+    if (logoDefault) logoDefault.src = 'assets/icons/logo.png';
+    if (logoHover) logoHover.src = 'assets/icons/logo-yay.png';
+  }
+  
   if (retroModeActive) {
       startMatrixRain(); 
     } else {
@@ -31635,7 +31483,11 @@ function openMapModal() {
 
   const seasonFilter = document.getElementById('filter-season').value;
   let initialSeason = '7-3';
-  if (['6-1','6-3','7-3','7-4','7-5'].includes(seasonFilter)) initialSeason = seasonFilter;
+
+  if (['6-1', '6-3', '7-3', '7-4', '7-5', '8-1'].includes(seasonFilter)) {
+    initialSeason = seasonFilter;
+  }
+
   changeMapSeason(initialSeason);
 
   // Carica disegno per quella stagione
@@ -31710,6 +31562,10 @@ function attachMapListeners() {
     	changeMapSeason('7-5');
       });
 
+  document.getElementById('map-toggle-season8-1').addEventListener('click', function() {
+    changeMapSeason('8-1');
+  });
+  
   // Strumenti
 
   document.getElementById('map-tool-line').addEventListener('click', function() {
@@ -31848,8 +31704,8 @@ function changeMapSeason(season) {
 	  '6-3': 'assets/ui/season_c6s3_map.png',
 	  '7-3': 'assets/ui/season3_map.png',
 	  '7-4': 'assets/ui/season4_map.png',
-
-	  '7-5' :  'assets/ui/season5_map.png'
+	  '7-5': 'assets/ui/season5_map.png',
+	  '8-1': 'assets/ui/season_c8s1_map.png'
 	};
 
 	const src = MAP_SRC[season] || 'assets/ui/season3_map.png';
@@ -31878,24 +31734,30 @@ function changeMapSeason(season) {
         renderMapCanvas();
     };
 
-    mapBackgroundImg.onload = function() {
-        const titles = {
-			'6-1': TRANSLATIONS[currentLang]?.map_title_season_6_1 || 'Chapter 6 S1 Map - HUNTERS',
-			'6-3': TRANSLATIONS[currentLang]?.map_title_season_6_3 || 'Chapter 6 S3 Map - SUPER',
-			'7-3': TRANSLATIONS[currentLang]?.map_title_season3   || 'Chapter 7 S3 Map - RUNNERS',
-			'7-4': TRANSLATIONS[currentLang]?.map_title_season4   || 'Chapter 7 S4 Map - OVERRIDE',
+   
+	const titles = {
+		'6-1': TRANSLATIONS[currentLang]?.map_title_season_6_1 || 'Chapter 6 S1 Map - HUNTERS',
+		'6-3': TRANSLATIONS[currentLang]?.map_title_season_6_3 || 'Chapter 6 S3 Map - SUPER',
+		'7-3': TRANSLATIONS[currentLang]?.map_title_season3 || 'Chapter 7 S3 Map - RUNNERS',
+		'7-4': TRANSLATIONS[currentLang]?.map_title_season4 || 'Chapter 7 S4 Map - OVERRIDE',
+		'7-5': TRANSLATIONS[currentLang]?.map_title_season5 || 'Chapter 7 S5 Map - TREASURE HUNTERS',
+		'8-1': TRANSLATIONS[currentLang]?.map_title_season_8_1 || 'Chapter 8 S1 Map - EMERALD'
+	};
 
-			'7-5': TRANSLATIONS[currentLang]?.map_title_season5   || 'Chapter 7 S5 Map - TREASURE HUNTERS'
-		};
-		document.getElementById('map-title').textContent = '🗺️ ' + (titles[season] || 'Map');
-        applyFitAndRender();
-    };
+	// Aggiorna subito il titolo, anche se l'immagine non esiste ancora
+	document.getElementById('map-title').textContent =
+		'🗺️ ' + (titles[season] || 'Map');
 
-    mapBackgroundImg.onerror = function() {
-        console.warn('Immagine mappa non caricata:', src);
-        applyFitAndRender();
-    };
-    mapBackgroundImg.src = src;
+	mapBackgroundImg.onload = function() {
+		applyFitAndRender();
+	};
+
+	mapBackgroundImg.onerror = function() {
+		console.warn('Immagine mappa non caricata:', src);
+		applyFitAndRender();
+	};
+
+	mapBackgroundImg.src = src;
 
     // Se era già in cache, onload non scatta → forziamo
 
@@ -31913,7 +31775,7 @@ function changeMapSeason(season) {
 function updateMapSeasonButtonsVisibility() {
   const filter = document.getElementById('filter-season').value;
   const show = (filter === 'all');
-  const ids = ['map-toggle-season6-1','map-toggle-season6-3','map-toggle-season3','map-toggle-season4','map-toggle-season5'];
+  const ids = ['map-toggle-season6-1','map-toggle-season6-3','map-toggle-season3','map-toggle-season4','map-toggle-season5', 'map-toggle-season8-1'];
   ids.forEach(id => {
     const btn = document.getElementById(id);
     if (btn) btn.style.display = show ? 'inline-block' : 'none';
@@ -32475,7 +32337,6 @@ const TREASURE_HUNT_DATA = [
         weekNumber: 1,
         startDate: '2026-11-01T14:59:00+01:00',
         endDate:   '2026-11-08T14:59:00+01:00',
-		isReturning: true,
         teaserImage: null,
         crewImg: 'assets/icons/asap_rocky.png',
         items: [
@@ -32492,7 +32353,6 @@ const TREASURE_HUNT_DATA = [
         weekNumber: 2,
         startDate: '2026-11-08T14:59:00+01:00',
         endDate:   '2026-11-15T14:59:00+01:00',
-		isReturning: true,
         teaserImage: null,
         crewImg: 'assets/icons/lil_uzi_vert.png',
         items: [
@@ -32509,7 +32369,6 @@ const TREASURE_HUNT_DATA = [
         weekNumber: 3,
         startDate: '2026-11-15T14:59:00+01:00',
         endDate:   '2026-11-22T14:59:00+01:00',
-		isReturning: true,
         teaserImage: null,
         crewImg: 'assets/icons/miku.png',
         items: [
@@ -32525,8 +32384,7 @@ const TREASURE_HUNT_DATA = [
 		id: 'week4',
 		weekNumber: 4,
 		startDate: '2026-11-22T14:59:00+01:00',
-		endDate:   '2026-11-28T14:59:00+01:00',
-		isReturning: true,
+		endDate:   '2026-11-29T14:59:00+01:00',
 		teaserImage: null,
 		crewImg: 'assets/icons/oscar.png',
 		items: [
@@ -32547,7 +32405,7 @@ const TREASURE_HUNT_DATA = [
         crewImg: 'assets/icons/jonesy.png',
         items: [
             { id: 'w5_1', nameKey: 'treasure_name_solid_gold_captain_x', nameFallback: 'Solid Gold Captain X', typeKey: 'treasure_type_outfit', typeFallback: 'Outfit', img: 'assets/icons/gold_captain_x.png', dropRate: '1,562,500' },
-            { id: 'w5_2', nameKey: 'treasure_name_gold_gwagon', nameFallback: 'Gold G-Wagon v2', typeKey: 'treasure_type_car', typeFallback: 'Car', img: 'assets/icons/g_wagon.png', dropRate: '7,813' },
+            { id: 'w5_2', nameKey: 'treasure_name_gold_gwagon', nameFallback: 'Gold G-Wagon v2', typeKey: 'treasure_type_car', typeFallback: 'Car', img: 'assets/icons/gold_gwagon.png', dropRate: '7,813' },
             { id: 'w5_3', nameKey: 'treasure_name_roasted_meat', nameFallback: 'Roasted Meat', typeKey: 'treasure_type_back_bling', typeFallback: 'Back Bling', img: 'assets/icons/roasted_meat.png', dropRate: '568' },
             { id: 'w5_4', nameKey: 'treasure_name_i_follow_rivers', nameFallback: 'I Follow Rivers', typeKey: 'treasure_type_jam_track', typeFallback: 'Jam Track', img: 'assets/icons/i_follow_rivers.png', dropRate: '391' },
             { id: 'w5_5', nameKey: 'treasure_name_jones_straw_hats', nameFallback: 'Jones and the Straw Hats', typeKey: 'treasure_type_loading_screen', typeFallback: 'Loading Screen', img: 'assets/icons/jones_straw_hats.png', dropRate: '272' },
@@ -32879,88 +32737,64 @@ function renderTreasureChecklist() {
             grid.className = 'treasure-items-grid';
             grid.id = 'grid_' + week.id;
 
-            // ─── 1. Items REALI ───
-			week.items.forEach(item => {
-				// Recuperiamo i dati dal localStorage
-				let checkedItems = [];
-				let replayItems = [];
-				try { 
-					checkedItems = JSON.parse(localStorage.getItem('treasure_checked_items')) || []; 
-					replayItems = JSON.parse(localStorage.getItem('treasure_replay_items')) || [];
-				} catch(e) {}
+                        // ─── 1. Items REALI ───
+            week.items.forEach(item => {
+                const isChecked = checkedItems.includes(item.id);
+                const card = document.createElement('div');
+                card.className = 'treasure-item-card';
+                if (isChecked) card.classList.add('checked');
+                if (isUpcoming) card.classList.add('disabled');
 
-				const isChecked = checkedItems.includes(item.id);
-				const isReplayChecked = replayItems.includes(item.id); // <-- Nuovo controllo
+                const itemName = getTreasureText(item, 'name', lang);
+                const itemType = getTreasureText(item, 'type', lang);
 
-				const card = document.createElement('div');
-				card.className = 'treasure-item-card';
-				
-				// Applichiamo le classi di stato
-				if (isChecked) card.classList.add('checked');
-				if (isReplayChecked) card.classList.add('checked-replay'); // <-- Classe per il bordo azzurro
-				if (isUpcoming) card.classList.add('disabled');
+                const dropRateHTML = item.dropRate ? `<div style="font-size:11px;color:#9aa6b2;margin-top:4px;font-weight:600;">📦 1 in ${item.dropRate}</div>` : '';
 
-				const isObtainable = isLive || (isEnded && week.isReturning === true);
+                // Generiamo un ID univoco per il container dell'immagine
+                const imgId = 'img_' + item.id;
 
-				const itemName = getTreasureText(item, 'name', lang);
-				const itemType = getTreasureText(item, 'type', lang);
+                card.innerHTML = `
+                    <div id="${imgId}_container" style="position:relative; width:100%;">
+                        <img src="${item.img}" class="treasure-item-img"
+                             onerror="
+                                 this.style.display='none';
+                                 document.getElementById('${imgId}_container').innerHTML = \`
+                                     <div class='treasure-placeholder-box'>
+                                         <span class='treasure-placeholder-question'>?</span>
+                                     </div>
+                                 \`;
+                             ">
+                    </div>
+                    <div class="treasure-item-name">${itemName}</div>
+                    <div class="treasure-item-type">${itemType}</div>
+                    ${dropRateHTML}
+                `;
 
-				const dropRateHTML = item.dropRate ? `<div style="font-size:11px;color:#9aa6b2;margin-top:4px;font-weight:600;">📦 1 in ${item.dropRate}</div>` : '';
-				const imgId = 'img_' + item.id;
+                // Solo le settimane LIVE sono cliccabili
+                if (isLive) {
+                    card.addEventListener('click', () => {
+                        let current = [];
+                        try { current = JSON.parse(localStorage.getItem('treasure_checked_items')) || []; }
+                        catch (e) {}
 
-				card.innerHTML = `
-					<div id="${imgId}_container" style="position:relative; width:100%;">
-						<img src="${item.img}" class="treasure-item-img"
-							 onerror="
-								 this.style.display='none';
-								 document.getElementById('${imgId}_container').innerHTML = \`
-									 <div class='treasure-placeholder-box'>
-										 <span class='treasure-placeholder-question'>?</span>
-									 </div>
-								 \`;
-							 ">
-					</div>
-					<div class="treasure-item-name">${itemName}</div>
-					<div class="treasure-item-type">${itemType}</div>
-					${dropRateHTML}
-				`;
+                        if (current.includes(item.id)) {
+                            current = current.filter(id => id !== item.id);
+                        } else {
+                            current.push(item.id);
+                        }
+                        localStorage.setItem('treasure_checked_items', JSON.stringify(current));
+                        renderTreasureChecklist();
+                    });
+                } else if (isEnded) {
+                    card.addEventListener('click', () => {
+                        if (typeof showToast === 'function') {
+                            showToast(t('treasure_week_ended_toast', 'This week has ended. You can no longer modify your progress.'));
+                        }
+                    });
+                }
 
-				if (isObtainable) {
-					card.addEventListener('click', () => {
-						let current = [];
-						let replays = [];
-						try { 
-							current = JSON.parse(localStorage.getItem('treasure_checked_items')) || []; 
-							replays = JSON.parse(localStorage.getItem('treasure_replay_items')) || []; 
-						} catch (e) {}
-
-						if (current.includes(item.id)) {
-							// Se era già spuntato, lo togliamo (sia normale che replay)
-							current = current.filter(id => id !== item.id);
-							replays = replays.filter(id => id !== item.id);
-						} else {
-							// Se lo spuntiamo ORA
-							current.push(item.id);
-							// Se la settimana è finita ma è ritornata, lo segniamo come "Replay"
-							if (isEnded && week.isReturning === true) {
-								replays.push(item.id);
-							}
-						}
-						
-						localStorage.setItem('treasure_checked_items', JSON.stringify(current));
-						localStorage.setItem('treasure_replay_items', JSON.stringify(replays));
-						renderTreasureChecklist();
-					});
-				} else if (isEnded) {
-					card.addEventListener('click', () => {
-						if (typeof showToast === 'function') {
-							showToast(t('treasure_week_ended_toast', 'This week has ended. You can no longer modify your progress.'));
-						}
-					});
-				}
-
-				grid.appendChild(card);
-			});
+                grid.appendChild(card);
+            });
 
             // ─── 2. Placeholder "?" per ricompense sconosciute ───
             for (let i = 0; i < placeholderCount; i++) {
@@ -33418,7 +33252,7 @@ function updateBackground(season) {
    if (document.body.classList.contains('gold-mode')) {
         return;
     }
-  ['season-all','season-6-1','season-6-3','season-7-3','season-7-4', 'season-7-5'].forEach(c =>
+  ['season-all','season-6-1','season-6-3','season-7-3','season-7-4', 'season-7-5', 'season-8-1'].forEach(c =>
 
     document.body.classList.remove(c)
   );
@@ -33430,6 +33264,7 @@ function updateBackground(season) {
     '7-3':   'assets/ui/background-c7s3.png',
     '7-4':   'assets/ui/background-c7s4.png',
     '7-5':   'assets/ui/background-c7s5.png',
+	'8-1':   'assets/ui/background-c8s1.png',
   };
   setBackgroundImage(map[season] || map.all);
 }
@@ -36783,6 +36618,26 @@ body.legacy-selected .toggle-switch:has(#main-mastered) {
     color: #fff !important;
     box-shadow: 0 0 22px rgba(0,212,255,0.45),
                 inset 0 0 15px rgba(0,212,255,0.12) !important;
+}
+
+/* === CHAPTER 8 SEASON 1 · EMERALD === */
+
+#map-modal .map-season-btn[data-season="8-1"] {
+    border-color: rgba(52, 211, 153, 0.4) !important;
+    color: #34D399 !important;
+}
+
+#map-modal .map-season-btn[data-season="8-1"].active {
+    background: linear-gradient(
+        135deg,
+        rgba(52, 211, 153, 0.28),
+        rgba(5, 150, 105, 0.18)
+    ) !important;
+    border-color: #34D399 !important;
+    color: #fff !important;
+    box-shadow:
+        0 0 22px rgba(52, 211, 153, 0.45),
+        inset 0 0 15px rgba(52, 211, 153, 0.12) !important;
 }
 
 /* Rarity tag: forma tagliata obliqua, NIENTE angoli arrotondati */
