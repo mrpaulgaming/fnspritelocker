@@ -22868,6 +22868,15 @@ function renderPod() {
 		btnTreasure.style.padding = '4px 10px';
 		btnTreasure.style.fontSize = '11px';
 
+		// Pulsante Infinite Pod (C8S1)
+		const btnInfinite = document.createElement('button');
+		btnInfinite.textContent = '🌿 Infinite Pod';
+		btnInfinite.className = 'btn-adaptive ghost';
+		btnInfinite.dataset.image = 'assets/ui/infinite-pod.png';
+		btnInfinite.dataset.season = '8-1';
+		btnInfinite.style.padding = '4px 10px';
+		btnInfinite.style.fontSize = '11px';
+
 		// Cambia back bling + titolo + griglia in base alla stagione scelta
 
 		function setBackbling(imgSrc, season) {
@@ -22880,7 +22889,19 @@ function renderPod() {
 			}
 
 			const overlay = document.getElementById('pod-overlay');
-    							if (overlay) overlay.classList.toggle('treasure-pod', season === '7-5');
+
+			if (overlay) {
+				// Mantiene la classe grafica specifica del Treasure Pod
+				overlay.classList.toggle('treasure-pod', season === '7-5');
+
+				// Tema cromatico indipendente dalla stagione globale
+				['pod-season-7-3', 'pod-season-7-4',
+				 'pod-season-7-5', 'pod-season-8-1'].forEach(cls => {
+					overlay.classList.remove(cls);
+				});
+
+				overlay.classList.add('pod-season-' + season);
+			}
 
 			// Titolo e sottotitolo dinamici
 
@@ -22891,16 +22912,22 @@ function renderPod() {
 				title.textContent    = TRANSLATIONS[currentLang]?.pod_title_s4    || 'PIXEL SPRITE TRAINER';
 				subtitle.textContent = TRANSLATIONS[currentLang]?.pod_subtitle_s4 || 'Season 4 - Override';
 			} else if (season === '7-5') {
-        										title.textContent    = TRANSLATIONS[currentLang]?.pod_title_s5    || 'TREASURE HUNTERS POD';
-        										subtitle.textContent = TRANSLATIONS[currentLang]?.pod_subtitle_s5 || 'Season 5 - Treasure Hunters';
-    								}
+				title.textContent = TRANSLATIONS[currentLang]?.pod_title_s5 || 'TREASURE HUNTERS POD';
+				subtitle.textContent = TRANSLATIONS[currentLang]?.pod_subtitle_s5 || 'Season 5 - Treasure Hunters';
+			} else if (season === '8-1') {
+				title.textContent = TRANSLATIONS[currentLang]?.pod_title_s8_1 || 'INFINITE POD';
+				subtitle.textContent = TRANSLATIONS[currentLang]?.pod_subtitle_s8_1 || 'Chapter 8 Season 1 - INFINITE';
+			}
+									
 
 			// Evidenzia il pulsante attivo
 
-			[btnMastery, btnGameboy, btnTreasure].forEach(b => b.classList.remove('active'));
-    								if (season === '7-3') btnMastery.classList.add('active');
-    								else if (season === '7-4') btnGameboy.classList.add('active');
-    								else btnTreasure.classList.add('active');
+			[btnMastery, btnGameboy, btnTreasure, btnInfinite]
+				.forEach(b => b.classList.remove('active'));
+				if (season === '7-3') btnMastery.classList.add('active');
+				else if (season === '7-4') btnGameboy.classList.add('active');
+				else if (season === '7-5') btnTreasure.classList.add('active');
+				else if (season === '8-1') btnInfinite.classList.add('active');
 
 			// Ricostruisci la griglia con SOLO quella stagione
 
@@ -22920,9 +22947,14 @@ function renderPod() {
 		btnTreasure.addEventListener('click', function() {
     								setBackbling(this.dataset.image, '7-5');
 		});
+		
+		btnInfinite.addEventListener('click', function() {
+			setBackbling(this.dataset.image, '8-1');
+		});
 		selectorDiv.appendChild(btnMastery);
 		selectorDiv.appendChild(btnGameboy);
 		selectorDiv.appendChild(btnTreasure);
+		selectorDiv.appendChild(btnInfinite);
 
 		// Inserisci il selettore dopo #pod-character
 
@@ -22965,7 +22997,18 @@ function renderPod() {
             backblingImg.src = 'assets/ui/treasure-hunters-pod.png';
             backblingImg.onerror = () => { backblingImg.src = placeholderSVG('🎒'); };
         }
-    }
+    } else if (season === "8-1") {
+		title.textContent = TRANSLATIONS[currentLang]?.pod_title_s8_1 || 'INFINITE POD';
+
+		subtitle.textContent = TRANSLATIONS[currentLang]?.pod_subtitle_s8_1 || 'Chapter 8 Season 1 - INFINITE';
+
+		if (backblingImg) {
+			backblingImg.src = 'assets/ui/infinite-pod.png';
+			backblingImg.onerror = () => {
+				backblingImg.src = placeholderSVG('🌿');
+			};
+		}
+	}
 
     const spritesPod = SPRITES.filter(sp => sp.season === season && !sp.unreleased);
     renderPodItems(spritesPod, container, empty);
@@ -37209,6 +37252,27 @@ body.season-7-4 #pod-overlay {
     --pod-glow:     rgba(168, 85, 247, 0.35);
     --pod-bg-1:     #2a0f4a;
     --pod-bg-2:     #4c1d8a;
+}
+
+/* Chapter 7 S5 — Treasure Hunters (azzurro/ciano) */
+
+body.season-7-5 #pod-overlay {
+    --pod-accent:   #00D4FF;
+    --pod-accent-2: #005A8E;
+    --pod-glow:     rgba(0, 212, 255, 0.40);
+    --pod-bg-1:     #002B40;
+    --pod-bg-2:     #005A8E;
+}
+
+/* Chapter 8 S1 — INFINITE (Emerald) */
+
+body.season-8-1 #pod-overlay,
+#pod-overlay.infinite-pod {
+    --pod-accent:   #10B981;
+    --pod-accent-2: #047857;
+    --pod-glow:     rgba(16, 185, 129, 0.40);
+    --pod-bg-1:     #022C22;
+    --pod-bg-2:     #065F46;
 }
 
 /* -------- Applicazione colori -------- */
