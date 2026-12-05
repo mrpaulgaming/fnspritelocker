@@ -1019,7 +1019,15 @@ body.retro-mode #global-progress-percent {
     pointer-events:none;
 }
 .main-crown.show{opacity:1;transform:translateX(-50%) scale(1);}
-.sprite-art img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.sprite-art img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
 .sprite-ghost{position:absolute;right:12px;bottom:12px;color:rgba(255,255,255,0.04);font-size:160px;transform:translate(10px,10px);pointer-events:none}
 .right-panel{background:rgba(0,0,0,0.35);flex:1;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;min-width:300px;}
 .title-large{font-family:var(--font-heading);font-size:28px;font-weight:800}
@@ -1208,7 +1216,60 @@ body.retro-mode #global-progress-percent {
 .variant-btn.hacker .dot { background: linear-gradient(135deg, #3B82F6, #2B4FA0, #1E3A8A); }
 .variant-btn.bounty .dot { background: linear-gradient(90deg, #FF2E63, #FF6699); }
 .variant-btn.trick .dot { background: linear-gradient(135deg, #FF5500, #FF9900); }
-.variant-btn.fortune .dot,
+.variant-btn.fortune .dot { background: linear-gradient(135deg, #FF6B8A, #C41E3A, #8B0000); }
+
+/* INFINITE - AURORA / HOLOGRAPHIC */
+
+.variant-btn.infinite .dot,
+.fan-dot.dot-infinite {
+    background: linear-gradient(
+        135deg,
+        #25DCEB 0%,
+        #168FEA 30%,
+        #7656E8 65%,
+        #EC72D0 100%
+    );
+    box-shadow: 0 0 7px rgba(90, 150, 255, 0.55);
+}
+
+.variant-btn.infinite:hover {
+    box-shadow:
+        0 0 10px rgba(37, 220, 235, 0.5),
+        0 0 18px rgba(118, 86, 232, 0.35);
+}
+
+.badge-variant-infinite {
+    background: linear-gradient(
+        120deg,
+        rgba(37, 220, 235, 0.18),
+        rgba(118, 86, 232, 0.22),
+        rgba(236, 114, 208, 0.18)
+    );
+    color: #B9EFFF;
+    border: 1px solid rgba(118, 150, 255, 0.55);
+}
+
+/* UNVAULTED - Ice Blue */
+.variant-btn.unvaulted .dot,
+.fan-dot.dot-unvaulted {
+    background: linear-gradient(
+        135deg,
+        #93C5FD 0%,
+        #3B82F6 40%,
+        #1D4ED8 75%,
+        #DBEAFE 100%
+    );
+}
+
+.variant-btn.unvaulted:hover {
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.65);
+}
+
+.badge-variant-unvaulted {
+    background: rgba(59, 130, 246, 0.15);
+    color: #93C5FD;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+}
 
 .fan-dot.dot-fortune {
   background: linear-gradient(
@@ -16351,6 +16412,175 @@ const SPRITES = [
     obtain: { basic: "chest", fortune: "chest", cursed: "chest", gold: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
   },
+  
+
+// --------- CHAPTER 8 SEASON 1 - INFINITE ---------
+
+// --- FIN ---
+{
+    id: "fin",
+    name: "Fin",
+    season: "8-1",
+    passive: "At max level, equip two Infinite Rarity items while you're an Infinite. Eliminate other Infinites to level it up to max, auto-extract, and obtain an Infinite-tier weapon.",
+    variants: ["basic", "infinite"],
+    unreleasedVariants: [],
+    rarity: "mythic",
+    unreleased: true,
+    spawn: { basic: "0%", infinite: "0%" },
+    obtain: { basic: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- NOX ---
+{
+    id: "nox",
+    name: "Nox",
+    season: "8-1",
+    passive: "Reduces all cooldown and recharge times.",
+    variants: ["basic", "infinite"],
+    unreleasedVariants: [],
+    rarity: "legendary",
+    unreleased: true,
+    spawn: { basic: "0%", infinite: "0%" },
+    obtain: { basic: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- NIX ---
+{
+    id: "nix",
+    name: "Nix",
+    season: "8-1",
+    passive: "Ability not yet revealed.",
+    variants: ["basic"],
+    unreleasedVariants: [],
+    rarity: "legendary",
+    unreleased: true,
+    spawn: { basic: "0%" },
+    obtain: { basic: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- DIRK ---
+{
+    id: "dirk",
+    name: "Dirk",
+    season: "8-1",
+    passive: "Crouch for a few seconds and become cloaked for a duration.",
+    variants: ["basic", "infinite"],
+    unreleasedVariants: [],
+    rarity: "legendary",
+    unreleased: true,
+    spawn: { basic: "0%", infinite: "0%" },
+    obtain: { basic: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- CAMMO ---
+{
+    id: "cammo",
+    name: "Cammo",
+    season: "8-1",
+    passive: "Gain ammo with each level up. At max level, each elimination gives you ammo.",
+    variants: ["basic", "infinite"],
+    unreleasedVariants: [],
+    rarity: "legendary",
+    unreleased: true,
+    spawn: { basic: "0%", infinite: "0%" },
+    obtain: { basic: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- BURDIE ---
+{
+    id: "burdie",
+    name: "Burdie",
+    season: "8-1",
+    passive: "Nearby squadmates get a portion of any healing consumable you use.",
+    variants: ["basic", "infinite"],
+    unreleasedVariants: [],
+    rarity: "epic",
+    unreleased: true,
+    spawn: { basic: "0%", infinite: "0%" },
+    obtain: { basic: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- DURRRY ---
+{
+    id: "durrry",
+    name: "Durrry",
+    season: "8-1",
+    passive: "You can find food when looting containers. Food heals you more.",
+    variants: ["basic", "infinite"],
+    unreleasedVariants: [],
+    rarity: "epic",
+    unreleased: true,
+    spawn: { basic: "0%", infinite: "0%" },
+    obtain: { basic: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- MADDIVAL ---
+{
+    id: "maddival",
+    name: "Maddival",
+    season: "8-1",
+    passive: "Spawns a Shield Bubble Jr. when your Shield breaks.",
+    variants: ["basic", "infinite"],
+    unreleasedVariants: [],
+    rarity: "epic",
+    unreleased: true,
+    spawn: { basic: "0%", infinite: "0%" },
+    obtain: { basic: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- FIXEM ---
+{
+    id: "fixem",
+    name: "Fixem",
+    season: "8-1",
+    passive: "Vehicles you ride have extra Health and consume fuel more slowly.",
+    variants: ["basic", "infinite"],
+    unreleasedVariants: [],
+    rarity: "rare",
+    unreleased: true,
+    spawn: { basic: "0%", infinite: "0%" },
+    obtain: { basic: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- SPECKS ---
+{
+    id: "specks",
+    name: "Specks",
+    season: "8-1",
+    passive: "Sprites in your inventory gain a percentage of the Sprite XP you earn.",
+    variants: ["basic", "infinite"],
+    unreleasedVariants: [],
+    rarity: "rare",
+    unreleased: true,
+    spawn: { basic: "0%", infinite: "0%" },
+    obtain: { basic: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- STITCHUP ---
+{
+    id: "stitchup",
+    name: "Stitchup",
+    season: "8-1",
+    passive: "All healing consumables heal more.",
+    variants: ["basic", "infinite"],
+    unreleasedVariants: [],
+    rarity: "rare",
+    unreleased: true,
+    spawn: { basic: "0%", infinite: "0%" },
+    obtain: { basic: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
 ];
 
 // --- OVERRIDES ---
@@ -16929,22 +17159,34 @@ const PASSIVE_TRANSLATIONS = {
 		"Extract other players equipped Sprites when eliminating them. Push everything away when damaged. Gets upset when removed and marks you on the map": "Estrae gli Sprite equipaggiati degli altri giocatori quando li elimini. Respinge tutto quando subisci danni. Si arrabbia quando viene rimosso e ti segna sulla mappa",
 		"Passive ability coming soon.": "Abilità passiva in arrivo.",
 		"Marks eliminations on the map. Effect radius increases with each level up!": "Segna le eliminazioni sulla mappa. Il raggio d'azione aumenta con ogni livello!",
-"Increases reload speed, with a chance that reloading refunds ammo. Reload faster and higher chance of ammo refunds with each Level Up!": "Aumenta la velocità di ricarica, con la possibilità che la ricarica rimborsi le munizioni. Ricarica più veloce e maggiori possibilità di rimborso con ogni livello!",
-"Reduces tactical sprint stamina drain when in water. Gain Slap at max level!": "Riduce il consumo di stamina dello sprint tattico quando sei in acqua. Ottieni lo Schiaffo al livello massimo!",
-"Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage. Increased chance of spawning an extra loot item with each Level Up!": "Concede una possibilità di generare bottino extra dai Forzieri del Tesoro e annulla i danni da caduta. Maggiori possibilità di generare bottino extra con ogni livello!",
-"Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at Max Level!": "Rivela Mappe del Tesoro e Manifesti di Ricercati. Genera una Mappa del Tesoro al Livello Massimo!",
-"Reveals Sprites nearby and grants more items when opening Buried Chests. Sprite detection radius increases with each Level Up!": "Rivela gli Sprite vicini e concede più oggetti quando apri Forzieri Sepolti. Il raggio di rilevamento degli Sprite aumenta con ogni livello!",
-"Restores health over time when in water. Increased amount of health with each Level Up!": "Ripristina salute nel tempo quando sei in acqua. La quantità di salute aumenta con ogni livello!",
-"Grants a random item at each level, exploding with Mythic loot at Max Level. Loot value increases at each Level Up!": "Concede un oggetto casuale a ogni livello, esplodendo con bottino Mitico al Livello Massimo. Il valore del bottino aumenta con ogni livello!",
-"Jumping into a fishing hole fishes it and gives some bonus loot. Get more loot as you level up.": "Saltare in una buca per pescare ti permette di pescare e ottenere del bottino bonus. Ottieni più bottino man mano che sali di livello.",
-"Creates a small shockwave on landing, knocking back enemies. Increased knockback strength with each Level Up!": "Crea una piccola onda d'urto all'atterraggio, respingendo i nemici. La forza di respingimento aumenta con ogni livello!",
-"Generates a Chug Splash effect when restoring shields. Decreased cooldown with each Level Up!": "Genera un effetto Chug Splash quando ripristini gli scudi. Tempo di recupero ridotto con ogni livello!",
-"Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well! Increased amount of resources received at each Level Up!": "Concede risorse extra al raccoglimento, con i compagni di squadra che hanno equipaggiato questo Sprite che ricevono anch'essi risorse extra! La quantità di risorse ricevute aumenta con ogni livello!",
-"Opening Chest grants increased pickaxe speed and movement speed.": "Aprire un Forziere concede maggiore velocità del piccone e velocità di movimento.",
+		"Increases reload speed, with a chance that reloading refunds ammo. Reload faster and higher chance of ammo refunds with each Level Up!": "Aumenta la velocità di ricarica, con la possibilità che la ricarica rimborsi le munizioni. Ricarica più veloce e maggiori possibilità di rimborso con ogni livello!",
+		"Reduces tactical sprint stamina drain when in water. Gain Slap at max level!": "Riduce il consumo di stamina dello sprint tattico quando sei in acqua. Ottieni lo Schiaffo al livello massimo!",
+		"Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage. Increased chance of spawning an extra loot item with each Level Up!": "Concede una possibilità di generare bottino extra dai Forzieri del Tesoro e annulla i danni da caduta. Maggiori possibilità di generare bottino extra con ogni livello!",
+		"Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at Max Level!": "Rivela Mappe del Tesoro e Manifesti di Ricercati. Genera una Mappa del Tesoro al Livello Massimo!",
+		"Reveals Sprites nearby and grants more items when opening Buried Chests. Sprite detection radius increases with each Level Up!": "Rivela gli Sprite vicini e concede più oggetti quando apri Forzieri Sepolti. Il raggio di rilevamento degli Sprite aumenta con ogni livello!",
+		"Restores health over time when in water. Increased amount of health with each Level Up!": "Ripristina salute nel tempo quando sei in acqua. La quantità di salute aumenta con ogni livello!",
+		"Grants a random item at each level, exploding with Mythic loot at Max Level. Loot value increases at each Level Up!": "Concede un oggetto casuale a ogni livello, esplodendo con bottino Mitico al Livello Massimo. Il valore del bottino aumenta con ogni livello!",
+		"Jumping into a fishing hole fishes it and gives some bonus loot. Get more loot as you level up.": "Saltare in una buca per pescare ti permette di pescare e ottenere del bottino bonus. Ottieni più bottino man mano che sali di livello.",
+		"Creates a small shockwave on landing, knocking back enemies. Increased knockback strength with each Level Up!": "Crea una piccola onda d'urto all'atterraggio, respingendo i nemici. La forza di respingimento aumenta con ogni livello!",
+		"Generates a Chug Splash effect when restoring shields. Decreased cooldown with each Level Up!": "Genera un effetto Chug Splash quando ripristini gli scudi. Tempo di recupero ridotto con ogni livello!",
+		"Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well! Increased amount of resources received at each Level Up!": "Concede risorse extra al raccoglimento, con i compagni di squadra che hanno equipaggiato questo Sprite che ricevono anch'essi risorse extra! La quantità di risorse ricevute aumenta con ogni livello!",
+		"Opening Chest grants increased pickaxe speed and movement speed.": "Aprire un Forziere concede maggiore velocità del piccone e velocità di movimento.",
         "Deploys a Healing Smoke Bomb at low health. Decreased cooldown and increased duration and healing with each Level Up!": "Rilascia una Bomba Fumogena Curativa quando hai poca salute. Cooldown ridotto e durata e cure aumentate a ogni livello!",
         "Grants regenerating Zero Point dash charges. Max charges increase and recharge time decrease with Level Up!": "Concede cariche di scatto Punto Zero rigeneranti. Le cariche massime aumentano e il tempo di ricarica diminuisce con il livello!",
         "Grants a Friendship Bubble when emoting with other players. Decreased cooldown with each Level Up!": "Concede una Bolla dell'Amicizia quando fai emote con altri giocatori. Cooldown ridotto a ogni livello!",
-	"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!":"Aumenta il danno del piccone e concede un aumento temporaneo di velocità quando il tuo scudo si rompe. Il danno del piccone e l'aumento di velocità crescono a ogni livello!",
+		"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!":"Aumenta il danno del piccone e concede un aumento temporaneo di velocità quando il tuo scudo si rompe. Il danno del piccone e l'aumento di velocità crescono a ogni livello!",
+		// -------- CHAPTER 8 SEASON 1 - INFINITE --------
+		"At max level, equip two Infinite Rarity items while you're an Infinite. Eliminate other Infinites to level it up to max, auto-extract, and obtain an Infinite-tier weapon.": "Al livello massimo, equipaggia due oggetti di rarità Infinite mentre sei un Infinite. Elimina altri Infinite per portarlo al livello massimo, estrarlo automaticamente e ottenere un'arma di livello Infinite.",
+		"Reduces all cooldown and recharge times.": "Riduce tutti i tempi di recupero e ricarica.",
+		"Crouch for a few seconds and become cloaked for a duration.": "Accovacciati per alcuni secondi per diventare invisibile temporaneamente.",
+		"Gain ammo with each level up. At max level, each elimination gives you ammo.": "Ottieni munizioni a ogni aumento di livello. Al livello massimo, ogni eliminazione ti fornisce munizioni.",
+		"Nearby squadmates get a portion of any healing consumable you use.": "I compagni di squadra nelle vicinanze ricevono una parte delle cure di qualsiasi consumabile curativo che utilizzi.",
+		"You can find food when looting containers. Food heals you more.": "Puoi trovare cibo saccheggiando i contenitori. Il cibo ti cura maggiormente.",
+		"Spawns a Shield Bubble Jr. when your Shield breaks.": "Genera una Bolla Scudo Jr. quando il tuo scudo si rompe.",
+		"Vehicles you ride have extra Health and consume fuel more slowly.": "I veicoli che utilizzi hanno più salute e consumano carburante più lentamente.",
+		"Sprites in your inventory gain a percentage of the Sprite XP you earn.": "Gli Sprite nel tuo inventario ricevono una percentuale dei Punti Esperienza Sprite che guadagni.",
+		"All healing consumables heal more.": "Tutti i consumabili curativi ripristinano più salute.",
+		"Ability not yet revealed.": "Abilità non ancora rivelata.",
     },
 
     en: {
@@ -17466,7 +17708,7 @@ const SPECIAL_RARITY_VARIANTS = new Set([
     'hacker',
     'bounty',
 
-    'trick', 'fortune', 'cursed'
+    'trick', 'fortune', 'cursed', 'infinite', 'unvaulted'
 ]);
 const VARIANT_BONUSES = {
 	basic:{ name:"Basic", bonus:"No bonus" },
@@ -17483,6 +17725,8 @@ const VARIANT_BONUSES = {
 	trick: { name:"Trick or Treat", bonus:"Chance to find candy when opening containers" },
 	fortune: { name:"Fortune", bonus:"Reveals nearby Chests" },
 	cursed: { name:"Cursed", bonus:"Increased chance of finding rare Sprites, take damage in water" },
+	infinite: { name: "Infinite", bonus: "Gain Sprite Dust every few seconds while inside Infinite POIs" },
+	unvaulted: { name: "Unvaulted", bonus: "Gain Sprite XP slightly faster while a returning Sprite is equipped" },
 };
 
 const VARIANT_GRADIENTS = {
@@ -17500,6 +17744,8 @@ const VARIANT_GRADIENTS = {
   trick:    'linear-gradient(135deg, #FF5500, #FF9900)',
   fortune: 'linear-gradient(135deg, #FF6B8A 0%, #E63950 12%, #C41E3A 25%, #8B0000 40%, #FF2E63 55%, #A00020 70%, #6B0000 85%, #3A0000 100%)',
   cursed:  'linear-gradient(135deg, #7CB342 0%, #6B8E23 18%, #8B7355 35%, #6B6B6B 55%, #5D4037 75%, #3A3A3A 90%, #2E2E2E 100%)',
+  infinite: 'linear-gradient(135deg, #25DCEB, #168FEA, #7656E8, #EC72D0)',
+  unvaulted: 'linear-gradient(135deg, #172554 0%, #3B82F6 50%, #BFDBFE 100%)',
 };
 
 const RARITY_COST = {
@@ -18903,6 +19149,10 @@ const TRANSLATIONS = {
 		banner_title_season5: "CAPITOLO 7 • STAGIONE 5",
 		variant_fortune: "Fortuna",
 		variant_cursed: "Maledetto",
+		variant_infinite: "Infinito",
+		variant_unvaulted: "Ritornato",
+		bonus_infinite: "Ottieni Polvere di Sprite ogni pochi secondi nelle Infinite POI",
+		bonus_unvaulted: "Ottieni Punti Esperienza Sprite leggermente più velocemente quando equipaggi uno Sprite ritornato",
 		bonus_fortune: "Rivela i forzieri vicini",
 		bonus_cursed: "Maggiore possibilità di trovare Sprite rari, subisci danni in acqua",
 		shortcut_secret: "Overlay Tesori (solo C7S5)",
@@ -19635,6 +19885,10 @@ const TRANSLATIONS = {
 		banner_title_season5: "CHAPTER 7 • SEASON 5",
 		variant_fortune: "Fortune",
 		variant_cursed: "Cursed",
+		variant_infinite: "Infinite",
+		variant_unvaulted: "Unvaulted",
+		bonus_infinite: "Gain Sprite Dust every few seconds while inside Infinite POIs",
+		bonus_unvaulted: "Gain Sprite XP slightly faster while a returning Sprite is equipped",
 		bonus_fortune: "Reveals nearby Chests",
 		bonus_cursed: "Increased chance of finding rare Sprites, take damage in water",
 		shortcut_secret: "Treasures Overlay (C7S5 only)",
@@ -22137,7 +22391,7 @@ function populateVariantFilter() {
 
   // Ordine fisso per non ballare ad ogni cambio
 
-  const order = ['basic','gold','gummy','galaxy','holofoil','cube','gem','quack','cheat','hacker','bounty','trick','fortune','cursed'];
+  const order = ['basic','gold','gummy','galaxy','holofoil','cube','gem','quack','cheat','hacker','bounty','trick','fortune','cursed','infinite','unvaulted'];
   select.innerHTML = '';
 
   // Opzione "Tutte"
@@ -23829,7 +24083,9 @@ async function selectIndex(i, skipFade = false) {
 		bounty: TRANSLATIONS[currentLang]?.variant_bounty || 'Bounty Hunter',
 		trick: TRANSLATIONS[currentLang]?.variant_trick || 'Trick or Treat',
 		fortune:  TRANSLATIONS[currentLang]?.variant_fortune  || 'Fortune',
-    					   cursed:   TRANSLATIONS[currentLang]?.variant_cursed   || 'Cursed',
+		cursed:   TRANSLATIONS[currentLang]?.variant_cursed   || 'Cursed',
+		infinite: TRANSLATIONS[currentLang]?.variant_infinite || 'Infinite',
+		unvaulted: TRANSLATIONS[currentLang]?.variant_unvaulted || 'Unvaulted',
   };
 
   sp.variants.forEach(v => {
@@ -34083,6 +34339,8 @@ function getVariantColor(variant) {
 		trick:    '#FF7A00',
         fortune: '#C41E3A', 
         cursed:  '#7CB342',
+		infinite:  '#10B981',
+		unvaulted: '#60A5FA',
     };
     return map[variant] || '#e6f0f6';
 }
