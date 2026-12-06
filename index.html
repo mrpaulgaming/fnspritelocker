@@ -11253,6 +11253,59 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
 }
 
 
+/* OUT OF TIME - Exclusive Nox variant */
+
+.variant-btn.out .dot,
+.fan-dot.dot-out {
+    background: linear-gradient(
+        135deg,
+        #17132F 0%,
+        #5141A5 35%,
+        #A78BFA 65%,
+        #F4C56A 100%
+    );
+
+    box-shadow:
+        0 0 6px rgba(167, 139, 250, 0.65),
+        0 0 12px rgba(244, 197, 106, 0.3);
+}
+
+.variant-btn.out:hover {
+    box-shadow:
+        0 0 10px rgba(167, 139, 250, 0.5),
+        0 0 18px rgba(244, 197, 106, 0.25);
+}
+
+
+/* INFINITE VARIANT DOT */
+
+.variant-btn.infinite .dot,
+.fan-dot.dot-infinite {
+    background: linear-gradient(
+        135deg,
+        #25DCEB 0%,
+        #168FEA 30%,
+        #7656E8 65%,
+        #EC72D0 100%
+    );
+
+    box-shadow:
+        0 0 5px rgba(37, 220, 235, 0.55),
+        0 0 10px rgba(118, 86, 232, 0.35);
+}
+
+/* OUT OF TIME - tag nel box Variant Information */
+.badge-variant-out {
+    background: linear-gradient(
+        120deg,
+        rgba(65, 35, 105, 0.28),
+        rgba(155, 125, 210, 0.20),
+        rgba(255, 195, 110, 0.16)
+    );
+    color: #D9C5FF;
+    border: 1px solid rgba(180, 145, 235, 0.55);
+}
+
 </style>
 </head>
 <style>
@@ -14370,31 +14423,104 @@ const markerIcons = {};
 // --- CATEGORIE MARKER ---
 
 const MARKER_CATEGORIES = {
-  chests:   { labelKey: 'marker_cat_chests',   icons: ['chest', 'rare-chest', 'sprite-chest', 'vault', 'loot-cannon', 'wanted-posters', 'temple-key', 'pumpkin-chest', 'one-piece-chest'] },
-  ammo:     { labelKey: 'marker_cat_ammo',     icons: ['ammo-box', 'register', 'safe', 'produce-box'] },
-  healing:  { labelKey: 'marker_cat_healing',  icons: ['campfire', 'vending-machine', 'mending-machine', 'slurp-barrel', 'slurp-truck'] },
-  fishing:  { labelKey: 'marker_cat_fishing',  icons: ['fishing-spot', 'fishing-rod'] },
-  vehicles: { labelKey: 'marker_cat_vehicles', icons: ['whiplash', 'motorboat', 'trail-smasher', 'reboot-van', 'off-road-tires'] },
-  special:  { labelKey: 'marker_cat_special',  icons: ['cheat-code', 'override-console', 'extraction-site', 'port-a-potty', 'service-station', 'boss', 'bush', 'dumpster', 'sonic-boost', 'launch-pads', 'cannons'] },
-  movement: { labelKey: 'marker_cat_movement', icons: ['zipline'] },
-  npcs:     { labelKey: 'marker_cat_npcs',     icons: [
+  loot: {
+    labelKey: 'marker_cat_loot',
+    icons: [
+      'chest',
+      'rare-chest',
+      'infinite-chest',
+      'infinite-vault',
+      'infinite-tower',
+      'loot-cannon',
+      'ammo-box',
+      'vending-machine'
+    ]
+  },
 
-    // C7S4
+  sprites: {
+    labelKey: 'marker_cat_sprites',
+    icons: [
+      'sprite-chest',
+      'extraction-site'
+    ]
+  },
 
-    'bastian','champion_focus','grace_grown','jack_a_nape','kittywins',
-    'knuckles','lucy','mali','peak_scout','phantom','shadow','sonic',
-    'the_guardian','the_innovation','the_order_nite','the_prophecy_nite',
-    'the_singularity_nite','vengeance_jones','wrixel','adam_smasher',
-    'bonnie','chica','dr_eggman','foxy','freddy_fazbear','freddy_krueger',
-    'hush','nite_guard','the_order',
+  movement: {
+    labelKey: 'marker_cat_movement',
+    icons: [
+      'launch-pads',
+      'zipline',
+      'port-a-potty',
+      'rift'
+    ]
+  },
 
-    // C7S5
+  vehicles: {
+    labelKey: 'marker_cat_vehicles',
+    icons: [
+      'off-road-tires',
+      'service-station',
+      'gas-station'
+    ]
+  },
 
-    'kawaii_leader','buccaneer_jones','charlotte_sensei',
-    'luffy','nami','zoro','sanji','usopp',
+  healing: {
+    labelKey: 'marker_cat_healing',
+    icons: [
+      'campfire',
+      'produce-box',
+      'slurp-barrel',
+      'slurp-truck',
+      'slurp-tank',
+      'ice-machine',
+      'mushroom'
+    ]
+  },
 
-    'asap_rocky','lil_uzi'
-  ]},
+  fishing: {
+    labelKey: 'marker_cat_fishing',
+    icons: [
+      'fishing-rod',
+      'fishing-spot'
+    ]
+  },
+
+  other: {
+    labelKey: 'marker_cat_other',
+    icons: [
+      'reboot-van',
+      'bush',
+      'dumpster'
+    ]
+  },
+
+  npcs: {
+    labelKey: 'marker_cat_npcs',
+    icons: [
+      // C7S4
+      'bastian','champion_focus','grace_grown','jack_a_nape','kittywins',
+      'knuckles','lucy','mali','peak_scout','phantom','shadow','sonic',
+      'the_guardian','the_innovation','the_order_nite','the_prophecy_nite',
+      'the_singularity_nite','vengeance_jones','wrixel','adam_smasher',
+      'bonnie','chica','dr_eggman','foxy','freddy_fazbear','freddy_krueger',
+      'hush','nite_guard','the_order',
+
+      // C7S5
+      'kawaii_leader','buccaneer_jones','charlotte_sensei',
+      'luffy','nami','zoro','sanji','usopp','asap_rocky','lil_uzi',
+
+      // C8S1
+      'aria',
+      'asher',
+      'rosie',
+      'sgt-drake',
+      'thor',
+      'vexx',
+      'joey-caliente',
+      'wall-warden-brite-bomber',
+      'wall-warden-peely'
+    ]
+  }
 };
 
 // ─────────────────────────────────────────────────────────
@@ -14405,70 +14531,43 @@ const MARKER_CATEGORIES = {
 
 const ICON_SEASONS = {
 
-  // 🎁 Chests & loot
+  // C6S1 - C6S3 - C7S3 - C7S4 - C7S5 - C8S1
+  'chest':            ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'rare-chest':       ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'vault':            ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'ammo-box':         ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'produce-box':      ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'campfire':         ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'vending-machine':  ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'slurp-barrel':     ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'slurp-truck':      ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'fishing-spot':     ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'fishing-rod':      ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'port-a-potty':     ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'service-station':  ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'reboot-van':       ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'bush':             ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'dumpster':         ['6-1','6-3','7-3','7-4','7-5','8-1'],
+  'zipline':          ['6-1','6-3','7-3','7-4','7-5','8-1'],
 
-  'chest':            ['6-1','6-3','7-3','7-4','7-5'],
-  'rare-chest':       ['6-1','6-3','7-3','7-4','7-5'],
-  'sprite-chest':     ['7-3','7-4','7-5'],
-  'vault':            ['6-1','6-3','7-3','7-4','7-5'],
+  // C7S3 - C7S4 - C7S5 - C8S1
+  'sprite-chest':     ['7-3','7-4','7-5','8-1'],
+  'launch-pads':      ['7-3','7-4','7-5','8-1'],
+  'off-road-tires':   ['7-3','7-4','7-5','8-1'],
 
-  // 📦 Ammo & box
-
-  'ammo-box':         ['6-1','6-3','7-3','7-4','7-5'],
-  'register':         ['6-1','6-3','7-3','7-4','7-5'],
-  'safe':             ['6-1','6-3','7-3','7-4','7-5'],
-  'produce-box':      ['6-1','6-3','7-3','7-4','7-5'],
-
-  // 💚 Healing
-
-  'campfire':         ['6-1','6-3','7-3','7-4','7-5'],
-  'vending-machine':  ['6-1','6-3','7-3','7-4','7-5'],
-  'mending-machine':  ['6-1','6-3','7-3','7-4','7-5'],
-  'slurp-barrel':     ['6-1','6-3','7-3','7-4','7-5'],
-  'slurp-truck':      ['6-1','6-3','7-3','7-4','7-5'],
-
-  // 🎣 Fishing
-
-  'fishing-spot':     ['6-1','6-3','7-3','7-4','7-5'],
-  'fishing-rod':      ['6-1','6-3','7-3','7-4','7-5'],
-
-  // 🚗 Vehicles
-
-  'whiplash':         ['6-1','6-3','7-3','7-4','7-5'],
-  'motorboat':        ['6-1','6-3','7-3','7-4','7-5'],
-  'trail-smasher':    ['6-1','6-3','7-3','7-4','7-5'],
-  'reboot-van':       ['6-1','6-3','7-3','7-4','7-5'],
-  'off-road-tires':   ['6-1','6-3','7-3','7-4','7-5'],
-
-  // ✨ Special generici
-
-  'port-a-potty':     ['6-1','6-3','7-3','7-4','7-5'],
-  'service-station':  ['6-1','6-3','7-3','7-4','7-5'],
-  'dumpster':         ['6-1','6-3','7-3','7-4','7-5'],
-  'bush':             ['6-1','6-3','7-3','7-4','7-5'],
-  'boss':             ['6-1','6-3','7-3','7-4','7-5'],
-  'launch-pads':      ['6-1','6-3','7-3','7-4','7-5'],
-
-  // 🚀 Movement
-
-  'zipline':          ['6-1','6-3','7-3','7-4','7-5'],
-
-  // 🏛️ C6S1 specific
-
-  'temple-key':       ['6-1'],
-
-  // 🎃 C7S4 specifici
-
+  // C7S4
   'cheat-code':       ['7-4'],
   'override-console': ['7-4'],
-  'extraction-site':  ['7-4'],
+  'extraction-site':  ['7-4', '8-1'],
   'pumpkin-chest':    ['7-4'],
   'sonic-boost':      ['7-4'],
 
-  // 🏴‍☠️ One Piece (C7S5)
+  // C6S1
+  'temple-key':       ['6-1'],
 
+  // C7S5
   'one-piece-chest':  ['7-5'],
-  'loot-cannon':      ['7-5'],
+  'loot-cannon':      ['7-5', '8-1'],
   'wanted-posters':   ['7-5'],
   'cannons':          ['7-5'],
   'buccaneer_jones':  ['7-5'],
@@ -14482,8 +14581,7 @@ const ICON_SEASONS = {
   'asap_rocky':       ['7-5'],
   'lil_uzi':          ['7-5'],
 
-  // 👥 NPC C7S4
-
+  // NPC C7S4
   'bastian':               ['7-4'],
   'champion_focus':        ['7-4'],
   'grace_grown':           ['7-4'],
@@ -14513,6 +14611,33 @@ const ICON_SEASONS = {
   'hush':                  ['7-4'],
   'nite_guard':            ['7-4'],
   'the_order':             ['7-4'],
+
+  // C8S1 - Loot
+  'infinite-chest':        ['8-1'],
+  'infinite-vault':        ['8-1'],
+  'infinite-tower':        ['8-1'],
+
+  // C8S1 - Movement
+  'rift':                  ['8-1'],
+
+  // C8S1 - Vehicles
+  'gas-station':           ['8-1'],
+
+  // C8S1 - Healing
+  'slurp-tank':            ['8-1'],
+  'ice-machine':           ['8-1'],
+  'mushroom':              ['8-1'],
+
+  // C8S1 - NPCs
+  'aria':                  ['8-1'],
+  'asher':                 ['8-1'],
+  'rosie':                 ['8-1'],
+  'sgt-drake':             ['8-1'],
+  'thor':                  ['8-1'],
+  'vexx':                  ['8-1'],
+  'joey-caliente':         ['8-1'],
+  'wall-warden-brite-bomber': ['8-1'],
+  'wall-warden-peely':     ['8-1']
 };
 
 // Helper: dato il season corrente, ritorna true se l'icona è valida
@@ -14825,7 +14950,7 @@ function loadMarkerIcons() {
 	'sonic-boost':   'assets/icons/sonic-boost.png',
 	'pumpkin-chest':   'assets/icons/pumpkin-chest.png',
 	'one-piece-chest': 'assets/icons/one-piece-chest.png',
-'bastian': 'assets/icons/bastian.png',
+	'bastian': 'assets/icons/bastian.png',
     'champion_focus': 'assets/icons/champion.png',
     'grace_grown': 'assets/icons/grace.png',
     'jack_a_nape': 'assets/icons/jack.png',
@@ -14854,19 +14979,46 @@ function loadMarkerIcons() {
     'hush': 'assets/icons/hush.png',
     'nite_guard': 'assets/icons/nite.png', 
     'the_order': 'assets/icons/orderr.png', 
-'loot-cannon': 'assets/icons/loot-cannon.png',
-'wanted-posters': 'assets/icons/wanted-poster.png',
-'cannons': 'assets/icons/cannons.png',
-'kawaii_leader':    'assets/icons/team-leader.png',
-'luffy':            'assets/icons/luffy.png',
-'buccaneer_jones':  'assets/icons/buccaneer-jones.png',
-'charlotte_sensei': 'assets/icons/charlotte.png',
-'lil_uzi':          'assets/icons/vert.png',
-'asap_rocky':       'assets/icons/asap.png',
-'usopp':            'assets/icons/usopp.png',
-'sanji':            'assets/icons/sanji.png',
-'zoro':             'assets/icons/zoro.png',
-'nami':             'assets/icons/nami.png',
+	'loot-cannon': 'assets/icons/loot-cannon.png',
+	'wanted-posters': 'assets/icons/wanted-poster.png',
+	'cannons': 'assets/icons/cannons.png',
+	'kawaii_leader':    'assets/icons/team-leader.png',
+	'luffy':            'assets/icons/luffy.png',
+	'buccaneer_jones':  'assets/icons/buccaneer-jones.png',
+	'charlotte_sensei': 'assets/icons/charlotte.png',
+	'lil_uzi':          'assets/icons/vert.png',
+	'asap_rocky':       'assets/icons/asap.png',
+	'usopp':            'assets/icons/usopp.png',
+	'sanji':            'assets/icons/sanji.png',
+	'zoro':             'assets/icons/zoro.png',
+	'nami':             'assets/icons/nami.png',
+    // C8S1 - Loot
+    'infinite-chest': 'assets/icons/infinite-chest.png',
+    'infinite-vault': 'assets/icons/infinite-vault.png',
+    'infinite-tower': 'assets/icons/infinite-tower.png',
+
+    // C8S1 - Movement
+    'rift': 'assets/icons/rift.png',
+    'launch-pads': 'assets/icons/launch-pads.png',
+
+    // C8S1 - Vehicles
+    'gas-station': 'assets/icons/gas-station.png',
+
+    // C8S1 - Healing
+    'slurp-tank': 'assets/icons/slurp-tank.png',
+    'ice-machine': 'assets/icons/ice-machine.png',
+    'mushroom': 'assets/icons/mushroom.png',
+
+    // C8S1 - NPCs
+    'aria': 'assets/icons/aria.png',
+    'asher': 'assets/icons/asher.png',
+    'rosie': 'assets/icons/rosie.png',
+    'sgt-drake': 'assets/icons/sgt-drake.png',
+    'thor': 'assets/icons/thor.png',
+    'vexx': 'assets/icons/vexx.png',
+    'joey-caliente': 'assets/icons/joey-caliente.png',
+    'wall-warden-brite-bomber': 'assets/icons/wall-warden-brite-bomber.png',
+    'wall-warden-peely': 'assets/icons/wall-warden-peely.png'
   };
 
   Object.entries(iconUrls).forEach(([key, url]) => {
@@ -14922,47 +15074,74 @@ function populateMarkerDropdown() {
     'pumpkin-chest':    { label: 'Pumpkin Chest',      path: 'assets/icons/pumpkin-chest.png' },
     'one-piece-chest':        { label: 'One Piece Chest',       path: 'assets/icons/one-piece-chest.png' },
     'bastian':               { label: 'Bastian',               path: 'assets/icons/bastian.png' },
-'champion_focus':        { label: 'Champion Focus',        path: 'assets/icons/champion.png' },
-'grace_grown':           { label: 'Grace Grown',           path: 'assets/icons/grace.png' },
-'jack_a_nape':           { label: 'Jack-a-Nape',           path: 'assets/icons/jack.png' },
-'kittywins':             { label: 'KittyWins',             path: 'assets/icons/kitty.png' },
-'knuckles':              { label: 'Knuckles the Echidna',  path: 'assets/icons/knuckles.png' },
-'lucy':                  { label: 'Lucy',                  path: 'assets/icons/lucy.png' },
-'mali':                  { label: 'Mali',                  path: 'assets/icons/mali.png' },
-'peak_scout':            { label: 'PEAK Scout',            path: 'assets/icons/peak.png' },
-'phantom':               { label: 'Phantom',               path: 'assets/icons/phantom.png' },
-'shadow':                { label: 'Shadow The Hedgehog',   path: 'assets/icons/shadow.png' },
-'sonic':                 { label: 'Sonic The Hedgehog',    path: 'assets/icons/sonic.png' },
-'the_guardian':          { label: 'The Guardian',          path: 'assets/icons/guardian.png' },
-'the_innovation':        { label: 'The Innovation',        path: 'assets/icons/innovation.png' },
-'the_order_nite':        { label: 'The Order (Nite)',      path: 'assets/icons/order.png' },
-'the_prophecy_nite':     { label: 'The Prophecy (Nite)',   path: 'assets/icons/prophecy.png' },
-'the_singularity_nite':  { label: 'The Singularity (Nite)',path: 'assets/icons/singularity.png' },
-'vengeance_jones':       { label: 'Vengeance Jones',       path: 'assets/icons/jones.png' },
-'wrixel':                { label: 'Wrixel (Ziggy)',        path: 'assets/icons/wrixell.png' },
-'adam_smasher':          { label: 'Adam Smasher',          path: 'assets/icons/smasher.png' },
-'bonnie':                { label: 'Bonnie the Rabbit',     path: 'assets/icons/bonnie.png' },
-'chica':                 { label: 'Chica the Chicken',     path: 'assets/icons/chica.png' },
-'dr_eggman':             { label: 'Dr. Eggman',            path: 'assets/icons/eggsman.png' },
-'freddy_fazbear':        { label: 'Freddy Fazbear',        path: 'assets/icons/freddy.png' },
-'foxy':                 				   {   label:    'Foxy The Pirate',                        path:    'assets/icons/foxy.png' },
-'freddy_krueger':        { label: 'Freddy Krueger',        path: 'assets/icons/krueger.png' },
-'hush':                  { label: 'Hush',                  path: 'assets/icons/hush.png' },
-'nite_guard':            { label: 'NITE Unit Guard',       path: 'assets/icons/nite.png' },
-'the_order':             { label: 'The Order',             path: 'assets/icons/orderr.png' },
-'cannons': { label: 'Cannons', path: 'assets/icons/cannons.png' },
-'loot-cannon': { label: 'Loot Cannon', path: 'assets/icons/loot-cannon.png' },
-'wanted-posters': { label: 'Wanted Posters', path: 'assets/icons/wanted-poster.png' },
-'buccaneer_jones': { label: 'Buccaneer Brigand Jones', path: 'assets/icons/buccaneer-jones.png' },
-'charlotte_sensei': { label: 'Charlotte-Sensei', path: 'assets/icons/charlotte.png' },
-'kawaii_leader': { label: 'Kawaii Team Leader', path: 'assets/icons/team-leader.png' },
-'luffy': { label: 'Monkey D. Luffy', path: 'assets/icons/luffy.png' },
-'nami': { label: 'Nami', path: 'assets/icons/nami.png' },
-'zoro': { label: 'Roronoa Zoro', path: 'assets/icons/zoro.png' },
-'sanji': { label: 'Sanji', path: 'assets/icons/sanji.png' },
-'usopp': { label: 'Usopp', path: 'assets/icons/usopp.png' },
-'asap_rocky': { label: 'A$AP Rocky', path: 'assets/icons/asap.png' },
-'lil_uzi': { label: "Lil' Uzi Vert", path: 'assets/icons/vert.png' },
+	'champion_focus':        { label: 'Champion Focus',        path: 'assets/icons/champion.png' },
+	'grace_grown':           { label: 'Grace Grown',           path: 'assets/icons/grace.png' },
+	'jack_a_nape':           { label: 'Jack-a-Nape',           path: 'assets/icons/jack.png' },
+	'kittywins':             { label: 'KittyWins',             path: 'assets/icons/kitty.png' },
+	'knuckles':              { label: 'Knuckles the Echidna',  path: 'assets/icons/knuckles.png' },
+	'lucy':                  { label: 'Lucy',                  path: 'assets/icons/lucy.png' },
+	'mali':                  { label: 'Mali',                  path: 'assets/icons/mali.png' },
+	'peak_scout':            { label: 'PEAK Scout',            path: 'assets/icons/peak.png' },
+	'phantom':               { label: 'Phantom',               path: 'assets/icons/phantom.png' },
+	'shadow':                { label: 'Shadow The Hedgehog',   path: 'assets/icons/shadow.png' },
+	'sonic':                 { label: 'Sonic The Hedgehog',    path: 'assets/icons/sonic.png' },
+	'the_guardian':          { label: 'The Guardian',          path: 'assets/icons/guardian.png' },
+	'the_innovation':        { label: 'The Innovation',        path: 'assets/icons/innovation.png' },
+	'the_order_nite':        { label: 'The Order (Nite)',      path: 'assets/icons/order.png' },
+	'the_prophecy_nite':     { label: 'The Prophecy (Nite)',   path: 'assets/icons/prophecy.png' },
+	'the_singularity_nite':  { label: 'The Singularity (Nite)',path: 'assets/icons/singularity.png' },
+	'vengeance_jones':       { label: 'Vengeance Jones',       path: 'assets/icons/jones.png' },
+	'wrixel':                { label: 'Wrixel (Ziggy)',        path: 'assets/icons/wrixell.png' },
+	'adam_smasher':          { label: 'Adam Smasher',          path: 'assets/icons/smasher.png' },
+	'bonnie':                { label: 'Bonnie the Rabbit',     path: 'assets/icons/bonnie.png' },
+	'chica':                 { label: 'Chica the Chicken',     path: 'assets/icons/chica.png' },
+	'dr_eggman':             { label: 'Dr. Eggman',            path: 'assets/icons/eggsman.png' },
+	'freddy_fazbear':        { label: 'Freddy Fazbear',        path: 'assets/icons/freddy.png' },
+	'foxy':                 				   {   label:    'Foxy The Pirate',                        path:    'assets/icons/foxy.png' },
+	'freddy_krueger':        { label: 'Freddy Krueger',        path: 'assets/icons/krueger.png' },
+	'hush':                  { label: 'Hush',                  path: 'assets/icons/hush.png' },
+	'nite_guard':            { label: 'NITE Unit Guard',       path: 'assets/icons/nite.png' },
+	'the_order':             { label: 'The Order',             path: 'assets/icons/orderr.png' },
+	'cannons': { label: 'Cannons', path: 'assets/icons/cannons.png' },
+	'loot-cannon': { label: 'Loot Cannon', path: 'assets/icons/loot-cannon.png' },
+	'wanted-posters': { label: 'Wanted Posters', path: 'assets/icons/wanted-poster.png' },
+	'buccaneer_jones': { label: 'Buccaneer Brigand Jones', path: 'assets/icons/buccaneer-jones.png' },
+	'charlotte_sensei': { label: 'Charlotte-Sensei', path: 'assets/icons/charlotte.png' },
+	'kawaii_leader': { label: 'Kawaii Team Leader', path: 'assets/icons/team-leader.png' },
+	'luffy': { label: 'Monkey D. Luffy', path: 'assets/icons/luffy.png' },
+	'nami': { label: 'Nami', path: 'assets/icons/nami.png' },
+	'zoro': { label: 'Roronoa Zoro', path: 'assets/icons/zoro.png' },
+	'sanji': { label: 'Sanji', path: 'assets/icons/sanji.png' },
+	'usopp': { label: 'Usopp', path: 'assets/icons/usopp.png' },
+	'asap_rocky': { label: 'A$AP Rocky', path: 'assets/icons/asap.png' },
+	'lil_uzi': { label: "Lil' Uzi Vert", path: 'assets/icons/vert.png' },
+	    // C8S1 - Loot
+    'infinite-chest':  { label: 'Infinite Chest',  path: 'assets/icons/infinite-chest.png' },
+    'infinite-vault':  { label: 'Infinite Vault',  path: 'assets/icons/infinite-vault.png' },
+    'infinite-tower':  { label: 'Infinite Tower',  path: 'assets/icons/infinite-tower.png' },
+
+    // C8S1 - Movement
+    'rift':            { label: 'Rift',            path: 'assets/icons/rift.png' },
+    'launch-pads':     { label: 'Launch Pad',      path: 'assets/icons/launch-pads.png' },
+
+    // C8S1 - Vehicles
+    'gas-station':     { label: 'Gas Station',     path: 'assets/icons/gas-station.png' },
+
+    // C8S1 - Healing
+    'slurp-tank':      { label: 'Slurp Tank',      path: 'assets/icons/slurp-tank.png' },
+    'ice-machine':     { label: 'Ice Machine',     path: 'assets/icons/ice-machine.png' },
+    'mushroom':        { label: 'Mushroom',        path: 'assets/icons/mushroom.png' },
+
+    // C8S1 - NPCs
+    'aria':                    { label: 'Aria',                    path: 'assets/icons/aria.png' },
+    'asher':                   { label: 'Asher',                   path: 'assets/icons/asher.png' },
+    'rosie':                   { label: 'Rosie',                   path: 'assets/icons/rosie.png' },
+    'sgt-drake':               { label: 'Sgt. Drake',               path: 'assets/icons/sgt-drake.png' },
+    'thor':                    { label: 'Thor',                     path: 'assets/icons/thor.png' },
+    'vexx':                    { label: 'Vexx',                     path: 'assets/icons/vexx.png' },
+    'joey-caliente':           { label: 'Joey Caliente',            path: 'assets/icons/joey-caliente.png' },
+    'wall-warden-brite-bomber': { label: 'Wall Warden Brite Bomber', path: 'assets/icons/wall-warden-brite-bomber.png' },
+    'wall-warden-peely':        { label: 'Wall Warden Peely',        path: 'assets/icons/wall-warden-peely.png' },
   };
   menu.innerHTML = '';
   const currentSeason = currentMapSeason;
@@ -16450,21 +16629,10 @@ const SPRITES = [
     unreleasedVariants: [],
     rarity: "mythic",
     unreleased: false,
-
     prices: { basic: 2000, infinite: 2400 },
-
-    location: "Unknown",
-    dropChances: {
-        spriteChests: "0.0001%",
-        chests: "0.0000002%",
-        rareChests: "0.0000005%",
-        supplyDrops: "0.0000005%"
-    },
-
-    spawn: { basic: "0%", infinite: "0%" },
+    spawn: { basic: "0.0001%", infinite: "0.0001%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations",
-    levelUpBonus: "Eliminating other Infinites levels this Sprite up to max."
+    levelUp: "📦 Chests | 💀 Eliminations"
 },
 
 // --- NOX ---
@@ -16477,13 +16645,10 @@ const SPRITES = [
     unreleasedVariants: [],
     rarity: "legendary",
     unreleased: false,
-
     prices: { basic: 100, out: 2100, infinite: 2100 },
-
-    spawn: { basic: "0%", infinite: "0%" },
-    obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations",
-    levelUpBonus: "Reduction increases with each Level Up!"
+    spawn: { basic: "0%", out: "0%", infinite: "0%" },
+    obtain: { basic: "chest", out: "chest", infinite: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
 },
 
 // --- DIRK ---
@@ -16496,21 +16661,10 @@ const SPRITES = [
     unreleasedVariants: [],
     rarity: "legendary",
     unreleased: false,
-
     prices: { basic: 1750, infinite: 2100 },
-
-    location: "Spotted in tests!",
-    dropChances: {
-        spriteChests: "5%",
-        chests: "0.03%",
-        rareChests: "0.07%",
-        supplyDrops: "0.07%"
-    },
-
-    spawn: { basic: "0%", infinite: "0%" },
+    spawn: { basic: "5%", infinite: "5%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations",
-    levelUpBonus: "Duration increases with each Level Up!"
+    levelUp: "📦 Chests | 💀 Eliminations"
 },
 
 // --- CAMMO ---
@@ -16523,21 +16677,10 @@ const SPRITES = [
     unreleasedVariants: [],
     rarity: "legendary",
     unreleased: false,
-
     prices: { basic: 1750, infinite: 2100 },
-
-    location: "Found rarely in Sprite Chests",
-    dropChances: {
-        spriteChests: "5%",
-        chests: "0.03%",
-        rareChests: "0.07%",
-        supplyDrops: "0.07%"
-    },
-
-    spawn: { basic: "0%", infinite: "0%" },
+    spawn: { basic: "5%", infinite: "5%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations",
-    levelUpBonus: "Gain ammo with each Level Up!"
+    levelUp: "📦 Chests | 💀 Eliminations"
 },
 
 // --- BURDIE ---
@@ -16550,20 +16693,10 @@ const SPRITES = [
     unreleasedVariants: [],
     rarity: "epic",
     unreleased: false,
-
     prices: { basic: 1500, infinite: 1800 },
-
-    dropChances: {
-        spriteChests: "18.33%",
-        chests: "0.25%",
-        rareChests: "0.62%",
-        supplyDrops: "0.62%"
-    },
-
-    spawn: { basic: "0%", infinite: "0%" },
+    spawn: { basic: "18.33%", infinite: "18.33%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations",
-    levelUpBonus: "Shared amount increases with each Level Up!"
+    levelUp: "📦 Chests | 💀 Eliminations"
 },
 
 // --- DURRRY ---
@@ -16576,20 +16709,10 @@ const SPRITES = [
     unreleasedVariants: [],
     rarity: "epic",
     unreleased: false,
-
     prices: { basic: 1500, infinite: 1800 },
-
-    dropChances: {
-        spriteChests: "18.33%",
-        chests: "0.25%",
-        rareChests: "0.62%",
-        supplyDrops: "0.62%"
-    },
-
-    spawn: { basic: "0%", infinite: "0%" },
+    spawn: { basic: "18.33%", infinite: "18.33%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations",
-    levelUpBonus: "Chance increases with each Level Up!"
+    levelUp: "📦 Chests | 💀 Eliminations"
 },
 
 // --- MADDIVAL ---
@@ -16602,21 +16725,10 @@ const SPRITES = [
     unreleasedVariants: [],
     rarity: "epic",
     unreleased: false,
-
     prices: { basic: 1500, infinite: 1800 },
-
-    location: "Found rarely in Sprite Chests",
-    dropChances: {
-        spriteChests: "18.33%",
-        chests: "0.25%",
-        rareChests: "0.62%",
-        supplyDrops: "0.62%"
-    },
-
-    spawn: { basic: "0%", infinite: "0%" },
+    spawn: { basic: "18.33%", infinite: "18.33%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations",
-    levelUpBonus: "Bubble duration increases with each Level Up!"
+    levelUp: "📦 Chests | 💀 Eliminations"
 },
 
 // --- FIXEM ---
@@ -16629,20 +16741,10 @@ const SPRITES = [
     unreleasedVariants: [],
     rarity: "rare",
     unreleased: false,
-
     prices: { basic: 1250, infinite: 1500 },
-
-    dropChances: {
-        spriteChests: "11.67%",
-        chests: "0.4%",
-        rareChests: "1%",
-        supplyDrops: "1%"
-    },
-
-    spawn: { basic: "0%", infinite: "0%" },
+    spawn: { basic: "11.67%", infinite: "11.67%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations",
-    levelUpBonus: "Extra health increases with each Level Up!"
+    levelUp: "📦 Chests | 💀 Eliminations"
 },
 
 // --- SPECKS ---
@@ -16655,21 +16757,10 @@ const SPRITES = [
     unreleasedVariants: [],
     rarity: "rare",
     unreleased: false,
-
     prices: { basic: 1250, infinite: 1500 },
-
-    location: "Spotted in tests!",
-    dropChances: {
-        spriteChests: "11.67%",
-        chests: "0.4%",
-        rareChests: "1%",
-        supplyDrops: "1%"
-    },
-
-    spawn: { basic: "0%", infinite: "0%" },
+    spawn: { basic: "11.67%", infinite: "11.67%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations",
-    levelUpBonus: "Percentage increases with each Level Up!"
+    levelUp: "📦 Chests | 💀 Eliminations"
 },
 
 // --- STITCHUP ---
@@ -16682,21 +16773,10 @@ const SPRITES = [
     unreleasedVariants: [],
     rarity: "rare",
     unreleased: false,
-
     prices: { basic: 1250, infinite: 1500 },
-
-    location: "Spotted in tests!",
-    dropChances: {
-        spriteChests: "11.67%",
-        chests: "0.4%",
-        rareChests: "1%",
-        supplyDrops: "1%"
-    },
-
-    spawn: { basic: "0%", infinite: "0%" },
+    spawn: { basic: "11.67%", infinite: "11.67%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations",
-    levelUpBonus: "Bonus increases with each Level Up!"
+    levelUp: "📦 Chests | 💀 Eliminations"
 },
 
 ];
@@ -17874,7 +17954,7 @@ const SPECIAL_RARITY_VARIANTS = new Set([
     'hacker',
     'bounty',
 
-    'trick', 'fortune', 'cursed', 'infinite', 'unvaulted'
+    'trick', 'fortune', 'cursed', 'infinite', 'unvaulted', 'out'
 ]);
 const VARIANT_BONUSES = {
 	basic:{ name:"Basic", bonus:"No bonus" },
@@ -17891,8 +17971,9 @@ const VARIANT_BONUSES = {
 	trick: { name:"Trick or Treat", bonus:"Chance to find candy when opening containers" },
 	fortune: { name:"Fortune", bonus:"Reveals nearby Chests" },
 	cursed: { name:"Cursed", bonus:"Increased chance of finding rare Sprites, take damage in water" },
-	infinite: { name: "Infinite", bonus: "Gain Sprite Dust every few seconds while inside Infinite POIs" },
+	infinite: { name: "Infinite", bonus: "Earn Sprite Dust over time in Infinite POIs" },
 	unvaulted: { name: "Unvaulted", bonus: "Gain Sprite XP slightly faster while a returning Sprite is equipped" },
+	out: { name: "Out Of Time", bonus: "Exclusive Out Of Time event variant" },
 };
 
 const VARIANT_GRADIENTS = {
@@ -17912,6 +17993,7 @@ const VARIANT_GRADIENTS = {
   cursed:  'linear-gradient(135deg, #7CB342 0%, #6B8E23 18%, #8B7355 35%, #6B6B6B 55%, #5D4037 75%, #3A3A3A 90%, #2E2E2E 100%)',
   infinite: 'linear-gradient(135deg, #25DCEB, #168FEA, #7656E8, #EC72D0)',
   unvaulted: 'linear-gradient(135deg, #172554 0%, #3B82F6 50%, #BFDBFE 100%)',
+  out: 'linear-gradient(135deg, #17132F 0%, #5141A5 35%, #A78BFA 65%, #F4C56A 100%)',
 };
 
 const RARITY_COST = {
@@ -19317,7 +19399,7 @@ const TRANSLATIONS = {
 		variant_cursed: "Maledetto",
 		variant_infinite: "Infinito",
 		variant_unvaulted: "Ritornato",
-		bonus_infinite: "Ottieni Polvere di Sprite ogni pochi secondi nelle Infinite POI",
+		bonus_infinite: "Ottieni Sprite Dust nel tempo nei POI Infinite",
 		bonus_unvaulted: "Ottieni Punti Esperienza Sprite leggermente più velocemente quando equipaggi uno Sprite ritornato",
 		bonus_fortune: "Rivela i forzieri vicini",
 		bonus_cursed: "Maggiore possibilità di trovare Sprite rari, subisci danni in acqua",
@@ -20053,7 +20135,7 @@ const TRANSLATIONS = {
 		variant_cursed: "Cursed",
 		variant_infinite: "Infinite",
 		variant_unvaulted: "Unvaulted",
-		bonus_infinite: "Gain Sprite Dust every few seconds while inside Infinite POIs",
+		bonus_infinite: "Earn Sprite Dust over time in Infinite POIs",
 		bonus_unvaulted: "Gain Sprite XP slightly faster while a returning Sprite is equipped",
 		bonus_fortune: "Reveals nearby Chests",
 		bonus_cursed: "Increased chance of finding rare Sprites, take damage in water",
@@ -20788,6 +20870,8 @@ const TRANSLATIONS = {
 		banner_title_season5: "CAPÍTULO 7 • TEMPORADA 5",
 		variant_fortune: "Fortuna",
 		variant_cursed: "Maldito",
+		variant_infinite: "Infinido",
+		bonus_infinite: "Consigue Sprite Dust con el tiempo en los POI Infinite",
 		bonus_fortune: "Revela los cofres cercanos",
 		bonus_cursed: "Mayor probabilidad de encontrar Sprites raros, recibe daño en el agua",
 		shortcut_secret: "Superposición del tesoro (solo C7S5)",
@@ -21519,6 +21603,8 @@ const TRANSLATIONS = {
 		banner_title_season5: "CHAPITRE 7 • SAISON 5",
 		variant_fortune: "Fortune",
 		variant_cursed: "Maudit",
+		variant_infinite: "Infini",
+		bonus_infinite: "Gagnez du Sprite Dust au fil du temps dans les POI Infinite",
 		bonus_fortune: "Révèle les coffres à proximité",
 		bonus_cursed: "Chance accrue de trouver des Sprites rares, subis des dégâts dans l'eau",
 		shortcut_secret: "Superposition tresòr (C7S5 uniquement)",
@@ -21938,6 +22024,13 @@ function applyTranslations(lang) {
 	}
 		localStorage.setItem('preferred_lang', lang);
 	updateLastSaveDisplay();
+	// Aggiorna i dropdown personalizzati dopo il cambio lingua
+	['filter-season', 'sort-order'].forEach(id => {
+		const select = document.getElementById(id);
+		if (select && window.refreshCustomFilter) {
+			window.refreshCustomFilter(select);
+		}
+	});
 
        // Se Sprite-Man è aperto, ritraduce al volo
 
@@ -22143,6 +22236,7 @@ async function setVariantLevel(spriteId, variant, newLevel) {
     }
 }
 
+
 function updateSliderFill(level, variantOverride) {
     const slider = document.getElementById('level-slider');
     if (!slider) return;
@@ -22196,6 +22290,7 @@ function updateSliderFill(level, variantOverride) {
     slider.style.setProperty('--slider-color', color);
     slider.style.setProperty('--slider-glow', color + '99');
 }
+
 
 /* ---- PREVIEW LIVELLO IN HOVER (solo locker view) ---- */
 
@@ -24266,6 +24361,7 @@ async function selectIndex(i, skipFade = false) {
 		cursed:   TRANSLATIONS[currentLang]?.variant_cursed   || 'Cursed',
 		infinite: TRANSLATIONS[currentLang]?.variant_infinite || 'Infinite',
 		unvaulted: TRANSLATIONS[currentLang]?.variant_unvaulted || 'Unvaulted',
+		out: TRANSLATIONS[currentLang]?.variant_out || 'Out Of Time',
   };
 
   sp.variants.forEach(v => {
@@ -34519,8 +34615,9 @@ function getVariantColor(variant) {
 		trick:    '#FF7A00',
         fortune: '#C41E3A', 
         cursed:  '#7CB342',
-		infinite:  '#10B981',
+		infinite: '#25DCEB',
 		unvaulted: '#60A5FA',
+		out: '#A78BFA',
     };
     return map[variant] || '#e6f0f6';
 }
@@ -38550,7 +38647,7 @@ if ('serviceWorker' in navigator) {
       menu.appendChild(item);
     });
   }
-
+  window.refreshCustomFilter = refresh;
   // Trasforma il select originale in un dropdown personalizzato
   function init(select) {
     if (select._customFilterWrapper) return;
