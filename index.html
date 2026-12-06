@@ -11231,6 +11231,28 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
     border-radius: 5px;
 }
 
+
+/* ===== FIX FILTRI DIETRO SIDEBAR MOBILE ===== */
+
+@media (max-width: 1100px) {
+    .filter-row.row-dropdowns {
+        z-index: 10 !important;
+    }
+
+    .filter-custom {
+        z-index: 11 !important;
+    }
+
+    .filter-custom.open {
+        z-index: 12 !important;
+    }
+
+    .filter-custom-menu {
+        z-index: 13 !important;
+    }
+}
+
+
 </style>
 </head>
 <style>
@@ -16413,6 +16435,8 @@ const SPRITES = [
     levelUp: "📦 Chests | 💀 Eliminations"
   },
   
+// --------- CHAPTER 8 SEASON 1 - INFINITE ---------
+
 
 // --------- CHAPTER 8 SEASON 1 - INFINITE ---------
 
@@ -16421,14 +16445,26 @@ const SPRITES = [
     id: "fin",
     name: "Fin",
     season: "8-1",
-    passive: "At max level, equip two Infinite Rarity items while you're an Infinite. Eliminate other Infinites to level it up to max, auto-extract, and obtain an Infinite-tier weapon.",
+    passive: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.",
     variants: ["basic", "infinite"],
     unreleasedVariants: [],
     rarity: "mythic",
-    unreleased: true,
+    unreleased: false,
+
+    prices: { basic: 2000, infinite: 2400 },
+
+    location: "Unknown",
+    dropChances: {
+        spriteChests: "0.0001%",
+        chests: "0.0000002%",
+        rareChests: "0.0000005%",
+        supplyDrops: "0.0000005%"
+    },
+
     spawn: { basic: "0%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
+    levelUp: "📦 Chests | 💀 Eliminations",
+    levelUpBonus: "Eliminating other Infinites levels this Sprite up to max."
 },
 
 // --- NOX ---
@@ -16436,29 +16472,18 @@ const SPRITES = [
     id: "nox",
     name: "Nox",
     season: "8-1",
-    passive: "Reduces all cooldown and recharge times.",
-    variants: ["basic", "infinite"],
+    passive: "All cooldown and recharge times are reduced!\nReduction increases with each Level Up!",
+    variants: ["basic", "out", "infinite"],
     unreleasedVariants: [],
     rarity: "legendary",
-    unreleased: true,
+    unreleased: false,
+
+    prices: { basic: 100, out: 2100, infinite: 2100 },
+
     spawn: { basic: "0%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
-},
-
-// --- NIX ---
-{
-    id: "nix",
-    name: "Nix",
-    season: "8-1",
-    passive: "Ability not yet revealed.",
-    variants: ["basic"],
-    unreleasedVariants: [],
-    rarity: "legendary",
-    unreleased: true,
-    spawn: { basic: "0%" },
-    obtain: { basic: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
+    levelUp: "📦 Chests | 💀 Eliminations",
+    levelUpBonus: "Reduction increases with each Level Up!"
 },
 
 // --- DIRK ---
@@ -16466,14 +16491,26 @@ const SPRITES = [
     id: "dirk",
     name: "Dirk",
     season: "8-1",
-    passive: "Crouch for a few seconds and become cloaked for a duration.",
+    passive: "Remaining crouched for a few seconds grants cloak for a duration.\nDuration increases with each Level Up!",
     variants: ["basic", "infinite"],
     unreleasedVariants: [],
     rarity: "legendary",
-    unreleased: true,
+    unreleased: false,
+
+    prices: { basic: 1750, infinite: 2100 },
+
+    location: "Spotted in tests!",
+    dropChances: {
+        spriteChests: "5%",
+        chests: "0.03%",
+        rareChests: "0.07%",
+        supplyDrops: "0.07%"
+    },
+
     spawn: { basic: "0%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
+    levelUp: "📦 Chests | 💀 Eliminations",
+    levelUpBonus: "Duration increases with each Level Up!"
 },
 
 // --- CAMMO ---
@@ -16481,14 +16518,26 @@ const SPRITES = [
     id: "cammo",
     name: "Cammo",
     season: "8-1",
-    passive: "Gain ammo with each level up. At max level, each elimination gives you ammo.",
+    passive: "Gain ammo with each Level Up!\nAt max level, each elimination grants ammo!",
     variants: ["basic", "infinite"],
     unreleasedVariants: [],
     rarity: "legendary",
-    unreleased: true,
+    unreleased: false,
+
+    prices: { basic: 1750, infinite: 2100 },
+
+    location: "Found rarely in Sprite Chests",
+    dropChances: {
+        spriteChests: "5%",
+        chests: "0.03%",
+        rareChests: "0.07%",
+        supplyDrops: "0.07%"
+    },
+
     spawn: { basic: "0%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
+    levelUp: "📦 Chests | 💀 Eliminations",
+    levelUpBonus: "Gain ammo with each Level Up!"
 },
 
 // --- BURDIE ---
@@ -16496,14 +16545,25 @@ const SPRITES = [
     id: "burdie",
     name: "Burdie",
     season: "8-1",
-    passive: "Nearby squadmates get a portion of any healing consumable you use.",
+    passive: "Allies near you get a portion of any healing consumable you use.\nShared amount increases with each Level Up!",
     variants: ["basic", "infinite"],
     unreleasedVariants: [],
     rarity: "epic",
-    unreleased: true,
+    unreleased: false,
+
+    prices: { basic: 1500, infinite: 1800 },
+
+    dropChances: {
+        spriteChests: "18.33%",
+        chests: "0.25%",
+        rareChests: "0.62%",
+        supplyDrops: "0.62%"
+    },
+
     spawn: { basic: "0%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
+    levelUp: "📦 Chests | 💀 Eliminations",
+    levelUpBonus: "Shared amount increases with each Level Up!"
 },
 
 // --- DURRRY ---
@@ -16511,14 +16571,25 @@ const SPRITES = [
     id: "durrry",
     name: "Durrry",
     season: "8-1",
-    passive: "You can find food when looting containers. Food heals you more.",
+    passive: "Chance to find food when looting containers and food grants bonus healing!\nChance increases with each Level Up!",
     variants: ["basic", "infinite"],
     unreleasedVariants: [],
     rarity: "epic",
-    unreleased: true,
+    unreleased: false,
+
+    prices: { basic: 1500, infinite: 1800 },
+
+    dropChances: {
+        spriteChests: "18.33%",
+        chests: "0.25%",
+        rareChests: "0.62%",
+        supplyDrops: "0.62%"
+    },
+
     spawn: { basic: "0%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
+    levelUp: "📦 Chests | 💀 Eliminations",
+    levelUpBonus: "Chance increases with each Level Up!"
 },
 
 // --- MADDIVAL ---
@@ -16526,14 +16597,26 @@ const SPRITES = [
     id: "maddival",
     name: "Maddival",
     season: "8-1",
-    passive: "Spawns a Shield Bubble Jr. when your Shield breaks.",
+    passive: "When your shield breaks, a shield bubble jr. spawns on top of you!\nBubble duration increases with each Level Up!",
     variants: ["basic", "infinite"],
     unreleasedVariants: [],
     rarity: "epic",
-    unreleased: true,
+    unreleased: false,
+
+    prices: { basic: 1500, infinite: 1800 },
+
+    location: "Found rarely in Sprite Chests",
+    dropChances: {
+        spriteChests: "18.33%",
+        chests: "0.25%",
+        rareChests: "0.62%",
+        supplyDrops: "0.62%"
+    },
+
     spawn: { basic: "0%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
+    levelUp: "📦 Chests | 💀 Eliminations",
+    levelUpBonus: "Bubble duration increases with each Level Up!"
 },
 
 // --- FIXEM ---
@@ -16541,14 +16624,25 @@ const SPRITES = [
     id: "fixem",
     name: "Fixem",
     season: "8-1",
-    passive: "Vehicles you ride have extra Health and consume fuel more slowly.",
+    passive: "Vehicles you ride have extra health and consume fuel more slowly.\nExtra health increases with each Level Up!",
     variants: ["basic", "infinite"],
     unreleasedVariants: [],
     rarity: "rare",
-    unreleased: true,
+    unreleased: false,
+
+    prices: { basic: 1250, infinite: 1500 },
+
+    dropChances: {
+        spriteChests: "11.67%",
+        chests: "0.4%",
+        rareChests: "1%",
+        supplyDrops: "1%"
+    },
+
     spawn: { basic: "0%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
+    levelUp: "📦 Chests | 💀 Eliminations",
+    levelUpBonus: "Extra health increases with each Level Up!"
 },
 
 // --- SPECKS ---
@@ -16556,14 +16650,26 @@ const SPRITES = [
     id: "specks",
     name: "Specks",
     season: "8-1",
-    passive: "Sprites in your inventory gain a percentage of the Sprite XP you earn.",
+    passive: "Sprites in your inventory gain a percentage of the Sprite XP you gain.\nPercentage increases with each Level Up!",
     variants: ["basic", "infinite"],
     unreleasedVariants: [],
     rarity: "rare",
-    unreleased: true,
+    unreleased: false,
+
+    prices: { basic: 1250, infinite: 1500 },
+
+    location: "Spotted in tests!",
+    dropChances: {
+        spriteChests: "11.67%",
+        chests: "0.4%",
+        rareChests: "1%",
+        supplyDrops: "1%"
+    },
+
     spawn: { basic: "0%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
+    levelUp: "📦 Chests | 💀 Eliminations",
+    levelUpBonus: "Percentage increases with each Level Up!"
 },
 
 // --- STITCHUP ---
@@ -16571,14 +16677,26 @@ const SPRITES = [
     id: "stitchup",
     name: "Stitchup",
     season: "8-1",
-    passive: "All healing consumables heal more.",
+    passive: "All healing effects now heal for more!\nBonus increases with each Level Up!",
     variants: ["basic", "infinite"],
     unreleasedVariants: [],
     rarity: "rare",
-    unreleased: true,
+    unreleased: false,
+
+    prices: { basic: 1250, infinite: 1500 },
+
+    location: "Spotted in tests!",
+    dropChances: {
+        spriteChests: "11.67%",
+        chests: "0.4%",
+        rareChests: "1%",
+        supplyDrops: "1%"
+    },
+
     spawn: { basic: "0%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
-    levelUp: "📦 Chests | 💀 Eliminations"
+    levelUp: "📦 Chests | 💀 Eliminations",
+    levelUpBonus: "Bonus increases with each Level Up!"
 },
 
 ];
@@ -17175,18 +17293,27 @@ const PASSIVE_TRANSLATIONS = {
         "Grants regenerating Zero Point dash charges. Max charges increase and recharge time decrease with Level Up!": "Concede cariche di scatto Punto Zero rigeneranti. Le cariche massime aumentano e il tempo di ricarica diminuisce con il livello!",
         "Grants a Friendship Bubble when emoting with other players. Decreased cooldown with each Level Up!": "Concede una Bolla dell'Amicizia quando fai emote con altri giocatori. Cooldown ridotto a ogni livello!",
 		"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!":"Aumenta il danno del piccone e concede un aumento temporaneo di velocità quando il tuo scudo si rompe. Il danno del piccone e l'aumento di velocità crescono a ogni livello!",
-		// -------- CHAPTER 8 SEASON 1 - INFINITE --------
-		"At max level, equip two Infinite Rarity items while you're an Infinite. Eliminate other Infinites to level it up to max, auto-extract, and obtain an Infinite-tier weapon.": "Al livello massimo, equipaggia due oggetti di rarità Infinite mentre sei un Infinite. Elimina altri Infinite per portarlo al livello massimo, estrarlo automaticamente e ottenere un'arma di livello Infinite.",
-		"Reduces all cooldown and recharge times.": "Riduce tutti i tempi di recupero e ricarica.",
-		"Crouch for a few seconds and become cloaked for a duration.": "Accovacciati per alcuni secondi per diventare invisibile temporaneamente.",
-		"Gain ammo with each level up. At max level, each elimination gives you ammo.": "Ottieni munizioni a ogni aumento di livello. Al livello massimo, ogni eliminazione ti fornisce munizioni.",
-		"Nearby squadmates get a portion of any healing consumable you use.": "I compagni di squadra nelle vicinanze ricevono una parte delle cure di qualsiasi consumabile curativo che utilizzi.",
-		"You can find food when looting containers. Food heals you more.": "Puoi trovare cibo saccheggiando i contenitori. Il cibo ti cura maggiormente.",
-		"Spawns a Shield Bubble Jr. when your Shield breaks.": "Genera una Bolla Scudo Jr. quando il tuo scudo si rompe.",
-		"Vehicles you ride have extra Health and consume fuel more slowly.": "I veicoli che utilizzi hanno più salute e consumano carburante più lentamente.",
-		"Sprites in your inventory gain a percentage of the Sprite XP you earn.": "Gli Sprite nel tuo inventario ricevono una percentuale dei Punti Esperienza Sprite che guadagni.",
-		"All healing consumables heal more.": "Tutti i consumabili curativi ripristinano più salute.",
-		"Ability not yet revealed.": "Abilità non ancora rivelata.",
+		// -------- CHAPTER 8 SEASON 1 - INFINITE --------	
+		"All cooldown and recharge times are reduced!\nReduction increases with each Level Up!": "Tutti i tempi di recupero e ricarica sono ridotti!\nLa riduzione aumenta a ogni aumento di livello!",
+
+		"Sprites in your inventory gain a percentage of the Sprite XP you gain.\nPercentage increases with each Level Up!": "Gli Sprite nel tuo inventario ottengono una percentuale degli XP Sprite che guadagni.\nLa percentuale aumenta a ogni aumento di livello!",
+
+		"All healing effects now heal for more!\nBonus increases with each Level Up!": "Tutti gli effetti curativi ora curano di più!\nIl bonus aumenta a ogni aumento di livello!",
+
+		"Vehicles you ride have extra health and consume fuel more slowly.\nExtra health increases with each Level Up!": "I veicoli che utilizzi hanno più salute e consumano carburante più lentamente.\nLa salute aggiuntiva aumenta a ogni aumento di livello!",
+
+		"Allies near you get a portion of any healing consumable you use.\nShared amount increases with each Level Up!": "Gli alleati vicino a te ricevono una parte degli effetti di qualsiasi consumabile curativo che usi.\nLa quantità condivisa aumenta a ogni aumento di livello!",
+
+		"Chance to find food when looting containers and food grants bonus healing!\nChance increases with each Level Up!": "Hai una probabilità di trovare cibo saccheggiando i contenitori e il cibo fornisce cure aggiuntive!\nLa probabilità aumenta a ogni aumento di livello!",
+
+		"When your shield breaks, a shield bubble jr. spawns on top of you!\nBubble duration increases with each Level Up!": "Quando il tuo scudo si rompe, sopra di te compare una Shield Bubble Jr.!\nLa durata della bolla aumenta a ogni aumento di livello!",
+
+		"Gain ammo with each Level Up!\nAt max level, each elimination grants ammo!": "Ottieni munizioni a ogni aumento di livello!\nAl livello massimo, ogni eliminazione fornisce munizioni!",
+
+		"Remaining crouched for a few seconds grants cloak for a duration.\nDuration increases with each Level Up!": "Rimanere accovacciato per alcuni secondi ti rende invisibile per un periodo.\nLa durata aumenta a ogni aumento di livello!",
+
+		"While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.": "Quando sei un Infinite e hai raggiunto il livello massimo, puoi equipaggiare 2 oggetti di rarità Infinite. Eliminare altri Infinites porta questo Sprite al livello massimo."
+
     },
 
     en: {
@@ -17338,22 +17465,42 @@ const PASSIVE_TRANSLATIONS = {
 		"Extract other players equipped Sprites when eliminating them. Push everything away when damaged. Gets upset when removed and marks you on the map": "Extrae los Sprite equipados de otros jugadores al eliminarlos. Empuja todo cuando recibes daño. Se enfada cuando se elimina y te marca en el mapa",
 		"Passive ability coming soon.": "Habilidad pasiva próximamente.",
 		"Marks eliminations on the map. Effect radius increases with each level up!": "Marca las eliminaciones en el mapa. ¡El radio de efecto aumenta con cada nivel!",
-"Increases reload speed, with a chance that reloading refunds ammo. Reload faster and higher chance of ammo refunds with each Level Up!": "Aumenta la velocidad de recarga, con la posibilidad de que recargar reembolse munición. ¡Recarga más rápido y mayor probabilidad de reembolso de munición con cada nivel!",
-"Reduces tactical sprint stamina drain when in water. Gain Slap at max level!": "Reduce el consumo de resistencia del sprint táctico cuando estás en el agua. ¡Obtén Slap al nivel máximo!",
-"Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage. Increased chance of spawning an extra loot item with each Level Up!": "Otorga la posibilidad de generar botín extra de Cofres del Tesoro y anula el daño por caída. ¡Mayor probabilidad de generar un objeto de botín extra con cada nivel!",
-"Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at Max Level!": "Revela Mapas del Tesoro y Carteles de Buscados. ¡Genera un Mapa del Tesoro al Nivel Máximo!",
-"Reveals Sprites nearby and grants more items when opening Buried Chests. Sprite detection radius increases with each Level Up!": "Revela Sprites cercanos y otorga más objetos al abrir Cofres Enterrados. ¡El radio de detección de Sprites aumenta con cada nivel!",
-"Restores health over time when in water. Increased amount of health with each Level Up!": "Restaura salud con el tiempo cuando estás en el agua. ¡La cantidad de salud aumenta con cada nivel!",
-"Grants a random item at each level, exploding with Mythic loot at Max Level. Loot value increases at each Level Up!": "Otorga un objeto aleatorio en cada nivel, explotando con botín Mítico al Nivel Máximo. ¡El valor del botín aumenta con cada nivel!",
-"Jumping into a fishing hole fishes it and gives some bonus loot. Get more loot as you level up.": "Saltar a un agujero de pesca te permite pescar y obtener botín extra. Obtén más botín a medida que subes de nivel.",
-"Creates a small shockwave on landing, knocking back enemies. Increased knockback strength with each Level Up!": "Crea una pequeña onda de choque al aterrizar, empujando a los enemigos. ¡La fuerza de empuje aumenta con cada nivel!",
-"Generates a Chug Splash effect when restoring shields. Decreased cooldown with each Level Up!": "Genera un efecto Chug Splash al restaurar escudos. ¡El tiempo de reutilización disminuye con cada nivel!",
-"Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well! Increased amount of resources received at each Level Up!": "Otorga recursos extra al recoger, ¡y los compañeros que también tengan este Sprite equipado recibirán recursos extra! ¡La cantidad de recursos recibidos aumenta con cada nivel!",
-"Opening Chest grants increased pickaxe speed and movement speed.": "Abrir un Cofre otorga mayor velocidad de pico y velocidad de movimiento.",
+		"Increases reload speed, with a chance that reloading refunds ammo. Reload faster and higher chance of ammo refunds with each Level Up!": "Aumenta la velocidad de recarga, con la posibilidad de que recargar reembolse munición. ¡Recarga más rápido y mayor probabilidad de reembolso de munición con cada nivel!",
+		"Reduces tactical sprint stamina drain when in water. Gain Slap at max level!": "Reduce el consumo de resistencia del sprint táctico cuando estás en el agua. ¡Obtén Slap al nivel máximo!",
+		"Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage. Increased chance of spawning an extra loot item with each Level Up!": "Otorga la posibilidad de generar botín extra de Cofres del Tesoro y anula el daño por caída. ¡Mayor probabilidad de generar un objeto de botín extra con cada nivel!",
+		"Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at Max Level!": "Revela Mapas del Tesoro y Carteles de Buscados. ¡Genera un Mapa del Tesoro al Nivel Máximo!",
+		"Reveals Sprites nearby and grants more items when opening Buried Chests. Sprite detection radius increases with each Level Up!": "Revela Sprites cercanos y otorga más objetos al abrir Cofres Enterrados. ¡El radio de detección de Sprites aumenta con cada nivel!",
+		"Restores health over time when in water. Increased amount of health with each Level Up!": "Restaura salud con el tiempo cuando estás en el agua. ¡La cantidad de salud aumenta con cada nivel!",
+		"Grants a random item at each level, exploding with Mythic loot at Max Level. Loot value increases at each Level Up!": "Otorga un objeto aleatorio en cada nivel, explotando con botín Mítico al Nivel Máximo. ¡El valor del botín aumenta con cada nivel!",
+		"Jumping into a fishing hole fishes it and gives some bonus loot. Get more loot as you level up.": "Saltar a un agujero de pesca te permite pescar y obtener botín extra. Obtén más botín a medida que subes de nivel.",
+		"Creates a small shockwave on landing, knocking back enemies. Increased knockback strength with each Level Up!": "Crea una pequeña onda de choque al aterrizar, empujando a los enemigos. ¡La fuerza de empuje aumenta con cada nivel!",
+		"Generates a Chug Splash effect when restoring shields. Decreased cooldown with each Level Up!": "Genera un efecto Chug Splash al restaurar escudos. ¡El tiempo de reutilización disminuye con cada nivel!",
+		"Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well! Increased amount of resources received at each Level Up!": "Otorga recursos extra al recoger, ¡y los compañeros que también tengan este Sprite equipado recibirán recursos extra! ¡La cantidad de recursos recibidos aumenta con cada nivel!",
+		"Opening Chest grants increased pickaxe speed and movement speed.": "Abrir un Cofre otorga mayor velocidad de pico y velocidad de movimiento.",
         "Deploys a Healing Smoke Bomb at low health. Decreased cooldown and increased duration and healing with each Level Up!": "Despliega una Bomba de Humo Curativa cuando tienes poca salud. ¡Tiempo de reutilización reducido y mayor duración y curación con cada nivel!",
         "Grants regenerating Zero Point dash charges. Max charges increase and recharge time decrease with Level Up!": "Otorga cargas de dash de Punto Cero regenerativas.¡Las cargas máximas aumentan y el tiempo de recarga disminuye con el nivel!",
         "Grants a Friendship Bubble when emoting with other players. Decreased cooldown with each Level Up!": "Otorga una Burbuja de Amistad cuando haces emotes con otros jugadores. ¡Tiempo de reutilización reducido con cada nivel!",
-	"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!": "Aumenta el daño del pico y otorga un aumento temporal de velocidad cuando tu escudo se rompe. ¡El daño del pico y el aumento de velocidad aumentan con cada nivel!",
+		"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!": "Aumenta el daño del pico y otorga un aumento temporal de velocidad cuando tu escudo se rompe. ¡El daño del pico y el aumento de velocidad aumentan con cada nivel!",
+		"All cooldown and recharge times are reduced!\nReduction increases with each Level Up!": "¡Se reducen todos los tiempos de reutilización y recarga!\n¡La reducción aumenta con cada subida de nivel!",
+
+		"Sprites in your inventory gain a percentage of the Sprite XP you gain.\nPercentage increases with each Level Up!": "Los Sprites de tu inventario reciben un porcentaje de la XP de Sprite que ganas.\n¡El porcentaje aumenta con cada subida de nivel!",
+
+		"All healing effects now heal for more!\nBonus increases with each Level Up!": "¡Todos los efectos curativos ahora restauran más salud!\n¡La bonificación aumenta con cada subida de nivel!",
+
+		"Vehicles you ride have extra health and consume fuel more slowly.\nExtra health increases with each Level Up!": "Los vehículos que conduces tienen más salud y consumen combustible más lentamente.\n¡La salud adicional aumenta con cada subida de nivel!",
+
+		"Allies near you get a portion of any healing consumable you use.\nShared amount increases with each Level Up!": "Los aliados cercanos reciben una parte de la curación de cualquier consumible curativo que uses.\n¡La cantidad compartida aumenta con cada subida de nivel!",
+
+		"Chance to find food when looting containers and food grants bonus healing!\nChance increases with each Level Up!": "¡Tienes una probabilidad de encontrar comida al saquear contenedores y la comida proporciona curación adicional!\n¡La probabilidad aumenta con cada subida de nivel!",
+
+		"When your shield breaks, a shield bubble jr. spawns on top of you!\nBubble duration increases with each Level Up!": "¡Cuando se rompe tu escudo, aparece una Burbuja de escudo pequeña sobre ti!\n¡La duración de la burbuja aumenta con cada subida de nivel!",
+
+		"Gain ammo with each Level Up!\nAt max level, each elimination grants ammo!": "¡Obtén munición con cada subida de nivel!\n¡Al nivel máximo, cada eliminación te otorga munición!",
+
+		"Remaining crouched for a few seconds grants cloak for a duration.\nDuration increases with each Level Up!": "Permanecer agachado durante unos segundos te vuelve invisible temporalmente.\n¡La duración aumenta con cada subida de nivel!",
+
+		"While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.": "Cuando eres un Infinite y alcanzas el nivel máximo, puedes equipar 2 objetos de rareza Infinite. Eliminar a otros Infinites hace que este Sprite suba hasta el nivel máximo."
+
     },
 
     fr: {
@@ -17430,22 +17577,41 @@ const PASSIVE_TRANSLATIONS = {
 		"Extract other players equipped Sprites when eliminating them. Push everything away when damaged. Gets upset when removed and marks you on the map": "Extrait les Sprites équipés des autres joueurs en les éliminant. Repousse tout lorsque vous subissez des dégâts. Se fâche lorsqu'il est retiré et vous marque sur la carte",
 		"Passive ability coming soon.": "Capacité passive bientôt disponible.",
 		"Marks eliminations on the map. Effect radius increases with each level up!": "Marque les éliminations sur la carte. Le rayon d'effet augmente à chaque niveau !",
-"Increases reload speed, with a chance that reloading refunds ammo. Reload faster and higher chance of ammo refunds with each Level Up!": "Augmente la vitesse de rechargement, avec une chance que le rechargement rembourse des munitions. Rechargez plus vite et augmentez les chances de remboursement à chaque niveau !",
-"Reduces tactical sprint stamina drain when in water. Gain Slap at max level!": "Réduit la consommation d'endurance du sprint tactique dans l'eau. Gagnez Slap au niveau maximum !",
-"Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage. Increased chance of spawning an extra loot item with each Level Up!": "Donne une chance de faire apparaître du butin supplémentaire dans les Coffres au Trésor et annule les dégâts de chute. Chance accrue de butin supplémentaire à chaque niveau !",
-"Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at Max Level!": "Révèle les Cartes au Trésor et les Avis de Recherche. Fait apparaître une Carte au Trésor au niveau maximum !",
-"Reveals Sprites nearby and grants more items when opening Buried Chests. Sprite detection radius increases with each Level Up!": "Révèle les Sprites à proximité et accorde plus d'objets en ouvrant des Coffres Enterrés. Le rayon de détection augmente à chaque niveau !",
-"Restores health over time when in water. Increased amount of health with each Level Up!": "Restaure la santé au fil du temps dans l'eau. La quantité de santé restaurée augmente à chaque niveau !",
-"Grants a random item at each level, exploding with Mythic loot at Max Level. Loot value increases at each Level Up!": "Accorde un objet aléatoire à chaque niveau, explosant avec du butin Mythique au niveau maximum. La valeur du butin augmente à chaque niveau !",
-"Jumping into a fishing hole fishes it and gives some bonus loot. Get more loot as you level up.": "Sauter dans un trou de pêche permet de pêcher et d'obtenir du butin bonus. Obtenez plus de butin à mesure que vous montez de niveau.",
-"Creates a small shockwave on landing, knocking back enemies. Increased knockback strength with each Level Up!": "Crée une petite onde de choc à l'atterrissage, repoussant les ennemis. La force de recul augmente à chaque niveau !",
-"Generates a Chug Splash effect when restoring shields. Decreased cooldown with each Level Up!": "Génère un effet Chug Splash lors de la restauration des boucliers. Temps de recharge réduit à chaque niveau !",
-"Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well! Increased amount of resources received at each Level Up!": "Accorde des ressources supplémentaires au ramassage, et les coéquipiers ayant ce Sprite équipé en reçoivent également ! La quantité de ressources reçues augmente à chaque niveau !",
-"Opening Chest grants increased pickaxe speed and movement speed.": "Ouvrir un Coffre accorde une vitesse de pioche et une vitesse de déplacement accrues.",
+		"Increases reload speed, with a chance that reloading refunds ammo. Reload faster and higher chance of ammo refunds with each Level Up!": "Augmente la vitesse de rechargement, avec une chance que le rechargement rembourse des munitions. Rechargez plus vite et augmentez les chances de remboursement à chaque niveau !",
+		"Reduces tactical sprint stamina drain when in water. Gain Slap at max level!": "Réduit la consommation d'endurance du sprint tactique dans l'eau. Gagnez Slap au niveau maximum !",
+		"Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage. Increased chance of spawning an extra loot item with each Level Up!": "Donne une chance de faire apparaître du butin supplémentaire dans les Coffres au Trésor et annule les dégâts de chute. Chance accrue de butin supplémentaire à chaque niveau !",
+		"Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at Max Level!": "Révèle les Cartes au Trésor et les Avis de Recherche. Fait apparaître une Carte au Trésor au niveau maximum !",
+		"Reveals Sprites nearby and grants more items when opening Buried Chests. Sprite detection radius increases with each Level Up!": "Révèle les Sprites à proximité et accorde plus d'objets en ouvrant des Coffres Enterrés. Le rayon de détection augmente à chaque niveau !",
+		"Restores health over time when in water. Increased amount of health with each Level Up!": "Restaure la santé au fil du temps dans l'eau. La quantité de santé restaurée augmente à chaque niveau !",
+		"Grants a random item at each level, exploding with Mythic loot at Max Level. Loot value increases at each Level Up!": "Accorde un objet aléatoire à chaque niveau, explosant avec du butin Mythique au niveau maximum. La valeur du butin augmente à chaque niveau !",
+		"Jumping into a fishing hole fishes it and gives some bonus loot. Get more loot as you level up.": "Sauter dans un trou de pêche permet de pêcher et d'obtenir du butin bonus. Obtenez plus de butin à mesure que vous montez de niveau.",
+		"Creates a small shockwave on landing, knocking back enemies. Increased knockback strength with each Level Up!": "Crée une petite onde de choc à l'atterrissage, repoussant les ennemis. La force de recul augmente à chaque niveau !",
+		"Generates a Chug Splash effect when restoring shields. Decreased cooldown with each Level Up!": "Génère un effet Chug Splash lors de la restauration des boucliers. Temps de recharge réduit à chaque niveau !",
+		"Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well! Increased amount of resources received at each Level Up!": "Accorde des ressources supplémentaires au ramassage, et les coéquipiers ayant ce Sprite équipé en reçoivent également ! La quantité de ressources reçues augmente à chaque niveau !",
+		"Opening Chest grants increased pickaxe speed and movement speed.": "Ouvrir un Coffre accorde une vitesse de pioche et une vitesse de déplacement accrues.",
         "Deploys a Healing Smoke Bomb at low health. Decreased cooldown and increased duration and healing with each Level Up!": "Déploie une Bombe Fumigène de Soin lorsque votre santé est basse. Temps de recharge réduit et durée et soins augmentés à chaque niveau !",
         "Grants regenerating Zero Point dash charges. Max charges increase and recharge time decrease with Level Up!": "Accorde des charges de ruée Point Zéro régénératrices. Les charges max augmentent et le temps de recharge diminue avec le niveau !",
         "Grants a Friendship Bubble when emoting with other players. Decreased cooldown with each Level Up!": "Accorde une Bulle d'Amitié lorsque vous faites des emotes avec d'autres joueurs. Temps de recharge réduit à chaque niveau !",
-	"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!": "Augmente les dégâts de la pioche et accorde un boost de vitesse temporaire lorsque votre bouclier se brise. Les dégâts de la pioche et le boost de vitesse augmentent à chaque niveau !",
+		"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!": "Augmente les dégâts de la pioche et accorde un boost de vitesse temporaire lorsque votre bouclier se brise. Les dégâts de la pioche et le boost de vitesse augmentent à chaque niveau !",	
+		"All cooldown and recharge times are reduced!\nReduction increases with each Level Up!": "Tous les temps de recharge sont réduits !\nLa réduction augmente à chaque montée de niveau !",
+
+		"Sprites in your inventory gain a percentage of the Sprite XP you gain.\nPercentage increases with each Level Up!": "Les Sprites de votre inventaire reçoivent un pourcentage de l'EXP de Sprite que vous gagnez.\nLe pourcentage augmente à chaque montée de niveau !",
+
+		"All healing effects now heal for more!\nBonus increases with each Level Up!": "Tous les effets de soin restaurent désormais davantage de santé !\nLe bonus augmente à chaque montée de niveau !",
+
+		"Vehicles you ride have extra health and consume fuel more slowly.\nExtra health increases with each Level Up!": "Les véhicules que vous conduisez ont plus de points de vie et consomment moins de carburant.\nLes points de vie supplémentaires augmentent à chaque montée de niveau !",
+
+		"Allies near you get a portion of any healing consumable you use.\nShared amount increases with each Level Up!": "Les alliés proches reçoivent une partie des soins de chaque consommable de soin que vous utilisez.\nLa quantité partagée augmente à chaque montée de niveau !",
+
+		"Chance to find food when looting containers and food grants bonus healing!\nChance increases with each Level Up!": "Vous avez une chance de trouver de la nourriture en fouillant des conteneurs, et celle-ci procure des soins supplémentaires !\nLa probabilité augmente à chaque montée de niveau !",
+
+		"When your shield breaks, a shield bubble jr. spawns on top of you!\nBubble duration increases with each Level Up!": "Lorsque votre bouclier se brise, une petite Bulle de bouclier apparaît au-dessus de vous !\nLa durée de la bulle augmente à chaque montée de niveau !",
+
+		"Gain ammo with each Level Up!\nAt max level, each elimination grants ammo!": "Obtenez des munitions à chaque montée de niveau !\nAu niveau maximum, chaque élimination vous donne des munitions !",
+
+		"Remaining crouched for a few seconds grants cloak for a duration.\nDuration increases with each Level Up!": "Rester accroupi pendant quelques secondes vous rend invisible pendant un certain temps.\nLa durée augmente à chaque montée de niveau !",
+
+		"While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.": "Lorsque vous êtes un Infinite au niveau maximum, vous pouvez équiper 2 objets de rareté Infinite. Éliminer d'autres Infinites permet à ce Sprite d'atteindre le niveau maximum."
     }
 };
 
