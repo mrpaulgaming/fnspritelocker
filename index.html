@@ -8383,6 +8383,11 @@ body.retro-mode .level-control-box.previewing {
   background: linear-gradient(135deg, #A855F7, #7C3AED);
   box-shadow: 0 0 14px rgba(168,85,247,0.5);
 }
+/* Chapter 8 Season 1 - INFINITE (EMERALD) */
+.hunt-season-btn[data-season="8-1"].active {
+  background: linear-gradient(135deg, #10B981, #047857);
+  box-shadow: 0 0 14px rgba(16,185,129,0.55);
+}
 .hunt-season-btn .season-complete { font-size: 10px; opacity: 0.9; }
 
 /* Powerup HUD */
@@ -36982,7 +36987,7 @@ if (levelSelector) {
   function startPlaying() {
     if (!hunt || hunt.state !== 'title') return;
 	const season = hunt.selectedSeason || localStorage.getItem('hunt_selected_season') || '7-3';
-	const accentMap = { '7-3': '#FF6B35', '7-4': '#A855F7', '7-5': '#00D4FF' };
+	const accentMap = { '7-3': '#FF6B35', '7-4': '#A855F7', '7-5': '#00D4FF', '8-1': '#10B981' };
 	document.getElementById('hunt-canvas-wrap').style.setProperty(
 
 	  '--hunt-accent', accentMap[season] || '#2fb6ff'
