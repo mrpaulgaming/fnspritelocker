@@ -27314,7 +27314,7 @@ async function exportFiltered(mode) {
 
         // Stagione
 
-        if (seasonFilter !== 'all' && sp.season != seasonFilter) return false;
+        if (seasonFilter !== 'all' && !isInSeason(sp, seasonFilter)) return false;
 
         // Rarità
 
@@ -31363,7 +31363,7 @@ function getGardenProgress() {
     const seasonFilter = document.getElementById('filter-season')?.value || 'all';
     const releasedSprites = SPRITES.filter(sp => {
         if (sp.unreleased) return false;
-        if (seasonFilter !== 'all' && sp.season !== seasonFilter) return false;
+        if (seasonFilter !== 'all' && !isInSeason(sp, seasonFilter)) return false;
         return true;
     });
 
@@ -31540,7 +31540,7 @@ function renderGarden() {
 	const seasonFilter = document.getElementById('filter-season').value;
 	const releasedSprites = SPRITES.filter(sp => {
 		if (sp.unreleased) return false;
-		if (seasonFilter !== 'all' && sp.season !== seasonFilter) return false;
+		if (seasonFilter !== 'all' && !isInSeason(sp, seasonFilter)) return false;
 		return true;
 	});
 
