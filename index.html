@@ -22776,9 +22776,9 @@ function updateSidebarStats(stateArg) {
     // Filtra gli sprite in base alla stagione selezionata
 
     let releasedSprites = SPRITES.filter(sp => !sp.unreleased);
-    if (seasonFilter !== 'all') {
-        releasedSprites = releasedSprites.filter(sp => isInSeason(sp, seasonFilter));
-    }
+	if (seasonFilter !== 'all') {
+		releasedSprites = releasedSprites.filter(sp => isInSeason(sp, seasonFilter));
+	}
 
     let owned = 0, total = 0, mastered = 0;
     releasedSprites.forEach(sp => {
@@ -22885,10 +22885,10 @@ loadProgressMilestones();
 function getSpritemanProgress() {
   const s = loadState();
   const sprites = SPRITES.filter(sp => !sp.unreleased && !sp.legacy);
-  const season7_3 = sprites.filter(sp => sp.season === '7-3');
-  const season7_4 = sprites.filter(sp => sp.season === '7-4');
-  const season7_5 = sprites.filter(sp => sp.season === '7-5');
-  const season8_1 = sprites.filter(sp => sp.season === '8-1');
+  const season7_3 = sprites.filter(sp => isInSeason(sp, '7-3'));
+  const season7_4 = sprites.filter(sp => isInSeason(sp, '7-4'));
+  const season7_5 = sprites.filter(sp => isInSeason(sp, '7-5'));
+  const season8_1 = sprites.filter(sp => isInSeason(sp, '8-1'));
   function isSeasonComplete(list) {
     return list.length > 0 && list.every(sp =>
 
@@ -27295,12 +27295,24 @@ async function exportFiltered(mode) {
         accentColor = '#FF6B35';
         accentColor2 = '#FFB84D';
         seasonLabel = getSeasonConfig('7-3').label;
-     } else if (seasonFilter === '7-5') {
+     } else if (seasonFilter === '7-4') {
+		bgPath = 'assets/ui/background-c7s4.png';
+		accentColor = '#...';
+		accentColor2 = '#...';
+		seasonLabel = getSeasonConfig('7-4').label;
+	} else if (seasonFilter === '7-5') {
         bgPath = 'assets/ui/background-c7s5.png';
         accentColor = '#00D4FF';
         accentColor2 = '#005A8E';
         seasonLabel = getSeasonConfig('7-5').label;
-           } else {
+	} else if (seasonFilter === '8-1') {
+		bgPath = 'assets/ui/background-c8s1.png';
+		accentColor = '#...';
+		accentColor2 = '#...';
+		seasonLabel = getSeasonConfig('8-1').label;
+	}
+	 
+	 else {
         seasonLabel = getSeasonConfig('all').label;
     }
 
@@ -28412,7 +28424,7 @@ function showImportDiffModal(diff, incomingState, senderProfileOverride = null) 
         return items.reduce((acc, item) => {
             const sp = SPRITES.find(s => s.id === item.spriteId);
             if (!sp) return acc;
-            if (filters.season !== 'all' && sp.season !== filters.season) return acc;
+            if (filters.season !== 'all' && !isInSeason(sp, filters.season)) return acc;
             if (filters.rarity !== 'all' && sp.rarity !== filters.rarity) return acc;
             let variants = item.variants;
             if (filters.variant !== 'all') {
@@ -28857,7 +28869,7 @@ container.querySelectorAll('.import-group-body[data-body="new"] input[type="chec
         allDiffItems.forEach(item => {
             const sp = SPRITES.find(s => s.id === item.spriteId);
             if (!sp) return;
-            if (season !== 'all' && sp.season !== season) return;
+            if (season !== 'all' && !isInSeason(sp, season)) return;
             if (sp.rarity) rarities.add(sp.rarity);
             item.variants.forEach(v => variants.add(v));
         });
