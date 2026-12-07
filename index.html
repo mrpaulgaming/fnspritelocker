@@ -22900,11 +22900,7 @@ function getSpritemanProgress() {
   const s4Complete = isSeasonComplete(season7_4);
   const s5Complete = isSeasonComplete(season7_5);
   const s8Complete = isSeasonComplete(season8_1);
-  const unlockedSeasons = [];
-  if (s3Complete) unlockedSeasons.push('7-3');
-  if (s4Complete) unlockedSeasons.push('7-4');
-  if (s5Complete) unlockedSeasons.push('7-5');
-  if (s8Complete) unlockedSeasons.push('8-1');
+  const unlockedSeasons = ['7-3', '7-4', '7-5', '8-1'];
   let total = 0, owned = 0;
   sprites.forEach(sp => {
     getReleasedVariants(sp).forEach(v => {
@@ -35456,7 +35452,13 @@ function reachableCells(map, start) {
       const c = eCells[i] || { x: 1, y: 1 };
 
       const type = i < cfg.chasers ? 'chaser' : 'patroller';
-      const enemyPool = pickupPool.length > 0 ? pickupPool : SPRITES.filter(x => !x.unreleased && !x.legacy);
+      const enemyPool = pickupCandidates.length > 0
+	  ? pickupCandidates
+	  : SPRITES.filter(x =>
+		  !x.unreleased &&
+		  !x.legacy &&
+		  isInSeason(x, huntSeason)
+		);
       const srcSp = enemyPool[i % Math.max(1, enemyPool.length)] || SPRITES[0];
       const ownedV = srcSp ? getReleasedVariants(srcSp).filter(v => s[srcSp.id].variants[v]) : [];
       const v = ownedV[Math.floor(Math.random() * Math.max(1, ownedV.length))] || 'basic';
@@ -36629,7 +36631,7 @@ document.querySelectorAll('.hunt-powerup-badge').forEach(badge => {
   <button class="hunt-season-btn" data-season="7-4" type="button">C7S4</button>
   <button class="hunt-season-btn" data-season="7-5" type="button">C7S5</button>
   <button class="hunt-season-btn" data-season="8-1" type="button">C8S1</button>
-</div>	
+</div>
 
       <!-- CAROSELLO SELEZIONE -->
 
