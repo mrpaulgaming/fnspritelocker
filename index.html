@@ -15917,7 +15917,7 @@ const SPRITES = [
 
 // --- ACQUA ---
 
-{ id:"water", name:"Water", season: "7-3", passive:"Replenishes Shield for its user and their squadmates while in water.", variants:["basic","gold","gummy","galaxy","holofoil","gem","quack"], unreleasedVariants:[], rarity:"rare", unreleased:false,
+{ id:"water", name:"Water", season: "7-3", alsoInSeasons: ["8-1"], passive:"Replenishes Shield for its user and their squadmates while in water.", variants:["basic","gold","gummy","galaxy","holofoil","gem","quack"], unreleasedVariants:[], rarity:"rare", unreleased:false,
   spawn:{ basic:"0%", gold:"0.75%", gummy:"0.62%", galaxy:"0.5%", holofoil:"0.25%", gem:"0%", quack:"0.01%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest", gem:"chest", quack:"chest" },
   levelUp: "📦 Chests | 💀 Eliminations"
@@ -15949,7 +15949,7 @@ const SPRITES = [
 
 // --- FANTASMA ---
 
-{ id:"ghost", name:"Ghost", season: "7-3", passive:"Grants Cloak for a short duration upon reloading.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"epic", unreleased:false,
+{ id:"ghost", name:"Ghost", season: "7-3", alsoInSeasons: ["8-1"], passive:"Grants Cloak for a short duration upon reloading.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"epic", unreleased:false,
   spawn:{ basic:"9%", gold:"0.4%", gummy:"0.3%", galaxy:"0.16%", holofoil:"0.06%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest" },
   levelUp: "📦 Chests | 💀 Eliminations"
@@ -16093,7 +16093,7 @@ const SPRITES = [
 
 // --- PEELY ---
 
-{ id:"peely", name:"Peely", season: "7-3", passive:"Emits a ping for players with rare Sprites nearby but marks you on the map.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"legendary", unreleased:false,
+{ id:"peely", name:"Peely", season: "7-3", alsoInSeasons: ["8-1"], passive:"Emits a ping for players with rare Sprites nearby but marks you on the map.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"legendary", unreleased:false,
   spawn:{ basic:"6.98%", gold:"0.31%", gummy:"0.23%", galaxy:"0.12%", holofoil:"0.05%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest" },
   levelUp: "📦 Chests | 💀 Eliminations"
@@ -17200,7 +17200,7 @@ const ACHIEVEMENTS = [
   icon: 'assets/ui/collector_s8s1.png',
   check: (state) => {
     const sprites = SPRITES.filter(
-      s => s.season === "8-1" && !s.unreleased && !s.legacy
+      s => isInSeason(s, "8-1") && !s.unreleased && !s.legacy
     );
 
     if (sprites.length === 0) return false;
@@ -17217,7 +17217,7 @@ const ACHIEVEMENTS = [
   icon: 'assets/ui/master_s8s1.png',
   check: (state) => {
     const sprites = SPRITES.filter(
-      s => s.season === "8-1" && !s.unreleased && !s.legacy
+      s => isInSeason(s, "8-1") && !s.unreleased && !s.legacy
     );
 
     if (sprites.length === 0) return false;
@@ -22621,6 +22621,11 @@ function setMasteredCheckbox(value) {
 
 function getReleasedVariants(sp){ return sp.variants.filter(v => !(sp.unreleasedVariants || []).includes(v)); }
 
+function isInSeason(sp, season) {
+    return sp.season === season ||
+           (sp.alsoInSeasons || []).includes(season);
+}
+
 function getImageIdForSprite(sp) {
 
     // Se l'id termina già con _basic, non aggiungere altro
@@ -22654,7 +22659,7 @@ function populateVariantFilter() {
   const used = new Set();
   SPRITES.forEach(sp => {
     if (sp.unreleased) return;
-    if (season !== 'all' && sp.season != season) return;
+    if (season !== 'all' && !isInSeason(sp, season)) return;
     getReleasedVariants(sp).forEach(v => used.add(v));
   });
 
@@ -22705,7 +22710,7 @@ function populateRarityFilter() {
   const used = new Set();
   SPRITES.forEach(sp => {
     if (sp.unreleased) return;
-    if (season !== 'all' && sp.season != season) return;
+    if (season !== 'all' && !isInSeason(sp, season)) return;
     if (sp.rarity) used.add(sp.rarity);
   });
 
@@ -30932,7 +30937,7 @@ function getFilteredAndSortedSprites() {
     }
 
     if (rarity !== 'all' && sp.rarity !== rarity) return false;
-    if (season !== 'all' && sp.season != season) return false;
+    if (season !== 'all' && !isInSeason(sp, season)) return false;
 
     // Filtro variante
 
