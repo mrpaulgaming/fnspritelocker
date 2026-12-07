@@ -22777,7 +22777,7 @@ function updateSidebarStats(stateArg) {
 
     let releasedSprites = SPRITES.filter(sp => !sp.unreleased);
     if (seasonFilter !== 'all') {
-        releasedSprites = releasedSprites.filter(sp => sp.season == seasonFilter);
+        releasedSprites = releasedSprites.filter(sp => isInSeason(sp, seasonFilter));
     }
 
     let owned = 0, total = 0, mastered = 0;
@@ -25046,8 +25046,8 @@ function openStats() {
     const s = loadState();
     let spritesToShow = SPRITES.filter(sp => !sp.unreleased);
     if (seasonFilter !== 'all') {
-        spritesToShow = spritesToShow.filter(sp => sp.season == seasonFilter);
-    }
+		spritesToShow = spritesToShow.filter(sp => isInSeason(sp, seasonFilter));
+	}
 
     const seasonLabel = getSeasonConfig(seasonFilter).label;
     let totalSprites = spritesToShow.length;
@@ -28696,15 +28696,22 @@ container.querySelectorAll('.import-group-body[data-body="new"] input[type="chec
     allDiffItems.forEach(item => {
         const sp = SPRITES.find(s => s.id === item.spriteId);
         if (sp) {
-            if (sp.season) seasonsInDiff.add(sp.season);
-            if (sp.rarity) raritiesInDiff.add(sp.rarity);
-        }
+			if (sp.season) seasonsInDiff.add(sp.season);
+
+			(sp.alsoInSeasons || []).forEach(season => {
+				seasonsInDiff.add(season);
+			});
+
+			if (sp.rarity) raritiesInDiff.add(sp.rarity);
+		}
         item.variants.forEach(v => variantsInDiff.add(v));
     });
 
-    const seasonOrder = ['6-1', '6-3', '7-3', '7-4'];
-    const sortedSeasons = [...seasonsInDiff].sort((a, b) => seasonOrder.indexOf(a) - seasonOrder.indexOf(b));
-    const sortedRarities = ['common', 'rare', 'epic', 'legendary', 'mythic'].filter(r => raritiesInDiff.has(r));
+    const seasonOrder = ['6-1', '6-3', '7-3', '7-4', '7-5', '8-1'];
+	const sortedSeasons = [...seasonsInDiff].sort(
+		(a, b) => seasonOrder.indexOf(a) - seasonOrder.indexOf(b)
+	);
+	const sortedRarities = ['common', 'rare', 'epic', 'legendary', 'mythic'].filter(r => raritiesInDiff.has(r));
     const variantOrder = ['basic','gold','gummy','galaxy','holofoil','cube','gem','quack','cheat','hacker','bounty','trick','fortune','cursed'];
     const sortedVariants = variantOrder.filter(v => variantsInDiff.has(v));
 
