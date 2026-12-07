@@ -11306,6 +11306,32 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
     border: 1px solid rgba(180, 145, 235, 0.55);
 }
 
+/* Returning Sprite badge */
+.returning-sprite-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(16,185,129,.22), rgba(4,120,87,.38));
+    border: 1px solid rgba(16,185,129,.55);
+    color: #6EE7B7;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 0 10px rgba(16,185,129,.12);
+    transition: all .2s ease;
+}
+
+.returning-sprite-badge:hover {
+    background: linear-gradient(135deg, rgba(16,185,129,.35), rgba(4,120,87,.55));
+    box-shadow: 0 0 14px rgba(16,185,129,.28);
+    transform: translateY(-1px);
+}
+
+
 </style>
 </head>
 <style>
@@ -24082,6 +24108,18 @@ async function renderSidebar() {
 
 		`;
 	}
+	
+	if (
+		activeSeason !== 'all' &&
+		activeSeason !== sp.season &&
+		(sp.alsoInSeasons || []).includes(activeSeason)
+	) {
+		badgeHTML = `
+			<span class="returning-sprite-badge">
+				RETURNING
+			</span>
+		`;
+	}
 
 	let unreleasedBadge = '';
 	if (sp.unreleased) {
@@ -24240,33 +24278,47 @@ async function selectIndex(i, skipFade = false) {
    	     }
        }
 
-  // Badge stagione: visibile SOLO quando il filtro è "All Seasons"
+  // Badge stagione e RETURNING
 
-  const activeSeason = document.getElementById('filter-season').value;
-  if (activeSeason === 'all') {
+const activeSeason = document.getElementById('filter-season').value;
+
+// Stagione originale: visibile in All Seasons
+if (activeSeason === 'all') {
     const seasonConfig = getSeasonConfig(sp.season);
     const seasonBadge = document.createElement('span');
 
     seasonBadge.style.cssText = `
-
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      background: linear-gradient(135deg, ${seasonConfig.bg}dd, ${seasonConfig.bg}77);
-      color: ${seasonConfig.textColor};
-      padding: 1px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.1);
-      height: 22px;
-      margin-left: 8px;
-      letter-spacing: 0.3px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        background: linear-gradient(135deg, ${seasonConfig.bg}dd, ${seasonConfig.bg}77);
+        color: ${seasonConfig.textColor};
+        padding: 1px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.1);
+        height: 22px;
+        margin-left: 8px;
+        letter-spacing: 0.3px;
     `;
-    const abbr = SEASON_ABBR[currentLang]?.[sp.season] || 'S';
-    seasonBadge.textContent = abbr;
+
+    seasonBadge.textContent = SEASON_ABBR[currentLang]?.[sp.season] || 'S';
     mainName.appendChild(seasonBadge);
-  }
+}
+
+// RETURNING: visibile solo nella stagione aggiuntiva
+if (
+    activeSeason !== 'all' &&
+    activeSeason !== sp.season &&
+    (sp.alsoInSeasons || []).includes(activeSeason)
+) {
+    const returningBadge = document.createElement('span');
+    returningBadge.className = 'returning-sprite-badge';
+    returningBadge.textContent = 'RETURNING';
+    mainName.appendChild(returningBadge);
+}
+ 
 
   // Progresso
 
@@ -26452,6 +26504,16 @@ async function buildGridView() {
 		`;
 		seasonBadge.textContent = SEASON_ABBR[currentLang]?.[sp.season] || 'S';
 		title.appendChild(seasonBadge);
+	}
+	if (
+		activeSeason !== 'all' &&
+		activeSeason !== sp.season &&
+		(sp.alsoInSeasons || []).includes(activeSeason)
+	) {
+		const returningBadge = document.createElement('span');
+		returningBadge.className = 'returning-sprite-badge';
+		returningBadge.textContent = 'RETURNING';
+		title.appendChild(returningBadge);
 	}
 
 	// --- BARRA DI AVANZAMENTO A SEGMENTI + CONTEGGIO ---
