@@ -28048,12 +28048,50 @@ document.getElementById('file-import').addEventListener('change', e=>{
       }
 
       const base = defaultState();
-      const keys = Object.keys(base);
-      const parsedKeys = Object.keys(parsed);
-      const ok = parsedKeys.some(k=> keys.includes(k));
 
-      if(!ok){ showToast('JSON non valido'); return; }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+		if (
+			!parsed ||
+			typeof parsed !== 'object' ||
+			Array.isArray(parsed)
+		) {
+			showToast('JSON non valido');
+			return;
+		}
+
+		const parsedKeys = Object.keys(parsed);
+		const validKeys = parsedKeys.filter(k =>
+			Object.prototype.hasOwnProperty.call(base, k)
+		);
+
+		if (validKeys.length === 0) {
+			showToast('JSON non valido');
+			return;
+		}
+
+		const invalidEntries = validKeys.some(key => {
+			const entry = parsed[key];
+
+			return (
+				!entry ||
+				typeof entry !== 'object' ||
+				Array.isArray(entry) ||
+				!entry.variants ||
+				typeof entry.variants !== 'object' ||
+				Array.isArray(entry.variants)
+			);
+		});
+
+		if (invalidEntries) {
+			showToast('JSON non valido');
+			return;
+		}
+
+		const mergedState = {
+			...base,
+			...parsed
+		};
+
+		localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedState));
 
       // Importa anche il profilo, se presente nel file
 
