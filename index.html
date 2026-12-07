@@ -22917,7 +22917,7 @@ function getSpritemanProgress() {
     total,
     owned,
     percent: total === 0 ? 0 : Math.round((owned / total) * 100),
-    unlocked: s3Complete || s4Complete || s8Complete,
+    unlocked: s3Complete || s4Complete || s5Complete || s8Complete,
     unlockedSeasons,
   };
 }
@@ -27643,7 +27643,17 @@ async function exportFiltered(mode) {
                 item.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:3px;';
                 const im = document.createElement('img');
                 loadImageWithFallback(im, ASSET_BASE, getVariantImageId(sp, v));
-                im.style.cssText = 'width:56px; height:56px; object-fit:contain; display:block;';
+                im.style.cssText = `
+					width: 56px;
+					height: 56px;
+					max-width: 56px;
+					max-height: 56px;
+					object-fit: contain;
+					object-position: center;
+					display: block;
+					flex: 0 0 56px;
+					box-sizing: border-box;
+				`;
                 im.onerror = () => im.src = placeholderSVG(sp.name);
                 im.title = (TRANSLATIONS[lang]?.['variant_' + v] || v);
                 const chk = document.createElement('div');
@@ -27715,7 +27725,19 @@ async function exportFiltered(mode) {
 	    } else {
     					loadImageWithFallback(img, ASSET_BASE, imgId);
 	    }
-	    img.style.cssText = `width:90px; height:90px; object-fit:contain; flex-shrink:0; padding:4px; filter:drop-shadow(0 2px 6px rgba(0,0,0,0.5));`;
+	    img.style.cssText = `
+    width: 90px;
+    height: 90px;
+    max-width: 90px;
+    max-height: 90px;
+    object-fit: contain;
+    object-position: center;
+    flex: 0 0 90px;
+    display: block;
+    padding: 4px;
+    box-sizing: border-box;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+`;
 	    img.onerror = () => img.src = placeholderSVG(sp.name);
 
             // ---- META ----
@@ -28032,81 +28054,89 @@ function exportJSON(){
   setTimeout(()=> URL.revokeObjectURL(url),1500);
 }
 
-document.getElementById('file-import').addEventListener('change', e=>{
-  const f = e.target.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = function(ev){
-    try{
-      const parsed = JSON.parse(ev.target.result);
+document.getElementById('file-import').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
 
-      // Estrai il profilo se presente, poi rimuovilo dallo stato
+    const r = new FileReader();
 
-      let profileFromFile = null;
-      if (parsed._profile) {
-        profileFromFile = parsed._profile;
-        delete parsed._profile;
-      }
+    r.onload = function(ev) {
+        try {
+            const parsed = JSON.parse(ev.target.result);
 
-      const base = defaultState();
+            // Il backup deve essere un oggetto JSON
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                showToast('JSON non valido');
+                return;
+            }
 
-		if (
-			!parsed ||
-			typeof parsed !== 'object' ||
-			Array.isArray(parsed)
-		) {
-			showToast('JSON non valido');
-			return;
-		}
+            // Estrai il profilo senza modificare il JSON originale
+            const profileFromFile = parsed._profile || null;
+            const importedState = { ...parsed };
+            delete importedState._profile;
 
-		const parsedKeys = Object.keys(parsed);
-		const validKeys = parsedKeys.filter(k =>
-			Object.prototype.hasOwnProperty.call(base, k)
-		);
+            const base = defaultState();
 
-		if (validKeys.length === 0) {
-			showToast('JSON non valido');
-			return;
-		}
+            // Controlla che il backup contenga almeno uno Sprite riconosciuto
+            const spriteKeys = Object.keys(base).filter(
+                key => !key.startsWith('_')
+            );
 
-		const invalidEntries = validKeys.some(key => {
-			const entry = parsed[key];
+            const validSpriteKeys = spriteKeys.filter(
+                key => Object.prototype.hasOwnProperty.call(importedState, key)
+            );
 
-			return (
-				!entry ||
-				typeof entry !== 'object' ||
-				Array.isArray(entry) ||
-				!entry.variants ||
-				typeof entry.variants !== 'object' ||
-				Array.isArray(entry.variants)
-			);
-		});
+            if (validSpriteKeys.length === 0) {
+                showToast('JSON non valido');
+                return;
+            }
 
-		if (invalidEntries) {
-			showToast('JSON non valido');
-			return;
-		}
+            // Verifica la struttura dei dati degli Sprite riconosciuti
+            const validStructure = validSpriteKeys.every(key => {
+                const entry = importedState[key];
 
-		const mergedState = {
-			...base,
-			...parsed
-		};
+                return (
+                    entry &&
+                    typeof entry === 'object' &&
+                    !Array.isArray(entry) &&
+                    entry.variants &&
+                    typeof entry.variants === 'object' &&
+                    !Array.isArray(entry.variants)
+                );
+            });
 
-		localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedState));
+            if (!validStructure) {
+                showToast('JSON non valido');
+                return;
+            }
 
-      // Importa anche il profilo, se presente nel file
+            // Importa lo stato: loadState completerà le eventuali chiavi mancanti
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(importedState));
 
-      if (profileFromFile) {
-        localStorage.setItem(PROFILE_KEY, JSON.stringify(profileFromFile));
-        updateProfileUI();
-      }
-      state = loadState();
-      renderSidebar();
-      selectIndex(0);
-      updateGlobalProgress();
-      showToast('Import completato');
-    }catch(err){ showToast('Errore parsing JSON'); }
-  };
-  r.readAsText(f);
+            // Ripristina il profilo, se presente
+            if (profileFromFile) {
+                localStorage.setItem(PROFILE_KEY, JSON.stringify(profileFromFile));
+                updateProfileUI();
+            }
+
+            state = loadState();
+
+            renderSidebar();
+            selectIndex(0);
+            updateGlobalProgress();
+
+            showToast('Import completato');
+
+        } catch (err) {
+            console.error('Import JSON error:', err);
+            showToast('Errore parsing JSON');
+        } finally {
+            // Permette di selezionare nuovamente lo stesso file
+            e.target.value = '';
+        }
+    };
+
+    r.readAsText(f);
 });
 
 // ----- SHARE COLLECTION -----
@@ -35294,7 +35324,7 @@ function reachableCells(map, start) {
     const pickupCandidates = SPRITES.filter(sp => {
       if (sp.unreleased) return false;
       if (sp.legacy) return false;
-      if (sp.season !== huntSeason) return false;
+      if (!isInSeason(sp, huntSeason)) return false;
       if (playerSpriteId && sp.id === playerSpriteId) return false;
       return true;
     });
@@ -36544,7 +36574,7 @@ document.querySelectorAll('.hunt-powerup-badge').forEach(badge => {
 
     SPRITES
 
-      .filter(sp => !sp.unreleased && !sp.legacy && sp.season === currentHuntSeason)
+      .filter(sp => !sp.unreleased && !sp.legacy && isInSeason(sp, currentHuntSeason))
 
       .forEach(sp => {
         const name = SPRITE_NAME_TRANSLATIONS[currentLang]?.[sp.name] || sp.name;
@@ -36598,6 +36628,7 @@ document.querySelectorAll('.hunt-powerup-badge').forEach(badge => {
   <button class="hunt-season-btn" data-season="7-3" type="button">C7S3</button>
   <button class="hunt-season-btn" data-season="7-4" type="button">C7S4</button>
   <button class="hunt-season-btn" data-season="7-5" type="button">C7S5</button>
+  <button class="hunt-season-btn" data-season="8-1" type="button">C8S1</button>
 </div>	
 
       <!-- CAROSELLO SELEZIONE -->
@@ -36689,9 +36720,8 @@ document.querySelectorAll('.hunt-powerup-badge').forEach(badge => {
       const s = loadState();
       const isSeasonFull = (season) => {
         const list = SPRITES.filter(sp =>
-
-          !sp.unreleased && !sp.legacy && sp.season === season
-        );
+			!sp.unreleased && !sp.legacy && isInSeason(sp, season)
+		);
 
         return list.length > 0 && list.every(sp =>
 
