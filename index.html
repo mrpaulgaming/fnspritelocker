@@ -1071,7 +1071,6 @@ body.retro-mode #global-progress-percent {
 /* --- INFO BOX: passive e variant --- */
 
 #main-passive,
-
 .variant-info {
   background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
   border: 1px solid rgba(255,255,255,0.06);
@@ -1082,6 +1081,41 @@ body.retro-mode #global-progress-percent {
   box-shadow: 0 4px 16px rgba(0,0,0,0.2);
   margin-top: 10px;
   color: #e6f0f6;
+}
+
+/* --- UNVAULTED BONUS INFO BOX --- */
+
+.unvaulted-bonus-box {
+    background: linear-gradient(
+        135deg,
+        rgba(16, 185, 129, 0.12),
+        rgba(4, 120, 87, 0.06)
+    );
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-left: 3px solid #10B981;
+    padding: 10px 14px;
+    border-radius: 9px;
+    margin-top: -3px;
+    color: #D1FAE5;
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+
+.unvaulted-bonus-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    color: #34D399;
+    margin-bottom: 5px;
+}
+
+#unvaulted-bonus-text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #D1FAE5;
 }
 
 /* Etichette delle sezioni (già presenti nel HTML) */
@@ -8851,7 +8885,12 @@ body.retro-mode .btn-spriteman::after {
 }
 
 #hunt-canvas-wrap {
-  background: linear-gradient(135deg, var(--hunt-accent, #2fb6ff), #7b6bff, var(--hunt-accent, #2fb6ff)) !important;
+  background: linear-gradient(
+    135deg,
+    var(--hunt-accent, #2fb6ff),
+    var(--hunt-accent-secondary, #7b6bff),
+    var(--hunt-accent, #2fb6ff)
+  ) !important;
   background-size: 300% 300% !important;
 }
 
@@ -11007,10 +11046,24 @@ body.season-7-5 .variant-segment[data-variant="gold"] {
 
 .filter-custom-trigger .filter-option-icon,
 .filter-custom-option .filter-option-icon {
-  width: 19px;
-  height: 19px;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  max-width: 26px;
+  min-height: 26px;
+  max-height: 26px;
   object-fit: contain;
-  flex: 0 0 19px;
+  flex: 0 0 26px;
+  display: block;
+}
+
+/* Mantiene invariata l'altezza dei filtri */
+.filter-custom-trigger {
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .filter-custom-trigger .filter-option-dot,
@@ -11055,6 +11108,30 @@ body.season-7-5 .variant-segment[data-variant="gold"] {
   background: #171b23;
   box-shadow: 0 12px 30px rgba(0,0,0,.45);
   backdrop-filter: blur(12px);
+}
+
+/* Menu stagioni più largo, senza modificare il filtro nell'header */
+#filter-season + .filter-custom-menu {
+    min-width: 240px;
+    width: max-content;
+}
+
+.filter-custom:has(#filter-season) .filter-custom-menu {
+    width: max-content;
+    min-width: 240px;
+}
+
+.filter-custom:has(#sort-order) .filter-custom-option {
+  padding-left: 12px;
+  gap: 10px;
+}
+
+/* Menu Ordinamento più largo, senza modificare il pulsante */
+.filter-custom:has(#sort-order) .filter-custom-menu {
+    width: max-content;
+    min-width: 260px;
+    max-width: calc(100vw - 24px);
+    right: auto;
 }
 
 /* Scrollbar dropdown varianti */
@@ -11311,31 +11388,27 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
     border: 1px solid rgba(180, 145, 235, 0.55);
 }
 
-/* Returning Sprite badge */
-.returning-sprite-badge {
+.unvaulted-sprite-badge {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 3px 8px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 3px 7px;
+    margin-left: 5px;
     border-radius: 6px;
-    background: linear-gradient(135deg, rgba(16,185,129,.22), rgba(4,120,87,.38));
-    border: 1px solid rgba(16,185,129,.55);
     color: #6EE7B7;
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: .7px;
-    text-transform: uppercase;
+    background: linear-gradient(135deg, #064E3B, #047857);
+    border: 1px solid rgba(52, 211, 153, 0.55);
     white-space: nowrap;
-    box-shadow: 0 0 10px rgba(16,185,129,.12);
-    transition: all .2s ease;
 }
 
-.returning-sprite-badge:hover {
-    background: linear-gradient(135deg, rgba(16,185,129,.35), rgba(4,120,87,.55));
-    box-shadow: 0 0 14px rgba(16,185,129,.28);
-    transform: translateY(-1px);
+.unvaulted-bonus-text {
+    margin-top: 4px;
+    font-size: 9px;
+    line-height: 1.4;
+    color: #9CA3AF;
 }
-
 
 </style>
 </head>
@@ -13829,6 +13902,12 @@ body.retro-mode select option {
 		<img class="mastered-crown">
         <span class="title-large" id="main-name">Water Sprite</span>
       </div>
+	  <div id="unvaulted-bonus-box" class="unvaulted-bonus-box" style="display:none;">
+		<div class="unvaulted-bonus-heading">
+			<span>⚡</span> UNVAULTED BONUS
+		</div>
+			<div id="unvaulted-bonus-text"></div>
+		</div>
       <div id="main-designer" class="designer-credit" aria-live="polite"></div>
       <div class="progress-row">
         <div class="percent" id="main-percent">0%</div>
@@ -16020,7 +16099,7 @@ const SPRITES = [
 
 // --- PUNTO ZERO ---
 
-{ id:"zeropoint", name:"Zero Point", season: "7-3", passive:"Spawns a Shield Bubble Jr. around the player when they use a healing item.", variants:["basic","gold","gummy","galaxy","holofoil", "cube","gem","quack"], unreleasedVariants:[], rarity:"mythic", unreleased:false,
+{ id:"zeropoint", name:"Zero Point", season: "7-3", alsoInSeasons: ["8-1"], passive:"Spawns a Shield Bubble Jr. around the player when they use a healing item.", variants:["basic","gold","gummy","galaxy","holofoil", "cube","gem","quack"], unreleasedVariants:[], rarity:"mythic", unreleased:false,
   spawn:{ basic:"0.00093%", gold:"0.000041%", gummy:"0.000031%", galaxy:"0.000016%", holofoil:"0.000008%", cube:"0.000001%", gem:"0%", quack:"0.000001%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest", cube:"chest", gem:"chest", quack:"chest" },
   levelUp: "📦 Chests | 💀 Eliminations"
@@ -16052,7 +16131,7 @@ const SPRITES = [
 
 // --- AURA ---
 
-{ id:"aura", name:"Aura", season: "7-3", passive:"Gain a Shock Rock charge when you deal enough damage to enemies.", variants:["basic","gold","gummy","galaxy","gem"], unreleasedVariants:[], rarity:"epic", unreleased:false,
+{ id:"aura", name:"Aura", season: "7-3", alsoInSeasons: ["8-1"], passive:"Gain a Shock Rock charge when you deal enough damage to enemies.", variants:["basic","gold","gummy","galaxy","gem"], unreleasedVariants:[], rarity:"epic", unreleased:false,
   spawn:{ basic:"6.98%", gold:"0.31%", gummy:"0.23%", galaxy:"0.12%", gem:"0%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", gem:"chest" },
   levelUp: "📦 Chests | 💀 Eliminations"
@@ -16076,7 +16155,7 @@ const SPRITES = [
 
 // --- ARIA ---
 
-{ id:"air", name:"Air", season: "7-3", passive:"Increases sprinting speed and jump height.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"rare", unreleased:false,
+{ id:"air", name:"Air", season: "7-3", alsoInSeasons: ["8-1"], passive:"Increases sprinting speed and jump height.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"rare", unreleased:false,
   spawn:{ basic:"0%", gold:"0.75%", gummy:"0.62%", galaxy:"0.5%", holofoil:"0.25%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest" },
   levelUp: "📦 Chests | 💀 Eliminations"
@@ -16084,7 +16163,7 @@ const SPRITES = [
 
 // --- SETTE ---
 
-{ id:"seven", name:"Seven", season: "7-3", passive:"Reveal enemy foot trails to all nearby squadmates around the island.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"legendary", unreleased:false,
+{ id:"seven", name:"Seven", season: "7-3", alsoInSeasons: ["8-1"], passive:"Reveal enemy foot trails to all nearby squadmates around the island.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"legendary", unreleased:false,
   spawn:{ basic:"6.98%", gold:"0.31%", gummy:"0.23%", galaxy:"0.12%", holofoil:"0.05%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest" },
   levelUp: "📦 Chests | 💀 Eliminations"
@@ -17985,7 +18064,7 @@ const SPECIAL_RARITY_VARIANTS = new Set([
     'hacker',
     'bounty',
 
-    'trick', 'fortune', 'cursed', 'infinite', 'unvaulted', 'out'
+    'trick', 'fortune', 'cursed', 'infinite', 'out'
 ]);
 const VARIANT_BONUSES = {
 	basic:{ name:"Basic", bonus:"No bonus" },
@@ -18003,8 +18082,7 @@ const VARIANT_BONUSES = {
 	fortune: { name:"Fortune", bonus:"Reveals nearby Chests" },
 	cursed: { name:"Cursed", bonus:"Increased chance of finding rare Sprites, take damage in water" },
 	infinite: { name: "Infinite", bonus: "Earn Sprite Dust over time in Infinite POIs" },
-	unvaulted: { name: "Unvaulted", bonus: "Gain Sprite XP slightly faster while a returning Sprite is equipped" },
-	out: { name: "Out Of Time", bonus: "Exclusive Out Of Time event variant" },
+	out: { name: "Out Of Time", bonus: "Earn Sprite Dust over time in Infinite POIs" },
 };
 
 const VARIANT_GRADIENTS = {
@@ -18023,7 +18101,6 @@ const VARIANT_GRADIENTS = {
   fortune: 'linear-gradient(135deg, #FF6B8A 0%, #E63950 12%, #C41E3A 25%, #8B0000 40%, #FF2E63 55%, #A00020 70%, #6B0000 85%, #3A0000 100%)',
   cursed:  'linear-gradient(135deg, #7CB342 0%, #6B8E23 18%, #8B7355 35%, #6B6B6B 55%, #5D4037 75%, #3A3A3A 90%, #2E2E2E 100%)',
   infinite: 'linear-gradient(135deg, #25DCEB, #168FEA, #7656E8, #EC72D0)',
-  unvaulted: 'linear-gradient(135deg, #172554 0%, #3B82F6 50%, #BFDBFE 100%)',
   out: 'linear-gradient(135deg, #17132F 0%, #5141A5 35%, #A78BFA 65%, #F4C56A 100%)',
 };
 
@@ -18179,6 +18256,28 @@ function getVariantPrice(sp, variant) {
     } else {
         return seasonCosts[sp.rarity]?.special || 0;
     }
+}
+
+function updateBannerSeasonTitle() {
+    const season = document.getElementById('filter-season')?.value;
+    const bannerTitle = document.querySelector('[data-i18n="banner_title"]');
+
+    if (!bannerTitle) return;
+
+    const seasonMap = {
+        'all': 'banner_title_all',
+        '6-1': 'banner_title_season_6_1',
+        '6-3': 'banner_title_season_6_3',
+        '7-3': 'banner_title_season3',
+        '7-4': 'banner_title_season4',
+        '7-5': 'banner_title_season5',
+        '8-1': 'banner_title_season8'
+    };
+
+    const key = seasonMap[season] || 'banner_title';
+    const translated = TRANSLATIONS[currentLang]?.[key];
+
+    if (translated) bannerTitle.textContent = translated;
 }
 
 function openCodesModal() {
@@ -18775,11 +18874,12 @@ const VIEW_MODE_KEY = 'sprite_view_mode';
 const TRANSLATIONS = {
     it: {
         banner_sub: "LA MIA COLLEZIONE DI SPIRITELLI",
-        banner_title: "CAPITOLO 7 • TUTTE LE STAGIONI",
+        banner_title: "TUTTE LE STAGIONI",
 		banner_title_season3: "CAPITOLO 7 • STAGIONE 3",
 		banner_title_season4: "CAPITOLO 7 • STAGIONE 4",
-		banner_title_all: "CAPITOLO 7 • TUTTE LE STAGIONI",
+		banner_title_all: "TUTTE LE STAGIONI",
         filter_all: "Tutti",
+		sprite_throne: "Trono dello Spiritello",
         sort_name_asc: "Nome (A-Z)",
         sort_name_desc: "Nome (Z-A)",
         sort_rarity_desc: "Rarità (più raro prima)",
@@ -19426,9 +19526,12 @@ const TRANSLATIONS = {
 		season_7_5: "Capitolo 7 S5 - Cacciatori di Tesori",
 		season_8_1: "Capitolo 8 S1 - INFINITO",
 		banner_title_season5: "CAPITOLO 7 • STAGIONE 5",
+		banner_title_season8: "CAPITOLO 8 • STAGIONE 1",
 		variant_fortune: "Fortuna",
 		variant_cursed: "Maledetto",
 		variant_infinite: "Infinito",
+		variant_out: "Fuori dal Tempo",
+		bonus_out: "Ottieni Sprite Dust nel tempo nei POI Infinite",
 		variant_unvaulted: "Ritornato",
 		bonus_infinite: "Ottieni Sprite Dust nel tempo nei POI Infinite",
 		bonus_unvaulted: "Ottieni Punti Esperienza Sprite leggermente più velocemente quando equipaggi uno Sprite ritornato",
@@ -19514,11 +19617,13 @@ const TRANSLATIONS = {
 
     en: {
         banner_sub: "MY SPRITE COLLECTION",
-        banner_title: "CHAPTER 7 • ALL SEASONS",
+        banner_title: "ALL SEASONS",
 		banner_title_season3: "CHAPTER 7 • SEASON 3",
 		banner_title_season4: "CHAPTER 7 • SEASON 4",
-		banner_title_all: "CHAPTER 7 • ALL SEASONS",
+		banner_title_all: "ALL SEASONS",
+		banner_title_season8: "CHAPTER 8 • SEASON 1",
         filter_all: "All",
+		sprite_throne: "Sprite Throne",
         sort_name_asc: "Name (A-Z)",
         sort_name_desc: "Name (Z-A)",
         sort_rarity_desc: "Rarity (rarest first)",
@@ -20165,6 +20270,8 @@ const TRANSLATIONS = {
 		variant_fortune: "Fortune",
 		variant_cursed: "Cursed",
 		variant_infinite: "Infinite",
+		variant_out: "Out Of Time",
+		bonus_out: "Earn Sprite Dust over time in Infinite POIs",
 		variant_unvaulted: "Unvaulted",
 		bonus_infinite: "Earn Sprite Dust over time in Infinite POIs",
 		bonus_unvaulted: "Gain Sprite XP slightly faster while a returning Sprite is equipped",
@@ -20250,11 +20357,12 @@ const TRANSLATIONS = {
 
     es: {
         banner_sub: "MI COLECCIÓN DE SPRITES",
-        banner_title: "CAPÍTULO 7 • TODAS LAS TEMPORADAS",
+        banner_title: "TODAS LAS TEMPORADAS",
 		banner_title_season3: "CAPÍTULO 7 • TEMPORADA 3",
 		banner_title_season4: "CAPÍTULO 7 • TEMPORADA 4",
-		banner_title_all: "CAPÍTULO 7 • TODAS LAS TEMPORADAS",
+		banner_title_all: "TODAS LAS TEMPORADAS",
         filter_all: "Todos",
+		sprite_throne: "Trono del espirito",
         sort_name_asc: "Nombre (A-Z)",
         sort_name_desc: "Nombre (Z-A)",
         sort_rarity_desc: "Rareza (más raro primero)",
@@ -20899,9 +21007,14 @@ const TRANSLATIONS = {
 		season_7_5: "Capítulo 7 T5 - Cazadores de Tesoros",
 		season_8_1: "Capítulo 8 T1 - INFINIDO",
 		banner_title_season5: "CAPÍTULO 7 • TEMPORADA 5",
+		banner_title_season5: "CAPÍTULO 8 • TEMPORADA 1",
 		variant_fortune: "Fortuna",
 		variant_cursed: "Maldito",
 		variant_infinite: "Infinido",
+		variant_unvaulted: "De vuelta",
+		bonus_unvaulted: "Obtén XP de Sprite ligeramente más rápido mientras llevas equipado un Sprite que ha regresado",
+		variant_out: "Fuera de Tiempo",
+		bonus_out: "Consigue Sprite Dust con el tiempo en los POI Infinite",
 		bonus_infinite: "Consigue Sprite Dust con el tiempo en los POI Infinite",
 		bonus_fortune: "Revela los cofres cercanos",
 		bonus_cursed: "Mayor probabilidad de encontrar Sprites raros, recibe daño en el agua",
@@ -20985,11 +21098,12 @@ const TRANSLATIONS = {
 
     fr: {
         banner_sub: "MA COLLECTION DE SPRITES",
-        banner_title: "CHAPITRE 7 • TOUTES LES SAISONS",
+        banner_title: "TOUTES LES SAISONS",
 		banner_title_season3: "CHAPITRE 7 • SAISON 3",
 		banner_title_season4: "CHAPITRE 7 • SAISON 4",
-		banner_title_all: "CHAPITRE 7 • TOUTES LES SAISONS",
+		banner_title_all: "TOUTES LES SAISONS",
         filter_all: "Tous",
+		sprite_throne: "Sprite Throne",
         sort_name_asc: "Nom (A-Z)",
         sort_name_desc: "Nom (Z-A)",
         sort_rarity_desc: "Rareté (plus rare d'abord)",
@@ -21632,9 +21746,14 @@ const TRANSLATIONS = {
 		season_7_5: "Chapitre 7 S5 - Chasseurs de Trésors",
 		season_8_1: "Chapitre 8 S1 - INFINI",
 		banner_title_season5: "CHAPITRE 7 • SAISON 5",
+		banner_title_season5: "CHAPITRE 8 • SAISON 1",
 		variant_fortune: "Fortune",
 		variant_cursed: "Maudit",
 		variant_infinite: "Infini",
+		variant_unvaulted: "De retour",
+		bonus_unvaulted: "Gagnez de l'EXP de Sprite légèrement plus rapidement lorsqu'un Sprite de retour est équipé",
+		variant_out: "Hors du Temps",
+		bonus_out: "Gagnez du Sprite Dust au fil du temps dans les POI Infinite",
 		bonus_infinite: "Gagnez du Sprite Dust au fil du temps dans les POI Infinite",
 		bonus_fortune: "Révèle les coffres à proximité",
 		bonus_cursed: "Chance accrue de trouver des Sprites rares, subis des dégâts dans l'eau",
@@ -23431,7 +23550,8 @@ function renderPod() {
 
 		// Pulsante Infinite Pod (C8S1)
 		const btnInfinite = document.createElement('button');
-		btnInfinite.textContent = '🌿 Infinite Pod';
+		btnInfinite.textContent =
+		'🌿 ' + (TRANSLATIONS[currentLang]?.sprite_throne || 'Sprite Throne');
 		btnInfinite.className = 'btn-adaptive ghost';
 		btnInfinite.dataset.image = 'assets/ui/infinite-pod.png';
 		btnInfinite.dataset.season = '8-1';
@@ -23476,7 +23596,7 @@ function renderPod() {
 				title.textContent = TRANSLATIONS[currentLang]?.pod_title_s5 || 'TREASURE HUNTERS POD';
 				subtitle.textContent = TRANSLATIONS[currentLang]?.pod_subtitle_s5 || 'Season 5 - Treasure Hunters';
 			} else if (season === '8-1') {
-				title.textContent = TRANSLATIONS[currentLang]?.pod_title_s8_1 || 'INFINITE POD';
+				title.textContent = TRANSLATIONS[currentLang]?.sprite_throne || 'Sprite Throne';
 				subtitle.textContent = TRANSLATIONS[currentLang]?.pod_subtitle_s8_1 || 'Chapter 8 Season 1 - INFINITE';
 			}
 									
@@ -23559,7 +23679,7 @@ function renderPod() {
             backblingImg.onerror = () => { backblingImg.src = placeholderSVG('🎒'); };
         }
     } else if (season === "8-1") {
-		title.textContent = TRANSLATIONS[currentLang]?.pod_title_s8_1 || 'INFINITE POD';
+		    title.textContent = TRANSLATIONS[currentLang]?.sprite_throne || 'Sprite Throne';
 
 		subtitle.textContent = TRANSLATIONS[currentLang]?.pod_subtitle_s8_1 || 'Chapter 8 Season 1 - INFINITE';
 
@@ -24115,9 +24235,12 @@ async function renderSidebar() {
 		activeSeason !== sp.season &&
 		(sp.alsoInSeasons || []).includes(activeSeason)
 	) {
+		const unvaultedBonus = TRANSLATIONS[currentLang]?.bonus_unvaulted || '';
+
 		badgeHTML = `
-			<span class="returning-sprite-badge">
-				RETURNING
+			<span class="unvaulted-sprite-badge"
+				  title="${unvaultedBonus}">
+				UNVAULTED
 			</span>
 		`;
 	}
@@ -24308,18 +24431,39 @@ if (activeSeason === 'all') {
     mainName.appendChild(seasonBadge);
 }
 
-// RETURNING: visibile solo nella stagione aggiuntiva
+// UNVAULTED: visibile solo nella stagione aggiuntiva
 if (
     activeSeason !== 'all' &&
     activeSeason !== sp.season &&
     (sp.alsoInSeasons || []).includes(activeSeason)
 ) {
-    const returningBadge = document.createElement('span');
-    returningBadge.className = 'returning-sprite-badge';
-    returningBadge.textContent = 'RETURNING';
-    mainName.appendChild(returningBadge);
+    const unvaultedBadge = document.createElement('span');
+    unvaultedBadge.className = 'unvaulted-sprite-badge';
+    unvaultedBadge.textContent = 'UNVAULTED';
+    unvaultedBadge.title = TRANSLATIONS[currentLang]?.bonus_unvaulted || '';
+    mainName.appendChild(unvaultedBadge);
 }
  
+// --- UNVAULTED BONUS INFO BOX ---
+
+const unvaultedBonusBox = document.getElementById('unvaulted-bonus-box');
+const unvaultedBonusText = document.getElementById('unvaulted-bonus-text');
+
+const isUnvaulted = (
+    activeSeason !== 'all' &&
+    activeSeason !== sp.season &&
+    (sp.alsoInSeasons || []).includes(activeSeason)
+);
+
+if (unvaultedBonusBox && unvaultedBonusText) {
+    unvaultedBonusBox.style.display = isUnvaulted ? 'block' : 'none';
+
+    if (isUnvaulted) {
+        unvaultedBonusText.textContent =
+            TRANSLATIONS[currentLang]?.bonus_unvaulted ||
+            'Gain Sprite XP slightly faster while a returning Sprite is equipped';
+    }
+}
 
   // Progresso
 
@@ -25262,6 +25406,7 @@ if (btnMap) {
 document.getElementById('filter-season').addEventListener('change', function(e) {
     const value = e.target.value;
 
+	updateBannerSeasonTitle()
     // Background + retro
 
     updateBackground(value);
@@ -25331,8 +25476,8 @@ document.getElementById('filter-season').addEventListener('change', function(e) 
         '6-3': 'banner_title_season_6_3',
         '7-3': 'banner_title_season3',
         '7-4': 'banner_title_season4',
-
-        '7-5': 'banner_title_season5'
+        '7-5': 'banner_title_season5',
+		'8-1': 'banner_title_season8'
     };
 
     const key = seasonMap[value] || 'banner_title';
@@ -26511,10 +26656,11 @@ async function buildGridView() {
 		activeSeason !== sp.season &&
 		(sp.alsoInSeasons || []).includes(activeSeason)
 	) {
-		const returningBadge = document.createElement('span');
-		returningBadge.className = 'returning-sprite-badge';
-		returningBadge.textContent = 'RETURNING';
-		title.appendChild(returningBadge);
+		const unvaultedBadge = document.createElement('span');
+		unvaultedBadge.className = 'unvaulted-sprite-badge';
+		unvaultedBadge.textContent = 'UNVAULTED';
+		unvaultedBadge.title = TRANSLATIONS[currentLang]?.bonus_unvaulted || '';
+		title.appendChild(unvaultedBadge);
 	}
 
 	// --- BARRA DI AVANZAMENTO A SEGMENTI + CONTEGGIO ---
@@ -31130,13 +31276,25 @@ function getFilteredAndSortedSprites() {
     const progressA = totalA === 0 ? 0 : ownedA / totalA;
     const progressB = totalB === 0 ? 0 : ownedB / totalB;
     switch (sortOrder) {
-      case 'name-asc':
+      case 'name-asc': {
+			const nameA = SPRITE_NAME_TRANSLATIONS[currentLang]?.[a.name] || a.name;
+			const nameB = SPRITE_NAME_TRANSLATIONS[currentLang]?.[b.name] || b.name;
 
-        return a.name.localeCompare(b.name);
+			return nameA.localeCompare(nameB, currentLang, {
+				sensitivity: 'base',
+				numeric: true
+			});
+		}
 
-      case 'name-desc':
+		case 'name-desc': {
+			const nameA = SPRITE_NAME_TRANSLATIONS[currentLang]?.[a.name] || a.name;
+			const nameB = SPRITE_NAME_TRANSLATIONS[currentLang]?.[b.name] || b.name;
 
-        return b.name.localeCompare(a.name);
+			return nameB.localeCompare(nameA, currentLang, {
+				sensitivity: 'base',
+				numeric: true
+			});
+	  }
 
       case 'rarity-desc':  // rarest first → mythic, legendary, epic, rare
 
@@ -31175,7 +31333,13 @@ function updateSelectionAfterFilter() {
 
   const currentSp = SPRITES[currentIndex];
   const stillVisible = filteredList.some(sp => sp.id === currentSp.id);
-  if (stillVisible) return;
+
+  if (stillVisible) {
+		// Aggiorna immediatamente titolo, badge e bonus
+		selectIndex(currentIndex, true);
+		return;
+  }
+
   const firstSp = filteredList[0];
   selectIndex(SPRITES.indexOf(firstSp), true);
 }
@@ -36034,7 +36198,8 @@ document.querySelectorAll('.hunt-powerup-badge').forEach(badge => {
 	const SEASON_BG = {
 	  '7-3': { top: '#1a0500', mid: '#2a0a04', bot: '#1a0500', accent: '#FF6B35' },
 	  '7-4': { top: '#0d0020', mid: '#1a0533', bot: '#0d0020', accent: '#A855F7' },
-          '7-5': { top: '#001a2e', mid: '#00314f', bot: '#001a2e', accent: '#00D4FF' },
+      '7-5': { top: '#001a2e', mid: '#00314f', bot: '#001a2e', accent: '#00D4FF' },
+	  '8-1': { top: '#022C22', mid: '#064E3B', bot: '#022C22', accent: '#10B981' },
 	};
 
 	const bgColors = SEASON_BG[activeSeason] || SEASON_BG['7-3'];
@@ -36989,8 +37154,11 @@ if (levelSelector) {
 	const season = hunt.selectedSeason || localStorage.getItem('hunt_selected_season') || '7-3';
 	const accentMap = { '7-3': '#FF6B35', '7-4': '#A855F7', '7-5': '#00D4FF', '8-1': '#10B981' };
 	document.getElementById('hunt-canvas-wrap').style.setProperty(
-
 	  '--hunt-accent', accentMap[season] || '#2fb6ff'
+	);
+	document.getElementById('hunt-canvas-wrap').style.setProperty(
+	  '--hunt-accent-secondary',
+	  season === '8-1' ? '#047857' : '#7b6bff'
 	);
     hunt.state = 'playing';
     hunt.timeLeft = hunt.initialTime;
