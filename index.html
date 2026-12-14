@@ -22778,6 +22778,17 @@ function renderVariantSegments(container, sp, st) {
 					card.appendChild(crown);
 				}
 
+				// Hide Mastered: aggiorna la Grid View senza alterare la selezione
+				if (allMastered && document.getElementById('toggle-mastered')?.checked) {
+					const scrollPosition = window.scrollY;
+
+					await buildGridView();
+
+					window.scrollTo(0, scrollPosition);
+					playSpriteCustomSound(targetSp.id);
+					return;
+				}
+				
 				updateCardRarityTag(card, targetSp, 'basic');
 
 				playSpriteCustomSound(targetSp.id);
@@ -31647,9 +31658,14 @@ async function toggleVariantMaster(spriteId, variant) {
 		}
     }
     await ensureCurrentSpriteVisible();
-    scheduleSidebarMatch();
-    await renderSidebar();
-    showToast(newState ? `${variant.toUpperCase()} mastered! 👑` : `${variant.toUpperCase()} unmastered`);
+	scheduleSidebarMatch();
+	await renderSidebar();
+
+	if (gridMode) {
+		await buildGridView();
+	}
+
+	showToast(newState ? `${variant.toUpperCase()} mastered! 👑` : `${variant.toUpperCase()} unmastered`);
 }
 
 function toggleShortcutsModal() {
