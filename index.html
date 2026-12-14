@@ -13706,13 +13706,18 @@ body.retro-mode select option {
 			  <option value="trick" data-i18n="variant_trick">Dolcetto o Scherzetto</option>
 			</select>
 			<select id="sort-order" class="filter-select">
-			  <option value="name-asc" data-i18n="sort_name_asc">Name (A-Z)</option>
-			  <option value="name-desc" data-i18n="sort_name_desc">Name (Z-A)</option>
-			  <option value="rarity-desc" data-i18n="sort_rarity_desc">Rarity (rarest first)</option>
-			  <option value="rarity-asc" data-i18n="sort_rarity_asc">Rarity (rarest last)</option>
-			  <option value="progress-desc" data-i18n="sort_progress_desc">Completion (high first)</option>
-			  <option value="progress-asc" data-i18n="sort_progress_asc">Completion (low first)</option>
-			  <option value="updated-desc" data-i18n="sort_updated_desc">Last updated</option>
+				<option value="name-asc" data-i18n="sort_name_asc">Name (A–Z)</option>
+				<option value="name-desc" data-i18n="sort_name_desc">Name (Z–A)</option>
+				<option value="season-desc" data-i18n="sort_season_desc">Season (Newest first)</option>
+				<option value="rarity-desc" data-i18n="sort_rarity_desc">Rarity (Highest first)</option>
+				<option value="rarity-asc" data-i18n="sort_rarity_asc">Rarity (Lowest first)</option>
+				<option value="progress-desc" data-i18n="sort_progress_desc">Completion (Highest first)</option>
+				<option value="progress-asc" data-i18n="sort_progress_asc">Completion (Lowest first)</option>
+				<option value="mastery-desc" data-i18n="sort_mastery_desc">Mastery (Highest first)</option>
+				<option value="mastery-asc" data-i18n="sort_mastery_asc">Mastery (Lowest first)</option>
+				<option value="variants-desc" data-i18n="sort_variants_desc">Variant count (Highest first)</option>
+				<option value="variants-asc" data-i18n="sort_variants_asc">Variant count (Lowest first)</option>
+				<option value="updated-desc" data-i18n="sort_updated_desc">Recently updated</option>
 			</select>
 		  </div>
 
@@ -18880,13 +18885,18 @@ const TRANSLATIONS = {
 		banner_title_all: "TUTTE LE STAGIONI",
         filter_all: "Tutti",
 		sprite_throne: "Trono dello Spiritello",
-        sort_name_asc: "Nome (A-Z)",
-        sort_name_desc: "Nome (Z-A)",
-        sort_rarity_desc: "Rarità (più raro prima)",
-        sort_rarity_asc: "Rarità (più raro dopo)",
-        sort_progress_desc: "Completamento (alto primo)",
-        sort_progress_asc: "Completamento (basso primo)",
-        sort_updated_desc: "Ultimo aggiornamento",
+        sort_name_asc: "Nome (A–Z)",
+		sort_name_desc: "Nome (Z–A)",
+		sort_rarity_desc: "Rarità (dalla più alta)",
+		sort_rarity_asc: "Rarità (dalla più bassa)",
+		sort_progress_desc: "Completamento (dal più alto)",
+		sort_progress_asc: "Completamento (dal più basso)",
+		sort_mastery_desc: "Padronanza (più alta prima)",
+		sort_mastery_asc: "Padronanza (più bassa prima)",
+		sort_updated_desc: "Aggiornati di recente",
+		sort_season_desc: "Stagione (dalla più recente)",
+		sort_variants_desc: "Numero varianti (dal più alto)",
+		sort_variants_asc: "Numero varianti (dal più basso)",
         filter_all_seasons: "Tutte le stagioni",
         hide_mastered: "Nascondi padroneggiati",
         hide_unreleased: "Nascondi non rilasciati",
@@ -19624,14 +19634,19 @@ const TRANSLATIONS = {
 		banner_title_season8: "CHAPTER 8 • SEASON 1",
         filter_all: "All",
 		sprite_throne: "Sprite Throne",
-        sort_name_asc: "Name (A-Z)",
-        sort_name_desc: "Name (Z-A)",
-        sort_rarity_desc: "Rarity (rarest first)",
-        sort_rarity_asc: "Rarity (rarest last)",
-        sort_progress_desc: "Completion (high first)",
-        sort_progress_asc: "Completion (low first)",
-        sort_updated_desc: "Last updated",
-        filter_all_seasons: "All Seasons",
+        sort_name_asc: "Name (A–Z)",
+		sort_name_desc: "Name (Z–A)",
+		sort_rarity_desc: "Rarity (Highest first)",
+		sort_rarity_asc: "Rarity (Lowest first)",
+		sort_progress_desc: "Completion (Highest first)",
+		sort_progress_asc: "Completion (Lowest first)",
+		sort_mastery_desc: "Mastery (Highest first)",
+		sort_mastery_asc: "Mastery (Lowest first)",
+		sort_season_desc: "Season (Newest first)",
+		sort_variants_desc: "Variant count (Highest first)",
+		sort_variants_asc: "Variant count (Lowest first)",
+		sort_updated_desc: "Recently updated",
+		filter_all_seasons: "All Seasons",
         hide_mastered: "Hide mastered",
         hide_unreleased: "Hide unreleased",
         group_rarity: "Group by rarity",
@@ -20363,13 +20378,18 @@ const TRANSLATIONS = {
 		banner_title_all: "TODAS LAS TEMPORADAS",
         filter_all: "Todos",
 		sprite_throne: "Trono del espirito",
-        sort_name_asc: "Nombre (A-Z)",
-        sort_name_desc: "Nombre (Z-A)",
-        sort_rarity_desc: "Rareza (más raro primero)",
-        sort_rarity_asc: "Rareza (más raro último)",
-        sort_progress_desc: "Progreso (más alto primero)",
-        sort_progress_asc: "Progreso (más bajo primero)",
-        sort_updated_desc: "Última actualización",
+        sort_name_asc: "Nombre (A–Z)",
+		sort_name_desc: "Nombre (Z–A)",
+		sort_rarity_desc: "Rareza (de mayor a menor)",
+		sort_rarity_asc: "Rareza (de menor a mayor)",
+		sort_progress_desc: "Completado (de mayor a menor)",
+		sort_progress_asc: "Completado (de menor a mayor)",
+		sort_mastery_desc: "Maestría (mayor primero)",
+		sort_mastery_asc: "Maestría (menor primero)",
+		sort_updated_desc: "Actualizados recientemente",
+		sort_season_desc: "Temporada (más reciente primero)",
+		sort_variants_desc: "Número de variantes (mayor primero)",
+		sort_variants_asc: "Número de variantes (menor primero)",
         filter_all_seasons: "Todas las temporadas",
         hide_mastered: "Ocultar completados",
         hide_unreleased: "Ocultar no lanzados",
@@ -21104,14 +21124,19 @@ const TRANSLATIONS = {
 		banner_title_all: "TOUTES LES SAISONS",
         filter_all: "Tous",
 		sprite_throne: "Sprite Throne",
-        sort_name_asc: "Nom (A-Z)",
-        sort_name_desc: "Nom (Z-A)",
-        sort_rarity_desc: "Rareté (plus rare d'abord)",
-        sort_rarity_asc: "Rareté (plus rare en dernier)",
-        sort_progress_desc: "Progression (plus haute d'abord)",
-        sort_progress_asc: "Progression (plus basse d'abord)",
-        sort_updated_desc: "Dernière mise à jour",
-        filter_all_seasons: "Toutes les saisons",
+        sort_name_asc: "Nom (A–Z)",
+		sort_name_desc: "Nom (Z–A)",
+		sort_rarity_desc: "Rareté (de la plus élevée)",
+		sort_rarity_asc: "Rareté (de la plus basse)",
+		sort_progress_desc: "Complétion (la plus élevée)",
+		sort_progress_asc: "Complétion (la plus basse)",
+		sort_mastery_desc: "Maîtrise (la plus élevée)",
+		sort_mastery_asc: "Maîtrise (la plus faible)",
+		sort_updated_desc: "Mis à jour récemment",
+		sort_season_desc: "Saison (la plus récente)",
+		sort_variants_desc: "Nombre de variantes (le plus élevé)",
+		sort_variants_asc: "Nombre de variantes (le plus faible)",
+		filter_all_seasons: "Toutes les saisons",
         hide_mastered: "Masquer les maîtrisés",
         hide_unreleased: "Masquer les non publiés",
         group_rarity: "Grouper par rareté",
@@ -22626,41 +22651,141 @@ function renderVariantSegments(container, sp, st) {
             }
 
             if (gridMode) {
-                const card = container.closest('.grid-card');
-                if (!card) return;
-                const spriteId = card.dataset.spriteId;
-                const targetSp = SPRITES.find(s => s.id === spriteId);
-                if (!targetSp) return;
-                playSpriteCustomSound(targetSp.id);
-                selectedVariant = variant;
-                saveSelectedVariant(targetSp.id, variant);
-                gridScrollPosition = window.scrollY;
+				const card = container.closest('.grid-card');
+				if (!card) return;
 
-                try { localStorage.setItem(GRID_SCROLL_KEY, gridScrollPosition); } catch(e) {}
-                gridMode = false;
-                localStorage.setItem(VIEW_MODE_KEY, 'locker');
-                const panelEl = document.querySelector('.panel');
-                panelEl.innerHTML = '';
-                panelEl.appendChild(originalLeftPanel);
-                panelEl.appendChild(originalRightPanel);
-                await renderSidebar();
-                await selectIndex(SPRITES.indexOf(targetSp), true);
-                const panelSection = document.querySelector('.panel');
-                if (panelSection) {
-                    const y = panelSection.getBoundingClientRect().top + window.pageYOffset - 12;
-                    window.scrollTo({ top: y, behavior: 'smooth' });
-                }
+				const targetSp = SPRITES.find(s => s.id === card.dataset.spriteId);
+				if (!targetSp) return;
 
-                const sel = document.getElementById('variant-selector');
+				const currentState = loadState();
+				const spriteState = currentState[targetSp.id];
 
-                if (sel) { sel.value = variant; sel.dispatchEvent(new Event('change')); }
-                history.pushState(
+				const owned = spriteState.variants[variant] === true;
+				const mastered = spriteState.variantsMastered?.[variant] === true;
 
-                    { view: 'locker', spriteIndex: SPRITES.indexOf(targetSp) },
-                    ''
-                );
-                return;
-            }
+				// 1. Mancante → Acquisita
+				if (!owned) {
+					spriteState.variants[variant] = true;
+				}
+
+				// 2. Acquisita → Masterata
+				else if (!targetSp.legacy && !mastered) {
+					if (!spriteState.variantsMastered) {
+						spriteState.variantsMastered = {};
+					}
+					if (!spriteState.variantsLevel) {
+						spriteState.variantsLevel = {};
+					}
+
+					spriteState.variantsMastered[variant] = true;
+					spriteState.variantsLevel[variant] = 5;
+				}
+
+				// 3. Masterata → Mancante
+				// Per i Legacy: Acquisita → Mancante
+				else {
+					spriteState.variants[variant] = false;
+					spriteState.variantsMastered[variant] = false;
+					spriteState.variantsLevel[variant] = 1;
+				}
+
+				spriteState.mastered = isSpriteMastered(targetSp, currentState);
+				spriteState.lastUpdated = new Date().toISOString();
+
+				saveState(currentState);
+				updateAchievementStatus();
+
+				state = loadState();
+				updateGlobalProgress();
+
+				// Aggiorna SOLO gli elementi della card, senza ricostruire la griglia
+				const nowOwned = spriteState.variants[variant] === true;
+				const nowMastered = spriteState.variantsMastered?.[variant] === true;
+
+				// Aggiorna la tacchetta cliccata
+				seg.classList.remove('missing', 'owned', 'mastered');
+
+				if (nowOwned) {
+					seg.classList.add('owned');
+				} else {
+					seg.classList.add('missing');
+				}
+
+				if (nowMastered) {
+					seg.classList.add('mastered');
+
+					let crown = seg.querySelector('.seg-crown');
+					if (!crown) {
+						crown = document.createElement('span');
+						crown.className = 'seg-crown';
+						crown.textContent = '👑';
+						seg.appendChild(crown);
+					}
+				} else {
+					seg.querySelector('.seg-crown')?.remove();
+				}
+
+				// Aggiorna la variante corrispondente nel ventaglio
+				const fan = card.querySelector(
+					`.fan-sprite[data-variant="${variant}"]`
+				);
+
+				if (fan) {
+					fan.classList.toggle('fan-missing', !nowOwned);
+
+					fan.querySelector('.fan-crown-img')?.remove();
+
+					if (nowOwned && nowMastered) {
+						const crownImg = document.createElement('img');
+						crownImg.src = 'assets/ui/mastered.png';
+						crownImg.className = 'fan-crown-img';
+						fan.appendChild(crownImg);
+					}
+				}
+
+				// Aggiorna il conteggio delle varianti
+				const released = getReleasedVariants(targetSp);
+				const ownedCount = released.filter(
+					v => spriteState.variants[v] === true
+				).length;
+
+				const progressLabel = card.querySelector('.grid-progress-label');
+
+				if (progressLabel) {
+					const variantsWord = TRANSLATIONS[currentLang]?.variants_label || 'variants';
+					progressLabel.innerHTML =
+						`<strong>${ownedCount}</strong> / <strong>${released.length}</strong> ${variantsWord}`;
+				}
+
+				// Aggiorna le corone della card
+				card.querySelector('.grid-crown')?.remove();
+				card.querySelector('.base-crown-img')?.remove();
+
+				const allMastered = isSpriteMastered(targetSp, currentState);
+
+				if (allMastered) {
+					const crown = document.createElement('img');
+					crown.src = 'assets/ui/mastered.png';
+					crown.className = 'grid-crown';
+					card.appendChild(crown);
+				} else if (
+					spriteState.variantsMastered?.basic === true &&
+					spriteState.variants.basic === true
+				) {
+					const crown = document.createElement('img');
+					crown.src = 'assets/ui/mastered.png';
+					crown.className = 'base-crown-img';
+					card.appendChild(crown);
+				}
+
+				updateCardRarityTag(card, targetSp, 'basic');
+
+				playSpriteCustomSound(targetSp.id);
+				return;
+
+				playSpriteCustomSound(targetSp.id);
+				return;
+			}
 
             // LOCKER VIEW: ciclo a 3 stati
 
@@ -31275,6 +31400,11 @@ function getFilteredAndSortedSprites() {
     const totalB = releasedB.length;
     const progressA = totalA === 0 ? 0 : ownedA / totalA;
     const progressB = totalB === 0 ? 0 : ownedB / totalB;
+	const masteredA = releasedA.filter(v => stA.variantsMastered?.[v] === true).length;
+	const masteredB = releasedB.filter(v => stB.variantsMastered?.[v] === true).length;
+
+	const masteryA = totalA === 0 ? 0 : masteredA / totalA;
+	const masteryB = totalB === 0 ? 0 : masteredB / totalB;
     switch (sortOrder) {
       case 'name-asc': {
 			const nameA = SPRITE_NAME_TRANSLATIONS[currentLang]?.[a.name] || a.name;
@@ -31311,11 +31441,33 @@ function getFilteredAndSortedSprites() {
       case 'progress-asc':
 
         return progressA - progressB;
+	  case 'mastery-desc':
+
+		return masteryB - masteryA;
+
+	case 'mastery-asc':
+
+		return masteryA - masteryB;
+	
       case 'updated-desc': {
         const dateA = stA.lastUpdated ? new Date(stA.lastUpdated) : new Date(0);
         const dateB = stB.lastUpdated ? new Date(stB.lastUpdated) : new Date(0);
         return dateB - dateA;
       }
+	  case 'season-desc': {
+		const getSeasonNumber = (season) => {
+			const [chapter, number] = (season || '0-0').split('-').map(Number);
+			return chapter * 100 + number;
+		};
+
+		return getSeasonNumber(b.season) - getSeasonNumber(a.season);
+	}
+
+	case 'variants-desc':
+		return getReleasedVariants(b).length - getReleasedVariants(a).length;
+
+	case 'variants-asc':
+		return getReleasedVariants(a).length - getReleasedVariants(b).length;
       default:
 
         return 0;
@@ -38821,7 +38973,12 @@ if ('serviceWorker' in navigator) {
       'rarity-asc': 'assets/ui/sort-rarity-asc.png',
       'progress-desc': 'assets/ui/sort-progress-desc.png',
       'progress-asc': 'assets/ui/sort-progress-asc.png',
-      'updated-desc': 'assets/ui/sort-updated-desc.png'
+      'updated-desc': 'assets/ui/sort-updated-desc.png',
+	  'season-desc': 'assets/ui/sort-season.png',
+	  'variants-desc': 'assets/ui/sort-variants-desc.png',
+	  'variants-asc': 'assets/ui/sort-variants-asc.png',
+	  'mastery-asc': 'assets/ui/sort-mastery-asc.png',
+	  'mastery-desc': 'assets/ui/sort-mastery-desc.png',
     }
   };
 
