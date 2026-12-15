@@ -11447,7 +11447,77 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
         0 0 14px rgba(255, 211, 77, 0.8) !important;
 }
 
+/* ===== STAMPS (Chapter 8 Season 1) ===== */
+
+.stamps-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+.stamp-btn {
+    width: 68px;
+    height: 68px;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .22s cubic-bezier(.2,.9,.3,1),
+                box-shadow .22s ease,
+                border-color .22s ease,
+                background .22s ease;
+    position: relative;
+}
+
+.stamp-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Scurita di default */
+    filter: grayscale(1) brightness(0.35);
+    opacity: 0.6;
+    transition: filter .3s ease, opacity .3s ease;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.stamp-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+.stamp-btn:hover img {
+    /* Anteprima: si "accende" un po' anche in hover */
+    filter: grayscale(0.3) brightness(0.7);
+    opacity: 0.85;
+}
+
+/* Stato attivo: colori originali + glow verde C8S1 */
+.stamp-btn.owned {
+    border-color: rgba(16, 185, 129, 0.65);
+    background: rgba(16, 185, 129, 0.08);
+    box-shadow: 0 0 22px rgba(16, 185, 129, 0.28);
+}
+
+.stamp-btn.owned img {
+    filter: none;
+    opacity: 1;
+}
+
+.stamp-btn.owned:hover {
+    box-shadow: 0 0 32px rgba(16, 185, 129, 0.5);
+    transform: translateY(-3px) scale(1.06);
+}
+
 </style>
+
 </head>
 <style>
 
@@ -14014,6 +14084,12 @@ body.retro-mode select option {
 					</div>
 				</div>
 			</div>
+			
+			<!-- STAMPS SECTION (solo Chapter 8 Season 1) -->
+			<div id="stamps-section" style="display:none; margin-top:18px; width:100%;">
+				<span class="section-label" data-i18n="stamps">Stamps</span>
+				<div class="stamps-grid" id="stamps-grid"></div>
+			</div>
 
 			<!-- Etichetta Variants (come passive/variant-info) -->
 
@@ -14022,6 +14098,7 @@ body.retro-mode select option {
 			<!-- PULSANTI VARIANTI -->
 
 			<div class="variants-grid" id="variants-grid" aria-label="Varianti"></div>
+			
 	  </div>
 	  <div class="details" id="details">
 		<div>
@@ -19606,6 +19683,75 @@ let _updatingMastered = false;
 let selectedVariant = null;
 const SELECTED_VARIANT_KEY = 'sprite_selected_variant';
 const VIEW_MODE_KEY = 'sprite_view_mode';
+/* ===== STAMPS — Chapter 8 Season 1 ===== */
+
+const STAMPS_C8S1 = [
+    { id: 'firstedition',    name: 'First Edition',       icon: 'assets/icons/stamp-first-edition.png'  },
+    { id: 'victory',         name: 'Victory Royale',      icon: 'assets/icons/stamp-victory-royale.png' },
+];
+
+const STAMPS_KEY = 'stamps_c8s1';
+
+// Legge lo stato per UNO sprite
+function getStampState(spriteId) {
+    try {
+        const all = JSON.parse(localStorage.getItem(STAMPS_KEY) || '{}');
+        return all[spriteId] || {};
+    } catch { return {}; }
+}
+
+// Scrive lo stato per UNO sprite
+function setStampState(spriteId, state) {
+    try {
+        const all = JSON.parse(localStorage.getItem(STAMPS_KEY) || '{}');
+        all[spriteId] = state;
+        localStorage.setItem(STAMPS_KEY, JSON.stringify(all));
+    } catch {}
+}
+
+function renderStamps() {
+    const section = document.getElementById('stamps-section');
+    const grid    = document.getElementById('stamps-grid');
+    if (!section || !grid) return;
+
+    // Mostra SOLO se sei su C8S1
+    const isC8S1 = document.body.classList.contains('season-8-1');
+    if (!isC8S1) {
+        section.style.display = 'none';
+        return;
+    }
+    section.style.display = 'block';
+
+    // Prende lo sprite corrente (currentIndex è già aggiornato in selectIndex)
+    const sp = SPRITES[currentIndex];
+    if (!sp) { grid.innerHTML = ''; return; }
+
+    // Stamps: per-sprite se definito, altrimenti la lista condivisa
+    const stamps = Array.isArray(sp.stamps) ? sp.stamps : STAMPS_C8S1;
+
+    // Stato: SOLO per questo sprite
+    const state = getStampState(sp.id);
+    grid.innerHTML = '';
+
+    stamps.forEach(stamp => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'stamp-btn' + (state[stamp.id] ? ' owned' : '');
+        btn.title = stamp.name;
+        btn.setAttribute('aria-label', stamp.name);
+        btn.innerHTML = `<img src="${stamp.icon}" alt="${stamp.name}" draggable="false">`;
+
+        btn.addEventListener('click', () => {
+            const s = getStampState(sp.id);
+            s[stamp.id] = !s[stamp.id];
+            setStampState(sp.id, s);
+            btn.classList.toggle('owned', !!s[stamp.id]);
+        });
+
+        grid.appendChild(btn);
+    });
+}
+
 const TRANSLATIONS = {
     it: {
         banner_sub: "LA MIA COLLEZIONE DI SPIRITELLI",
@@ -25310,6 +25456,7 @@ async function selectIndex(i, skipFade = false) {
     const translatedName = SPRITE_NAME_TRANSLATIONS[currentLang]?.[sp.name] || sp.name;
        mainName.append(translatedName);
 
+    renderStamps();
     // === Designer credit badge ===
 
     const creditEl = document.getElementById('main-designer');
