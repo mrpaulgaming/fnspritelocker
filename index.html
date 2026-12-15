@@ -11410,6 +11410,43 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
     color: #9CA3AF;
 }
 
+/* =========================================
+   MASTERED — GOLD BORDER FIX
+   ========================================= */
+
+/* Bordo dorato sempre visibile */
+.variant-segment.mastered {
+    outline: 2px solid #FFD34D !important;
+    outline-offset: -2px !important;
+
+    box-shadow:
+        inset 0 0 0 2px #FFD34D,
+        0 0 8px rgba(255, 211, 77, 0.65) !important;
+
+    z-index: 4;
+}
+
+/* Locker View — anche durante l'hover */
+#main-segments .variant-segment.mastered:hover {
+    outline: 2px solid #FFD34D !important;
+    outline-offset: -2px !important;
+
+    box-shadow:
+        inset 0 0 0 2px #FFD34D,
+        0 0 16px rgba(255, 211, 77, 0.85) !important;
+}
+
+/* Grid View — anche durante l'hover */
+.grid-card .variant-segment.mastered,
+.grid-card .variant-segment.mastered:hover {
+    outline: 2px solid #FFD34D !important;
+    outline-offset: -2px !important;
+
+    box-shadow:
+        inset 0 0 0 2px #FFD34D,
+        0 0 14px rgba(255, 211, 77, 0.8) !important;
+}
+
 </style>
 </head>
 <style>
@@ -22515,8 +22552,8 @@ function renderVariantSegments(container, sp, st) {
         const seg = document.createElement('div');
         seg.className = 'variant-segment';
         seg.dataset.variant = variant;
-        const isOwned    = !!st.variants[variant];
-        const isMastered = st.variantsMastered?.[variant] === true;
+        const isOwned = st.variants[variant] === true;
+		const isMastered = isOwned && st.variantsMastered?.[variant] === true;
         const gradient   = VARIANT_GRADIENTS[variant] || getVariantColor(variant);
         seg.style.setProperty('--seg-bg', gradient);
         if (isUnreleased) {
@@ -31411,8 +31448,13 @@ function getFilteredAndSortedSprites() {
     const totalB = releasedB.length;
     const progressA = totalA === 0 ? 0 : ownedA / totalA;
     const progressB = totalB === 0 ? 0 : ownedB / totalB;
-	const masteredA = releasedA.filter(v => stA.variantsMastered?.[v] === true).length;
-	const masteredB = releasedB.filter(v => stB.variantsMastered?.[v] === true).length;
+	const masteredA = releasedA.filter(v =>
+		stA.variants[v] === true && stA.variantsMastered?.[v] === true
+	).length;
+
+	const masteredB = releasedB.filter(v =>
+		stB.variants[v] === true && stB.variantsMastered?.[v] === true
+	).length;
 
 	const masteryA = totalA === 0 ? 0 : masteredA / totalA;
 	const masteryB = totalB === 0 ? 0 : masteredB / totalB;
