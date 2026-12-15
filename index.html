@@ -12299,6 +12299,10 @@ body.retro-mode select option {
                         <span style="color:var(--muted);" data-i18n="shortcut_garden">Open Sprite Garden</span>
                     </div>
 					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+						<span>H</span>
+						<span style="color:var(--muted);" data-i18n="shortcut_history">Open Collection History</span>
+					</div>
+					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
 					  <span>M</span>
 					  <span style="color:var(--muted);" data-i18n="shortcut_map">Open Map</span>
 					</div>
@@ -18803,14 +18807,703 @@ function loadState() {
   }
 }
 
-function saveState(s){
-    try{
+
+const HISTORY_KEY = 'fortnite_sprites_locker_history_v1';
+const HISTORY_LIMIT = 200;
+
+function getHistoryData() {
+    try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        if (!raw) return { entries: [], cursor: 0 };
+
+        const data = JSON.parse(raw);
+
+        if (!Array.isArray(data.entries)) {
+            return { entries: [], cursor: 0 };
+        }
+
+        return {
+            entries: data.entries,
+            cursor: Math.max(0, Math.min(data.cursor || 0, data.entries.length))
+        };
+    } catch (e) {
+        console.warn('History load error:', e);
+        return { entries: [], cursor: 0 };
+    }
+}
+
+function saveHistoryData(data) {
+    try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(data));
+    } catch (e) {
+        console.warn('History save error:', e);
+    }
+}
+
+function cleanHistorySnapshot(data) {
+    const snapshot = JSON.parse(JSON.stringify(data));
+    delete snapshot._lastSave;
+    return snapshot;
+}
+
+function describeHistoryChange(before, after) {
+    const changes = [];
+
+    SPRITES.forEach(sp => {
+        const oldSprite = before[sp.id] || {};
+        const newSprite = after[sp.id] || {};
+
+        (sp.variants || []).forEach(variant => {
+            const wasOwned = oldSprite.variants?.[variant] === true;
+            const isOwned = newSprite.variants?.[variant] === true;
+
+            const wasMastered = oldSprite.variantsMastered?.[variant] === true;
+            const isMastered = newSprite.variantsMastered?.[variant] === true;
+
+            const oldLevel = oldSprite.variantsLevel?.[variant] ?? 1;
+            const newLevel = newSprite.variantsLevel?.[variant] ?? 1;
+
+            if (wasOwned !== isOwned) {
+                changes.push({
+                    type: isOwned ? 'acquired' : 'removed',
+                    sprite: sp.name || sp.id,
+                    variant
+                });
+            } else if (wasMastered !== isMastered) {
+                changes.push({
+                    type: isMastered ? 'mastered' : 'unmastered',
+                    sprite: sp.name || sp.id,
+                    variant
+                });
+            } else if (oldLevel !== newLevel) {
+                changes.push({
+                    type: 'level',
+                    sprite: sp.name || sp.id,
+                    variant,
+                    oldLevel,
+                    newLevel
+                });
+            }
+        });
+    });
+
+    if (changes.length === 1) return changes[0];
+
+    return {
+        type: changes.length > 1 ? 'multiple' : 'other',
+        count: changes.length
+    };
+}
+
+function recordHistoryChange(previous, next) {
+    // Non registrare le modifiche effettuate durante l'avvio
+    if (!isInitialized || !previous) return;
+
+    const before = cleanHistorySnapshot(previous);
+    const after = cleanHistorySnapshot(next);
+
+    if (JSON.stringify(before) === JSON.stringify(after)) return;
+
+    const historyData = getHistoryData();
+
+    // Se eravamo tornati indietro, elimina il ramo futuro
+    historyData.entries = historyData.entries.slice(0, historyData.cursor);
+
+    historyData.entries.push({
+		before,
+		after,
+		timestamp: new Date().toISOString(),
+		action: describeHistoryChange(before, after)
+	});
+
+    // Mantieni soltanto le ultime 200 modifiche
+    if (historyData.entries.length > HISTORY_LIMIT) {
+        historyData.entries.shift();
+    }
+
+    historyData.cursor = historyData.entries.length;
+
+    saveHistoryData(historyData);
+}
+
+function saveState(s) {
+    try {
+        const previousRaw = localStorage.getItem(STORAGE_KEY);
+        let previous = null;
+
+        if (previousRaw) {
+            try {
+                previous = JSON.parse(previousRaw);
+            } catch (e) {}
+        }
+
+        // Registra la modifica prima di sovrascrivere lo stato
+        recordHistoryChange(previous, s);
+
         s._lastSave = new Date().toISOString();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+
         updateLastSaveDisplay();
         updateSidebarStats(s);
-    }catch(e){console.warn(e);}
+    } catch (e) {
+        console.warn(e);
+    }
 }
+
+
+let isRestoringHistory = false;
+
+function restoreHistorySnapshot(snapshot) {
+    if (!snapshot) return;
+
+    try {
+        isRestoringHistory = true;
+
+        const restored = JSON.parse(JSON.stringify(snapshot));
+        restored._lastSave = new Date().toISOString();
+
+        // Ripristina direttamente lo stato, senza creare una nuova voce
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+
+        state = loadState();
+
+        // Aggiorna l'interfaccia
+		renderSidebar();
+
+		if (gridMode) {
+			// In Grid View ricostruisce tutte le card e le tacchette
+			buildGridView();
+		} else {
+			// In Locker View aggiorna la Sprite selezionata
+			selectIndex(Math.min(currentIndex, SPRITES.length - 1), true);
+		}
+
+		updateGlobalProgress();
+		updateSidebarStats(state);
+		updateLastSaveDisplay();
+
+    } catch (e) {
+        console.error('History restore error:', e);
+        showToast('Errore durante il ripristino');
+    } finally {
+        isRestoringHistory = false;
+    }
+}
+
+function undoHistory() {
+    const historyData = getHistoryData();
+
+    if (historyData.cursor <= 0) {
+        showToast('Nessuna modifica da annullare');
+        return;
+    }
+
+    const entry = historyData.entries[historyData.cursor - 1];
+
+    historyData.cursor--;
+    saveHistoryData(historyData);
+
+    restoreHistorySnapshot(entry.before);
+	if (document.getElementById('history-overlay')?.classList.contains('active')) {
+		renderHistoryOverlay();
+	}
+
+    showToast('Modifica annullata');
+}
+
+function redoHistory() {
+    const historyData = getHistoryData();
+
+    if (historyData.cursor >= historyData.entries.length) {
+        showToast('Nessuna modifica da ripristinare');
+        return;
+    }
+
+    const entry = historyData.entries[historyData.cursor];
+
+    historyData.cursor++;
+    saveHistoryData(historyData);
+
+    restoreHistorySnapshot(entry.after);
+	if (document.getElementById('history-overlay')?.classList.contains('active')) {
+		renderHistoryOverlay();
+	}
+
+    showToast('Modifica ripristinata');
+}
+
+
+
+function createHistoryOverlay() {
+    if (document.getElementById('history-overlay')) return;
+
+    const style = document.createElement('style');
+    style.id = 'history-overlay-style';
+    style.textContent = ` 
+		#history-overlay {
+			position: fixed;
+			inset: 0;
+			z-index: 99990;
+			display: none;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+			background: rgba(3, 5, 12, .86);
+			backdrop-filter: blur(16px);
+		}
+
+		#history-overlay.active {
+			display: flex;
+			animation: historyFadeIn .22s ease;
+		}
+
+		@keyframes historyFadeIn {
+			from { opacity: 0; transform: scale(.99); }
+			to { opacity: 1; transform: scale(1); }
+		}
+
+		.history-window {
+			width: min(920px, 100%);
+			max-height: 88vh;
+			display: flex;
+			flex-direction: column;
+			overflow: hidden;
+			color: #fff;
+			background:
+				radial-gradient(ellipse at 10% 0%, rgba(45, 130, 220, .18), transparent 42%),
+				linear-gradient(145deg, #172438, #090e19 78%);
+			border: 1px solid rgba(100, 190, 255, .35);
+			border-radius: 20px;
+			box-shadow: 0 25px 90px rgba(0,0,0,.75), 0 0 35px rgba(40,140,255,.10);
+		}
+
+		.history-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 22px 26px 16px;
+			border-bottom: 1px solid rgba(255,255,255,.09);
+		}
+
+		.history-header h2 {
+			margin: 0;
+			font-size: 23px;
+			letter-spacing: 2px;
+			font-weight: 900;
+		}
+
+		.history-close {
+			border: 0;
+			color: #fff;
+			background: rgba(255,255,255,.09);
+			border-radius: 9px;
+			width: 36px;
+			height: 36px;
+			font-size: 21px;
+			cursor: pointer;
+		}
+
+		.history-close:hover {
+			background: rgba(255,80,80,.22);
+		}
+
+		.history-summary {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			padding: 15px 26px;
+			color: #a9bdd5;
+			font-size: 12px;
+			border-bottom: 1px solid rgba(255,255,255,.07);
+		}
+
+		.history-stat {
+			padding: 7px 11px;
+			border-radius: 8px;
+			background: rgba(255,255,255,.055);
+			border: 1px solid rgba(255,255,255,.07);
+		}
+
+		.history-stat strong {
+			color: #fff;
+			margin-right: 4px;
+		}
+
+		.history-timeline {
+			padding: 22px 26px;
+			overflow-y: auto;
+			min-height: 280px;
+		}
+
+		.history-entry {
+			position: relative;
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			padding: 12px;
+			margin-bottom: 9px;
+			border: 1px solid rgba(255,255,255,.07);
+			border-radius: 12px;
+			background: rgba(255,255,255,.035);
+			transition: .18s ease;
+		}
+
+		.history-entry:hover {
+			background: rgba(255,255,255,.07);
+			border-color: rgba(100,190,255,.25);
+			transform: translateX(3px);
+		}
+
+		.history-entry.done {
+			border-left: 3px solid #39b9ff;
+		}
+
+		.history-entry.future {
+			opacity: .43;
+			filter: grayscale(.7);
+		}
+
+		.history-entry-image {
+			width: 58px;
+			height: 58px;
+			flex: 0 0 58px;
+			object-fit: contain;
+			border-radius: 10px;
+			background: radial-gradient(circle, rgba(80,140,200,.18), rgba(0,0,0,.18));
+		}
+
+		.history-entry-icon {
+			width: 34px;
+			height: 34px;
+			flex: 0 0 34px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 10px;
+			font-size: 19px;
+			font-weight: 900;
+			background: rgba(255,255,255,.09);
+		}
+
+		.history-entry-icon.acquired { color: #45e59a; background: rgba(69,229,154,.13); }
+		.history-entry-icon.removed { color: #ff7777; background: rgba(255,90,90,.13); }
+		.history-entry-icon.level { color: #55c5ff; background: rgba(85,197,255,.13); }
+		.history-entry-icon.mastered { color: #ffd45c; background: rgba(255,212,92,.14); }
+		.history-entry-icon.unmastered { color: #c49aff; background: rgba(196,154,255,.13); }
+		.history-entry-icon.multiple { color: #c49aff; background: rgba(196,154,255,.13); }
+		.history-entry-icon.other { color: #a9bdd5; }
+
+		.history-entry-content {
+			min-width: 0;
+			flex: 1;
+		}
+
+		.history-entry strong {
+			display: block;
+			font-size: 13px;
+			line-height: 1.5;
+		}
+
+		.history-entry small {
+			display: block;
+			margin-top: 5px;
+			color: #8fa4bd;
+			font-size: 11px;
+		}
+
+		.history-entry-status {
+			flex: 0 0 auto;
+			padding: 5px 8px;
+			border-radius: 6px;
+			font-size: 9px;
+			font-weight: 900;
+			letter-spacing: .7px;
+			color: #73d5ff;
+			background: rgba(57,185,255,.10);
+		}
+
+		.history-entry.future .history-entry-status {
+			color: #a4a4a4;
+			background: rgba(255,255,255,.07);
+		}
+
+		.history-empty {
+			padding: 55px 10px;
+			text-align: center;
+			color: #8fa4bd;
+		}
+
+		.history-empty-icon {
+			font-size: 38px;
+			margin-bottom: 12px;
+			opacity: .65;
+		}
+
+		.history-footer {
+			display: flex;
+			justify-content: flex-end;
+			gap: 10px;
+			padding: 16px 22px;
+			border-top: 1px solid rgba(255,255,255,.1);
+			background: rgba(0,0,0,.22);
+		}
+
+		.history-btn {
+			border: 1px solid rgba(255,255,255,.15);
+			border-radius: 9px;
+			padding: 11px 18px;
+			color: white;
+			background: rgba(255,255,255,.08);
+			font-weight: 800;
+			cursor: pointer;
+			transition: .18s ease;
+		}
+
+		.history-btn:hover:not(:disabled) {
+			background: rgba(50,150,255,.25);
+			border-color: #39b9ff;
+			transform: translateY(-1px);
+		}
+
+		.history-btn:disabled {
+			opacity: .3;
+			cursor: not-allowed;
+		}
+
+		@media(max-width:650px) {
+			#history-overlay { padding: 8px; }
+			.history-window { max-height: 94vh; }
+			.history-header { padding: 16px; }
+			.history-summary { padding: 12px 16px; }
+			.history-timeline { padding: 14px; }
+			.history-entry-image { width: 46px; height: 46px; flex-basis: 46px; }
+			.history-entry-status { display: none; }
+			.history-footer { padding: 12px; }
+			.history-btn { flex: 1; padding: 11px 8px; }
+		}
+    `;
+
+    document.head.appendChild(style);
+
+    const overlay = document.createElement('div');
+    overlay.id = 'history-overlay';
+
+    overlay.innerHTML = `
+        <div class="history-window">
+            <div class="history-header">
+                <h2 id="history-title"></h2>
+                <button class="history-close" id="history-close">×</button>
+            </div>
+
+            <div class="history-summary" id="history-summary"></div>
+
+            <div class="history-timeline">
+                <div id="history-entries"></div>
+            </div>
+
+            <div class="history-footer">
+                <button class="history-btn" id="history-undo"></button>
+                <button class="history-btn" id="history-redo"></button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    document.getElementById('history-close').onclick = closeHistoryOverlay;
+
+    overlay.addEventListener('click', e => {
+        if (e.target === overlay) closeHistoryOverlay();
+    });
+
+    document.getElementById('history-undo').onclick = undoHistory;
+    document.getElementById('history-redo').onclick = redoHistory;
+}
+
+function openHistoryOverlay() {
+    createHistoryOverlay();
+    renderHistoryOverlay();
+    document.getElementById('history-overlay').classList.add('active');
+}
+
+function closeHistoryOverlay() {
+    document.getElementById('history-overlay')?.classList.remove('active');
+}
+
+function getHistoryActionText(action) {
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    if (!action) return t.history_other;
+
+    const sprite = action.sprite || '';
+    const variant = t['variant_' + action.variant] || action.variant || '';
+    const item = sprite + (variant ? ' (' + variant + ')' : '');
+
+    switch (action.type) {
+        case 'acquired':
+            return t.history_acquired.replace('{item}', item);
+        case 'removed':
+            return t.history_removed.replace('{item}', item);
+        case 'mastered':
+            return t.history_mastered.replace('{item}', item);
+        case 'unmastered':
+            return t.history_unmastered.replace('{item}', item);
+        case 'level':
+            return t.history_level
+                .replace('{item}', item)
+                .replace('{old}', action.oldLevel)
+                .replace('{new}', action.newLevel);
+        case 'multiple':
+            return t.history_multiple.replace('{count}', action.count);
+        default:
+            return t.history_other;
+    }
+}
+
+function renderHistoryOverlay() {
+    const historyData = getHistoryData();
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+
+    const entriesEl = document.getElementById('history-entries');
+    if (!entriesEl) return;
+
+    document.getElementById('history-title').textContent = t.history_title;
+    const activeCount = historyData.cursor;
+	const undoneCount = historyData.entries.length - historyData.cursor;
+
+	document.getElementById('history-summary').innerHTML = `
+		<span class="history-stat">
+			<strong>${historyData.entries.length}</strong> ${t.history_total}
+		</span>
+		<span class="history-stat">
+			<strong>${activeCount}</strong> ${t.history_active}
+		</span>
+		<span class="history-stat">
+			<strong>${undoneCount}</strong> ${t.history_undone}
+		</span>
+	`;
+
+    document.getElementById('history-undo').textContent = '↶ ' + t.history_undo;
+    document.getElementById('history-redo').textContent = t.history_redo + ' ↷';
+
+    entriesEl.innerHTML = '';
+
+    if (historyData.entries.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'history-empty';
+        empty.textContent = t.history_empty;
+        entriesEl.appendChild(empty);
+    }
+
+    historyData.entries.slice().reverse().forEach((entry, reverseIndex) => {
+        const originalIndex = historyData.entries.length - 1 - reverseIndex;
+        const isDone = originalIndex < historyData.cursor;
+
+		const action = entry.action || {};
+		const type = action.type || 'other';
+
+		const item = document.createElement('div');
+		item.className = `history-entry ${isDone ? 'done' : 'future'}`;
+
+		// Immagine dello Sprite coinvolto
+		const sprite = SPRITES.find(sp =>
+			(sp.name || sp.id) === action.sprite
+		);
+
+		if (sprite) {
+			const img = document.createElement('img');
+			img.className = 'history-entry-image';
+			img.alt = action.sprite || 'Sprite';
+
+			const imageId = action.variant
+				? getVariantImageId(sprite, action.variant)
+				: getImageIdForSprite(sprite);
+
+			img.src = `assets/sprites/${imageId}.png`;
+
+			// Se manca la PNG della variante, prova quella Base
+			img.onerror = () => {
+				img.onerror = null;
+				img.src = `assets/sprites/${getImageIdForSprite(sprite)}.png`;
+			};
+
+			item.appendChild(img);
+		} else {
+			const icon = document.createElement('div');
+			icon.className = `history-entry-icon ${type}`;
+
+			const icons = {
+				acquired: '+',
+				removed: '−',
+				level: '↑',
+				mastered: '♛',
+				unmastered: '↻',
+				multiple: '✦',
+				other: '•'
+			};
+
+			icon.textContent = icons[type] || '•';
+			item.appendChild(icon);
+		}
+
+		// Icona dell'operazione
+		if (sprite) {
+			const icon = document.createElement('div');
+			icon.className = `history-entry-icon ${type}`;
+
+			const icons = {
+				acquired: '+',
+				removed: '−',
+				level: '↑',
+				mastered: '♛',
+				unmastered: '↻',
+				multiple: '✦',
+				other: '•'
+			};
+
+			icon.textContent = icons[type] || '•';
+			item.appendChild(icon);
+		}
+
+		const content = document.createElement('div');
+		content.className = 'history-entry-content';
+
+		const title = document.createElement('strong');
+		title.textContent = getHistoryActionText(entry.action);
+
+		// Compatibilità con le vecchie voci
+		if (!entry.action && entry.label) {
+			title.textContent = entry.label;
+		}
+
+		const date = document.createElement('small');
+
+		if (entry.timestamp) {
+			const d = new Date(entry.timestamp);
+			const pad = n => String(n).padStart(2, '0');
+
+			date.textContent =
+				`${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} - ` +
+				`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+		}
+
+		content.appendChild(title);
+		content.appendChild(date);
+
+		const status = document.createElement('span');
+		status.className = 'history-entry-status';
+		status.textContent = isDone ? 'SAVED' : 'UNDONE';
+
+		item.appendChild(content);
+		item.appendChild(status);
+
+		entriesEl.appendChild(item);
+    });
+
+    document.getElementById('history-undo').disabled = historyData.cursor <= 0;
+    document.getElementById('history-redo').disabled =
+        historyData.cursor >= historyData.entries.length;
+}
+
 
 function updateLastSaveDisplay() {
     const label = TRANSLATIONS[currentLang]?.footer_last_save || 'Last save:';
@@ -18916,6 +19609,18 @@ const VIEW_MODE_KEY = 'sprite_view_mode';
 const TRANSLATIONS = {
     it: {
         banner_sub: "LA MIA COLLEZIONE DI SPIRITELLI",
+		history_title: "CRONOLOGIA COLLEZIONE",
+		history_summary: "{count} operazioni registrate",
+		history_empty: "Nessuna attività registrata.",
+		history_undo: "ANNULLA",
+		history_redo: "RIPRISTINA",
+		history_acquired: "Sprite ottenuto: {item}",
+		history_removed: "Variante rimossa: {item}",
+		history_mastered: "Padronanza completata: {item}",
+		history_unmastered: "Padronanza rimossa: {item}",
+		history_level: "Livello aumentato: {item}, livello {old} → {new}",
+		history_multiple: "{count} modifiche effettuate",
+		history_other: "Modifica alla collezione",
         banner_title: "TUTTE LE STAGIONI",
 		banner_title_season3: "CAPITOLO 7 • STAGIONE 3",
 		banner_title_season4: "CAPITOLO 7 • STAGIONE 4",
@@ -19074,6 +19779,10 @@ const TRANSLATIONS = {
 		touch_gesture_tap_footer: "Click sulla stagione 'Override' nel footer",
 		shortcuts_mobile: "⚡ Scorciatoie",
 		shortcut_map: "Apri mappa",
+		history_total: "OPERAZIONI",
+		history_active: "ATTIVE",
+		history_undone: "ANNULLATE",
+		shortcut_history: "Apri cronologia collezione",
 		shortcut_variants: "Naviga tra le varianti",
 		touch_gesture_swipe_v: "Scorri ↑ / ↓ sullo sprite",
 		map: "🗺️ Mappa",
@@ -19664,6 +20373,18 @@ const TRANSLATIONS = {
 
     en: {
         banner_sub: "MY SPRITE COLLECTION",
+		history_title: "COLLECTION HISTORY",
+		history_summary: "{count} recorded actions",
+		history_empty: "No activity recorded yet.",
+		history_undo: "UNDO",
+		history_redo: "REDO",
+		history_acquired: "Sprite acquired: {item}",
+		history_removed: "Variant removed: {item}",
+		history_mastered: "Mastery completed: {item}",
+		history_unmastered: "Mastery removed: {item}",
+		history_level: "Level changed: {item}, level {old} → {new}",
+		history_multiple: "{count} changes made",
+		history_other: "Collection modified",
         banner_title: "ALL SEASONS",
 		banner_title_season3: "CHAPTER 7 • SEASON 3",
 		banner_title_season4: "CHAPTER 7 • SEASON 4",
@@ -19825,6 +20546,10 @@ const TRANSLATIONS = {
 		touch_gesture_tap_footer: "Tap season in footer",
 		shortcuts_mobile: "⚡ Shortcuts",
 		shortcut_map: "Open Map",
+		history_total: "ACTIONS",
+		history_active: "ACTIVE",
+		history_undone: "UNDONE",
+		shortcut_history: "Open Collection History",
 		map: "🗺️ Map",
 		map_title_season3: "Chapter 7 S3 Map - RUNNERS",
 		map_title_season4: "Chapter 7 S4 Map - OVERRIDE",
@@ -20409,6 +21134,18 @@ const TRANSLATIONS = {
 
     es: {
         banner_sub: "MI COLECCIÓN DE SPRITES",
+		history_title: "HISTORIAL DE LA COLECCIÓN",
+		history_summary: "{count} acciones registradas",
+		history_empty: "Todavía no hay actividad registrada.",
+		history_undo: "DESHACER",
+		history_redo: "REHACER",
+		history_acquired: "Sprite obtenido: {item}",
+		history_removed: "Variante eliminada: {item}",
+		history_mastered: "Dominio completado: {item}",
+		history_unmastered: "Dominio eliminado: {item}",
+		history_level: "Nivel cambiado: {item}, nivel {old} → {new}",
+		history_multiple: "{count} cambios realizados",
+		history_other: "Colección modificada",
         banner_title: "TODAS LAS TEMPORADAS",
 		banner_title_season3: "CAPÍTULO 7 • TEMPORADA 3",
 		banner_title_season4: "CAPÍTULO 7 • TEMPORADA 4",
@@ -20569,6 +21306,10 @@ const TRANSLATIONS = {
 		touch_gesture_tap_footer: "Toca la temporada en el pie de página",
 		shortcuts_mobile: "⚡ Atajos",
 		shortcut_map: "Abrir Mapa",
+		history_total: "ACCIONES",
+		history_active: "ACTIVAS",
+		history_undone: "DESHECHAS",
+		shortcut_history: "Abrir historial de la colección",
 		map: "🗺️ Mapa",
 		map_title_season3: "Mapa Capítulo 7 T3 - CORREDORES",
 		map_title_season4: "Mapa Capítulo 7 T4 - GLITCH",
@@ -21155,6 +21896,18 @@ const TRANSLATIONS = {
 
     fr: {
         banner_sub: "MA COLLECTION DE SPRITES",
+		history_title: "HISTORIQUE DE LA COLLECTION",
+		history_summary: "{count} actions enregistrées",
+		history_empty: "Aucune activité enregistrée.",
+		history_undo: "ANNULER",
+		history_redo: "RÉTABLIR",
+		history_acquired: "Sprite obtenu : {item}",
+		history_removed: "Variante supprimée : {item}",
+		history_mastered: "Maîtrise terminée : {item}",
+		history_unmastered: "Maîtrise annulée : {item}",
+		history_level: "Niveau modifié : {item}, niveau {old} → {new}",
+		history_multiple: "{count} modifications effectuées",
+		history_other: "Collection modifiée",
         banner_title: "TOUTES LES SAISONS",
 		banner_title_season3: "CHAPITRE 7 • SAISON 3",
 		banner_title_season4: "CHAPITRE 7 • SAISON 4",
@@ -21315,6 +22068,10 @@ const TRANSLATIONS = {
 		touch_gesture_tap_footer: "Tap sur la saison dans le pied de page",
 		shortcuts_mobile: "⚡ Raccourcis",
 		shortcut_map: "Ouvrir Carte",
+		history_total: "ACTIONS",
+		history_active: "ACTIVES",
+		history_undone: "ANNULÉES",
+		shortcut_history: "Ouvrir l'historique de la collection",
 		map: "🗺️ Carte",
 		map_title_season3: "Carte Chapitre 7 S3 - RUNNERS",
 		map_title_season4: "Carte Chapitre 7 S4 - SYSTÈME HACKÉ",
@@ -25866,6 +26623,21 @@ document.addEventListener('keydown', e=>{
     e.preventDefault();
     return;
   }
+  
+  
+	// Ctrl + Z → Undo
+	if (e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === 'z') {
+		e.preventDefault();
+		undoHistory();
+		return;
+	}
+
+	// Ctrl + Y → Redo
+	if (e.ctrlKey && e.key.toLowerCase() === 'y') {
+		e.preventDefault();
+		redoHistory();
+		return;
+	}
 
   // --- KONAMI CODE ---
 
@@ -37472,29 +38244,43 @@ if (hsEl) hsEl.textContent = localStorage.getItem('hunt_highscore') || '0';
 
   document.addEventListener('keydown', function (e) {
 
-    // H → apri
+    // H → apri/chiudi lo storico
+	if (
+		e.key.toLowerCase() === 'h' &&
+		!e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey
+	) {
+		if (!hunt || !hunt.active) {
+			if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+				e.preventDefault();
+				e.stopImmediatePropagation();
 
-    if (e.key.toLowerCase() === 'h' && !e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey) {
-      if (!hunt || !hunt.active) {
-        if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          openHunt();
-          return;
-        }
-      }
-    }
+				const overlay = document.getElementById('history-overlay');
 
-    if (!hunt || !hunt.active) return;
+				if (overlay?.classList.contains('active')) {
+					closeHistoryOverlay();
+				} else {
+					openHistoryOverlay();
+				}
+				return;
+			}
+		}
+	}
 
-    // Esc → chiudi
+	// ESC → chiudi lo storico
+	if (
+		e.key === 'Escape' &&
+		document.getElementById('history-overlay')?.classList.contains('active')
+	) {
+		e.preventDefault();
+		e.stopImmediatePropagation();
+		closeHistoryOverlay();
+		return;
+	}
 
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      closeHunt();
-      return;
-    }
+	// Se Sprite-Man Hunt non è attivo, non intercettare la tastiera
+	if (!hunt || !hunt.active) {
+		return;
+	}
 
     // Space → avvia se title, riavvia se ended
 
