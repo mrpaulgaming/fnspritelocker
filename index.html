@@ -1305,6 +1305,35 @@ body.retro-mode #global-progress-percent {
     border: 1px solid rgba(59, 130, 246, 0.4);
 }
 
+/* FROZEN - Ice Crystal */
+
+.variant-btn.frozen .dot,
+.fan-dot.dot-frozen {
+    background: linear-gradient(
+        135deg,
+        #DDFBFF 0%,
+        #8ED8F5 45%,
+        #FFFFFF 100%
+    );
+    box-shadow: 0 0 8px rgba(142, 216, 245, 0.65);
+}
+
+.variant-btn.frozen:hover {
+    box-shadow:
+        0 0 12px rgba(142, 216, 245, 0.55),
+        0 0 22px rgba(221, 251, 255, 0.3);
+}
+
+.badge-variant-frozen {
+    background: linear-gradient(
+        120deg,
+        rgba(221, 251, 255, 0.15),
+        rgba(142, 216, 245, 0.2)
+    );
+    color: #DDFBFF;
+    border: 1px solid rgba(142, 216, 245, 0.55);
+}
+
 .fan-dot.dot-fortune {
   background: linear-gradient(
 
@@ -16600,7 +16629,7 @@ const SPRITES = [
 {
   id: "halfpeel",
   name: "Halfpeel'd",
-  season: "7-5",
+  season: "7-5", alsoInSeasons: ["8-1"],
   passive: "Marks eliminations on the map. Effect radius increases with each level up!",
   variants: ["basic", "fortune", "cursed", "gold"],
   unreleasedVariants: [],
@@ -16630,7 +16659,7 @@ const SPRITES = [
 {
   id: "barry",
   name: "Barry O'Fish",
-  season: "7-5",
+  season: "7-5", alsoInSeasons: ["8-1"],
   passive: "Reduces tactical sprint stamina drain when in water. Gain Slap at max level!",
   variants: ["basic","fortune","cursed","gold"],
   unreleasedVariants: [], 
@@ -16645,7 +16674,7 @@ const SPRITES = [
 {
   id: "chester",
   name: "Chester",
-  season: "7-5",
+  season: "7-5", alsoInSeasons: ["8-1"],
   passive: "Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage. Increased chance of spawning an extra loot item with each Level Up!",
   variants: ["basic","fortune","cursed","gold"],
   unreleasedVariants: [], 
@@ -16705,7 +16734,7 @@ const SPRITES = [
 {
   id: "sweetdreams",
   name: "Sweet Dreams",
-  season: "7-5",
+  season: "7-5", alsoInSeasons: ["8-1"],
   passive: "Grants a random item at each level, exploding with Mythic loot at Max Level. Loot value increases at each Level Up!",
   variants: ["basic"],
   unreleasedVariants: [],
@@ -16720,7 +16749,7 @@ const SPRITES = [
 {
   id: "squibbly",
   name: "Lil' Squibbly",
-  season: "7-5",
+  season: "7-5", alsoInSeasons: ["8-1"],
   passive: "Jumping into a fishing hole fishes it and gives some bonus loot. Get more loot as you level up.",
   variants: ["basic","fortune","cursed","gold"],
   unreleasedVariants: [],
@@ -16823,7 +16852,7 @@ const SPRITES = [
   {
     id: "zee",
     name: "Zee",
-    season: "7-5",
+    season: "7-5", alsoInSeasons: ["8-1"],
     passive: "Grants regenerating Zero Point dash charges. Max charges increase and recharge time decrease with Level Up!",
     variants: ["basic"],
     unreleasedVariants: [],
@@ -16846,9 +16875,6 @@ const SPRITES = [
     obtain: { basic: "chest", fortune: "chest", cursed: "chest", gold: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
   },
-  
-// --------- CHAPTER 8 SEASON 1 - INFINITE ---------
-
 
 // --------- CHAPTER 8 SEASON 1 - INFINITE ---------
 
@@ -16858,13 +16884,13 @@ const SPRITES = [
     name: "Fin",
     season: "8-1",
     passive: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.",
-    variants: ["basic", "infinite"],
-    unreleasedVariants: [],
+    variants: ["basic", "infinite", "frozen"],
+    unreleasedVariants: ["frozen"],
     rarity: "mythic",
     unreleased: false,
     prices: { basic: 2000, infinite: 2400 },
-    spawn: { basic: "0.0001%", infinite: "0.0001%" },
-    obtain: { basic: "chest", infinite: "chest" },
+    spawn: { basic: "0.0001%", infinite: "0.0001%", frozen: "0%" },
+	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
 
@@ -16874,13 +16900,13 @@ const SPRITES = [
     name: "Nox",
     season: "8-1",
     passive: "All cooldown and recharge times are reduced!\nReduction increases with each Level Up!",
-    variants: ["basic", "out", "infinite"],
-    unreleasedVariants: [],
+    variants: ["basic", "out", "infinite", "frozen"],
+	unreleasedVariants: ["frozen"],
     rarity: "legendary",
     unreleased: false,
     prices: { basic: 100, out: 2100, infinite: 2100 },
-    spawn: { basic: "0%", out: "0%", infinite: "0%" },
-    obtain: { basic: "chest", out: "chest", infinite: "chest" },
+    spawn: { basic: "0%", out: "0%", infinite: "0%", frozen: "0%" },
+	obtain: { basic: "chest", out: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
 
@@ -16890,13 +16916,13 @@ const SPRITES = [
     name: "Dirk",
     season: "8-1",
     passive: "Remaining crouched for a few seconds grants cloak for a duration.\nDuration increases with each Level Up!",
-    variants: ["basic", "infinite"],
-    unreleasedVariants: [],
+    variants: ["basic", "infinite", "frozen"],
+	unreleasedVariants: ["frozen"],
     rarity: "legendary",
     unreleased: false,
     prices: { basic: 1750, infinite: 2100 },
-    spawn: { basic: "5%", infinite: "5%" },
-    obtain: { basic: "chest", infinite: "chest" },
+    spawn: { basic: "5%", infinite: "5%", frozen: "0%" },
+	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
 
@@ -16906,13 +16932,13 @@ const SPRITES = [
     name: "Cammo",
     season: "8-1",
     passive: "Gain ammo with each Level Up!\nAt max level, each elimination grants ammo!",
-    variants: ["basic", "infinite"],
-    unreleasedVariants: [],
+    variants: ["basic", "infinite", "frozen"],
+	unreleasedVariants: ["frozen"],
     rarity: "legendary",
     unreleased: false,
     prices: { basic: 1750, infinite: 2100 },
-    spawn: { basic: "5%", infinite: "5%" },
-    obtain: { basic: "chest", infinite: "chest" },
+    spawn: { basic: "18.33%", infinite: "18.33%", frozen: "0%" },
+	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
 
@@ -16922,8 +16948,8 @@ const SPRITES = [
     name: "Burdie",
     season: "8-1",
     passive: "Allies near you get a portion of any healing consumable you use.\nShared amount increases with each Level Up!",
-    variants: ["basic", "infinite"],
-    unreleasedVariants: [],
+    variants: ["basic", "infinite", "frozen"],
+	unreleasedVariants: ["frozen"],
     rarity: "epic",
     unreleased: false,
     prices: { basic: 1500, infinite: 1800 },
@@ -16938,13 +16964,13 @@ const SPRITES = [
     name: "Durrry",
     season: "8-1",
     passive: "Chance to find food when looting containers and food grants bonus healing!\nChance increases with each Level Up!",
-    variants: ["basic", "infinite"],
-    unreleasedVariants: [],
+    variants: ["basic", "infinite", "frozen"],
+	unreleasedVariants: ["frozen"],
     rarity: "epic",
     unreleased: false,
     prices: { basic: 1500, infinite: 1800 },
-    spawn: { basic: "18.33%", infinite: "18.33%" },
-    obtain: { basic: "chest", infinite: "chest" },
+    spawn: { basic: "18.33%", infinite: "18.33%", frozen: "0%" },
+	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
 
@@ -16954,13 +16980,13 @@ const SPRITES = [
     name: "Maddival",
     season: "8-1",
     passive: "When your shield breaks, a shield bubble jr. spawns on top of you!\nBubble duration increases with each Level Up!",
-    variants: ["basic", "infinite"],
-    unreleasedVariants: [],
+    variants: ["basic", "infinite", "frozen"],
+	unreleasedVariants: ["frozen"],
     rarity: "epic",
     unreleased: false,
     prices: { basic: 1500, infinite: 1800 },
-    spawn: { basic: "18.33%", infinite: "18.33%" },
-    obtain: { basic: "chest", infinite: "chest" },
+    spawn: { basic: "18.33%", infinite: "18.33%", frozen: "0%" },
+	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
 
@@ -16970,13 +16996,13 @@ const SPRITES = [
     name: "Fixem",
     season: "8-1",
     passive: "Vehicles you ride have extra health and consume fuel more slowly.\nExtra health increases with each Level Up!",
-    variants: ["basic", "infinite"],
-    unreleasedVariants: [],
+    variants: ["basic", "infinite", "frozen"],
+	unreleasedVariants: ["frozen"],
     rarity: "rare",
     unreleased: false,
     prices: { basic: 1250, infinite: 1500 },
-    spawn: { basic: "11.67%", infinite: "11.67%" },
-    obtain: { basic: "chest", infinite: "chest" },
+    spawn: { basic: "11.67%", infinite: "11.67%", frozen: "0%" },
+	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
 
@@ -16986,13 +17012,13 @@ const SPRITES = [
     name: "Specks",
     season: "8-1",
     passive: "Sprites in your inventory gain a percentage of the Sprite XP you gain.\nPercentage increases with each Level Up!",
-    variants: ["basic", "infinite"],
-    unreleasedVariants: [],
+    variants: ["basic", "infinite", "frozen"],
+	unreleasedVariants: ["frozen"],
     rarity: "rare",
     unreleased: false,
     prices: { basic: 1250, infinite: 1500 },
-    spawn: { basic: "11.67%", infinite: "11.67%" },
-    obtain: { basic: "chest", infinite: "chest" },
+    spawn: { basic: "11.67%", infinite: "11.67%", frozen: "0%" },
+	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
 
@@ -17002,13 +17028,77 @@ const SPRITES = [
     name: "Stitchup",
     season: "8-1",
     passive: "All healing effects now heal for more!\nBonus increases with each Level Up!",
-    variants: ["basic", "infinite"],
-    unreleasedVariants: [],
+    variants: ["basic", "infinite", "frozen"],
+	unreleasedVariants: ["frozen"],
     rarity: "rare",
     unreleased: false,
     prices: { basic: 1250, infinite: 1500 },
-    spawn: { basic: "11.67%", infinite: "11.67%" },
-    obtain: { basic: "chest", infinite: "chest" },
+    spawn: { basic: "11.67%", infinite: "11.67%", frozen: "0%" },
+	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- PEPP ---
+{
+    id: "pepp",
+    name: "Pepp",
+    season: "8-1",
+    passive: "When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!",
+    variants: ["basic", "infinite", "frozen"],
+    unreleasedVariants: ["frozen"],
+    rarity: "rare",
+    unreleased: false,
+    prices: { basic: 1250, infinite: 625 },
+    spawn: { basic: "8.75%", infinite: "8.75%", frozen: "8.75%" },
+    obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- CHIRI ---
+{
+    id: "chiri",
+    name: "Chiri",
+    season: "8-1",
+    passive: "You get revived and revive your allies faster. Revive speed increases with each Level Up!",
+    variants: ["basic", "infinite", "frozen"],
+    unreleasedVariants: ["frozen"],
+    rarity: "epic",
+    unreleased: false,
+    prices: { basic: 1500, infinite: 750 },
+    spawn: { basic: "13.5%", infinite: "13.5%", frozen: "13.5%" },
+    obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- SNOWBUD ---
+{
+    id: "snowbud",
+    name: "Snowbud",
+    season: "8-1",
+    passive: "Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!",
+    variants: ["basic", "infinite", "frozen"],
+    unreleasedVariants: ["frozen"],
+    rarity: "legendary",
+    unreleased: false,
+    prices: { basic: 1750, infinite: 875 },
+    spawn: { basic: "3.33%", infinite: "3.33%", frozen: "3.33%" },
+    obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
+    levelUp: "📦 Chests | 💀 Eliminations"
+},
+
+// --- GLITCH ---
+{
+    id: "glitch",
+    name: "Glitch",
+    season: "8-1",
+    passive: "Upgrades a random item in the player's inventory with each Level Up!",
+    variants: ["basic", "infinite", "frozen"],
+    unreleasedVariants: ["frozen"],
+    rarity: "mythic",
+    unreleased: false,
+    prices: { basic: 2000, infinite: 1000 },
+    spawn: { basic: "1%", infinite: "1%", frozen: "1%" },
+    obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
 
@@ -17608,25 +17698,19 @@ const PASSIVE_TRANSLATIONS = {
 		"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!":"Aumenta il danno del piccone e concede un aumento temporaneo di velocità quando il tuo scudo si rompe. Il danno del piccone e l'aumento di velocità crescono a ogni livello!",
 		// -------- CHAPTER 8 SEASON 1 - INFINITE --------	
 		"All cooldown and recharge times are reduced!\nReduction increases with each Level Up!": "Tutti i tempi di recupero e ricarica sono ridotti!\nLa riduzione aumenta a ogni aumento di livello!",
-
 		"Sprites in your inventory gain a percentage of the Sprite XP you gain.\nPercentage increases with each Level Up!": "Gli Sprite nel tuo inventario ottengono una percentuale degli XP Sprite che guadagni.\nLa percentuale aumenta a ogni aumento di livello!",
-
 		"All healing effects now heal for more!\nBonus increases with each Level Up!": "Tutti gli effetti curativi ora curano di più!\nIl bonus aumenta a ogni aumento di livello!",
-
 		"Vehicles you ride have extra health and consume fuel more slowly.\nExtra health increases with each Level Up!": "I veicoli che utilizzi hanno più salute e consumano carburante più lentamente.\nLa salute aggiuntiva aumenta a ogni aumento di livello!",
-
 		"Allies near you get a portion of any healing consumable you use.\nShared amount increases with each Level Up!": "Gli alleati vicino a te ricevono una parte degli effetti di qualsiasi consumabile curativo che usi.\nLa quantità condivisa aumenta a ogni aumento di livello!",
-
 		"Chance to find food when looting containers and food grants bonus healing!\nChance increases with each Level Up!": "Hai una probabilità di trovare cibo saccheggiando i contenitori e il cibo fornisce cure aggiuntive!\nLa probabilità aumenta a ogni aumento di livello!",
-
 		"When your shield breaks, a shield bubble jr. spawns on top of you!\nBubble duration increases with each Level Up!": "Quando il tuo scudo si rompe, sopra di te compare una Shield Bubble Jr.!\nLa durata della bolla aumenta a ogni aumento di livello!",
-
 		"Gain ammo with each Level Up!\nAt max level, each elimination grants ammo!": "Ottieni munizioni a ogni aumento di livello!\nAl livello massimo, ogni eliminazione fornisce munizioni!",
-
 		"Remaining crouched for a few seconds grants cloak for a duration.\nDuration increases with each Level Up!": "Rimanere accovacciato per alcuni secondi ti rende invisibile per un periodo.\nLa durata aumenta a ogni aumento di livello!",
-
-		"While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.": "Quando sei un Infinite e hai raggiunto il livello massimo, puoi equipaggiare 2 oggetti di rarità Infinite. Eliminare altri Infinites porta questo Sprite al livello massimo."
-
+		"While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.": "Quando sei un Infinite e hai raggiunto il livello massimo, puoi equipaggiare 2 oggetti di rarità Infinite. Eliminare altri Infinites porta questo Sprite al livello massimo.",
+		"When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!": "Quando scatti, ottieni l'effetto Piccante per alcuni secondi. Il tempo di ricarica diminuisce a ogni aumento di livello!",
+		"You get revived and revive your allies faster. Revive speed increases with each Level Up!": "Vieni rianimato e rianimi i tuoi alleati più velocemente. La velocità di rianimazione aumenta a ogni aumento di livello!",
+		"Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!": "Potenzia le tue scivolate con il ghiaccio, permettendoti di scivolare più velocemente. La velocità aumenta a ogni aumento di livello!",
+		"Upgrades a random item in the player's inventory with each Level Up!": "Migliora un oggetto casuale nell'inventario del giocatore a ogni aumento di livello!",
     },
 
     en: {
@@ -17702,6 +17786,10 @@ const PASSIVE_TRANSLATIONS = {
 		"Chance to spawn bees at the hit location upon dealing damage with a ranged weapon": "Chance to spawn bees at the hit location upon dealing damage with a ranged weapon",
 		"Extract other players equipped Sprites when eliminating them. Push everything away when damaged. Gets upset when removed and marks you on the map": "Extract other players equipped Sprites when eliminating them. Push everything away when damaged. Gets upset when removed and marks you on the map",
 		"Passive ability coming soon.": "Passive ability coming soon.",
+		"When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!": "When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!",
+		"You get revived and revive your allies faster. Revive speed increases with each Level Up!": "You get revived and revive your allies faster. Revive speed increases with each Level Up!",
+		"Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!": "Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!",
+		"Upgrades a random item in the player's inventory with each Level Up!": "Upgrades a random item in the player's inventory with each Level Up!",
     },
 
     es: {
@@ -17795,25 +17883,19 @@ const PASSIVE_TRANSLATIONS = {
         "Grants a Friendship Bubble when emoting with other players. Decreased cooldown with each Level Up!": "Otorga una Burbuja de Amistad cuando haces emotes con otros jugadores. ¡Tiempo de reutilización reducido con cada nivel!",
 		"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!": "Aumenta el daño del pico y otorga un aumento temporal de velocidad cuando tu escudo se rompe. ¡El daño del pico y el aumento de velocidad aumentan con cada nivel!",
 		"All cooldown and recharge times are reduced!\nReduction increases with each Level Up!": "¡Se reducen todos los tiempos de reutilización y recarga!\n¡La reducción aumenta con cada subida de nivel!",
-
 		"Sprites in your inventory gain a percentage of the Sprite XP you gain.\nPercentage increases with each Level Up!": "Los Sprites de tu inventario reciben un porcentaje de la XP de Sprite que ganas.\n¡El porcentaje aumenta con cada subida de nivel!",
-
 		"All healing effects now heal for more!\nBonus increases with each Level Up!": "¡Todos los efectos curativos ahora restauran más salud!\n¡La bonificación aumenta con cada subida de nivel!",
-
 		"Vehicles you ride have extra health and consume fuel more slowly.\nExtra health increases with each Level Up!": "Los vehículos que conduces tienen más salud y consumen combustible más lentamente.\n¡La salud adicional aumenta con cada subida de nivel!",
-
 		"Allies near you get a portion of any healing consumable you use.\nShared amount increases with each Level Up!": "Los aliados cercanos reciben una parte de la curación de cualquier consumible curativo que uses.\n¡La cantidad compartida aumenta con cada subida de nivel!",
-
 		"Chance to find food when looting containers and food grants bonus healing!\nChance increases with each Level Up!": "¡Tienes una probabilidad de encontrar comida al saquear contenedores y la comida proporciona curación adicional!\n¡La probabilidad aumenta con cada subida de nivel!",
-
 		"When your shield breaks, a shield bubble jr. spawns on top of you!\nBubble duration increases with each Level Up!": "¡Cuando se rompe tu escudo, aparece una Burbuja de escudo pequeña sobre ti!\n¡La duración de la burbuja aumenta con cada subida de nivel!",
-
 		"Gain ammo with each Level Up!\nAt max level, each elimination grants ammo!": "¡Obtén munición con cada subida de nivel!\n¡Al nivel máximo, cada eliminación te otorga munición!",
-
 		"Remaining crouched for a few seconds grants cloak for a duration.\nDuration increases with each Level Up!": "Permanecer agachado durante unos segundos te vuelve invisible temporalmente.\n¡La duración aumenta con cada subida de nivel!",
-
-		"While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.": "Cuando eres un Infinite y alcanzas el nivel máximo, puedes equipar 2 objetos de rareza Infinite. Eliminar a otros Infinites hace que este Sprite suba hasta el nivel máximo."
-
+		"While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.": "Cuando eres un Infinite y alcanzas el nivel máximo, puedes equipar 2 objetos de rareza Infinite. Eliminar a otros Infinites hace que este Sprite suba hasta el nivel máximo.",
+		"When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!": "Al correr, obtienes el efecto Picante durante unos segundos. ¡El tiempo de recarga disminuye con cada subida de nivel!",
+		"You get revived and revive your allies faster. Revive speed increases with each Level Up!": "Te reaniman y reanimas a tus aliados más rápido. ¡La velocidad de reanimación aumenta con cada subida de nivel!",
+		"Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!": "Potencia tus deslizamientos con hielo para deslizarte más rápido. ¡La velocidad aumenta con cada subida de nivel!",
+		"Upgrades a random item in the player's inventory with each Level Up!": "Mejora un objeto aleatorio del inventario del jugador con cada subida de nivel!",
     },
 
     fr: {
@@ -17907,24 +17989,19 @@ const PASSIVE_TRANSLATIONS = {
         "Grants a Friendship Bubble when emoting with other players. Decreased cooldown with each Level Up!": "Accorde une Bulle d'Amitié lorsque vous faites des emotes avec d'autres joueurs. Temps de recharge réduit à chaque niveau !",
 		"Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks. Increased Pickaxe damage and speed boost with each Level Up!": "Augmente les dégâts de la pioche et accorde un boost de vitesse temporaire lorsque votre bouclier se brise. Les dégâts de la pioche et le boost de vitesse augmentent à chaque niveau !",	
 		"All cooldown and recharge times are reduced!\nReduction increases with each Level Up!": "Tous les temps de recharge sont réduits !\nLa réduction augmente à chaque montée de niveau !",
-
 		"Sprites in your inventory gain a percentage of the Sprite XP you gain.\nPercentage increases with each Level Up!": "Les Sprites de votre inventaire reçoivent un pourcentage de l'EXP de Sprite que vous gagnez.\nLe pourcentage augmente à chaque montée de niveau !",
-
 		"All healing effects now heal for more!\nBonus increases with each Level Up!": "Tous les effets de soin restaurent désormais davantage de santé !\nLe bonus augmente à chaque montée de niveau !",
-
 		"Vehicles you ride have extra health and consume fuel more slowly.\nExtra health increases with each Level Up!": "Les véhicules que vous conduisez ont plus de points de vie et consomment moins de carburant.\nLes points de vie supplémentaires augmentent à chaque montée de niveau !",
-
 		"Allies near you get a portion of any healing consumable you use.\nShared amount increases with each Level Up!": "Les alliés proches reçoivent une partie des soins de chaque consommable de soin que vous utilisez.\nLa quantité partagée augmente à chaque montée de niveau !",
-
 		"Chance to find food when looting containers and food grants bonus healing!\nChance increases with each Level Up!": "Vous avez une chance de trouver de la nourriture en fouillant des conteneurs, et celle-ci procure des soins supplémentaires !\nLa probabilité augmente à chaque montée de niveau !",
-
 		"When your shield breaks, a shield bubble jr. spawns on top of you!\nBubble duration increases with each Level Up!": "Lorsque votre bouclier se brise, une petite Bulle de bouclier apparaît au-dessus de vous !\nLa durée de la bulle augmente à chaque montée de niveau !",
-
 		"Gain ammo with each Level Up!\nAt max level, each elimination grants ammo!": "Obtenez des munitions à chaque montée de niveau !\nAu niveau maximum, chaque élimination vous donne des munitions !",
-
 		"Remaining crouched for a few seconds grants cloak for a duration.\nDuration increases with each Level Up!": "Rester accroupi pendant quelques secondes vous rend invisible pendant un certain temps.\nLa durée augmente à chaque montée de niveau !",
-
-		"While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.": "Lorsque vous êtes un Infinite au niveau maximum, vous pouvez équiper 2 objets de rareté Infinite. Éliminer d'autres Infinites permet à ce Sprite d'atteindre le niveau maximum."
+		"While you're an Infinite and at max level, you can equip 2 Infinite rarity items. Eliminating other Infinites levels this sprite up to max.": "Lorsque vous êtes un Infinite au niveau maximum, vous pouvez équiper 2 objets de rareté Infinite. Éliminer d'autres Infinites permet à ce Sprite d'atteindre le niveau maximum.",
+		"When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!": "Lorsque vous sprintez, vous obtenez l'effet Épicé pendant quelques secondes. Le temps de recharge diminue à chaque niveau !",
+		"You get revived and revive your allies faster. Revive speed increases with each Level Up!": "Vous êtes réanimé et vous réanimez vos alliés plus rapidement. La vitesse de réanimation augmente à chaque niveau !",
+		"Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!": "Améliore vos glissades grâce à la glace, vous permettant de glisser plus vite. La vitesse augmente à chaque niveau !",
+		"Upgrades a random item in the player's inventory with each Level Up!": "Améliore un objet aléatoire dans l'inventaire du joueur à chaque niveau !",
     }
 };
 
@@ -18175,19 +18252,22 @@ const SPRITE_NAME_TRANSLATIONS = {
 // Varianti "Speciali"
 
 const SPECIAL_RARITY_VARIANTS = new Set([
-
-    'gold',
+  'gold',
   'gummy',
   'galaxy',
   'holofoil',
   'cube',
-    'quack', 
-     'gem',
-    'cheat',
-    'hacker',
-    'bounty',
-
-    'trick', 'fortune', 'cursed', 'infinite', 'out'
+  'quack', 
+  'gem',
+  'cheat',
+  'hacker',
+  'bounty',
+  'trick', 
+  'fortune', 
+  'cursed', 
+  'infinite', 
+  'out', 
+  'frozen'
 ]);
 const VARIANT_BONUSES = {
 	basic:{ name:"Basic", bonus:"No bonus" },
@@ -18206,6 +18286,7 @@ const VARIANT_BONUSES = {
 	cursed: { name:"Cursed", bonus:"Increased chance of finding rare Sprites, take damage in water" },
 	infinite: { name: "Infinite", bonus: "Earn Sprite Dust over time in Infinite POIs" },
 	out: { name: "Out Of Time", bonus: "Earn Sprite Dust over time in Infinite POIs" },
+	frozen: { name: "Frozen", bonus: "Low chance of finding very rare loot in each chest opened" },
 };
 
 const VARIANT_GRADIENTS = {
@@ -18225,6 +18306,7 @@ const VARIANT_GRADIENTS = {
   cursed:  'linear-gradient(135deg, #7CB342 0%, #6B8E23 18%, #8B7355 35%, #6B6B6B 55%, #5D4037 75%, #3A3A3A 90%, #2E2E2E 100%)',
   infinite: 'linear-gradient(135deg, #25DCEB, #168FEA, #7656E8, #EC72D0)',
   out: 'linear-gradient(135deg, #17132F 0%, #5141A5 35%, #A78BFA 65%, #F4C56A 100%)',
+  frozen: 'linear-gradient(135deg, #DDFBFF, #8ED8F5, #FFFFFF)',
 };
 
 const RARITY_COST = {
@@ -19772,6 +19854,8 @@ const TRANSLATIONS = {
 		banner_title_season4: "CAPITOLO 7 • STAGIONE 4",
 		banner_title_all: "TUTTE LE STAGIONI",
         filter_all: "Tutti",
+		variant_frozen: "Congelato",
+		bonus_frozen: "Bassa probabilità di trovare bottino molto raro in ogni forziere aperto",
 		sprite_throne: "Trono dello Spiritello",
         sort_name_asc: "Nome (A–Z)",
 		sort_name_desc: "Nome (Z–A)",
@@ -20524,6 +20608,8 @@ const TRANSLATIONS = {
 		history_empty: "No activity recorded yet.",
 		history_undo: "UNDO",
 		history_redo: "REDO",
+		variant_frozen: "Frozen",
+		bonus_frozen: "Low chance of finding very rare loot in each chest opened",
 		history_acquired: "Sprite acquired: {item}",
 		history_removed: "Variant removed: {item}",
 		history_mastered: "Mastery completed: {item}",
@@ -21285,6 +21371,8 @@ const TRANSLATIONS = {
 		history_empty: "Todavía no hay actividad registrada.",
 		history_undo: "DESHACER",
 		history_redo: "REHACER",
+		variant_frozen: "Congelado",
+		bonus_frozen: "Pequeña probabilidad de encontrar botín muy raro en cada cofre abierto",
 		history_acquired: "Sprite obtenido: {item}",
 		history_removed: "Variante eliminada: {item}",
 		history_mastered: "Dominio completado: {item}",
@@ -22047,6 +22135,8 @@ const TRANSLATIONS = {
 		history_empty: "Aucune activité enregistrée.",
 		history_undo: "ANNULER",
 		history_redo: "RÉTABLIR",
+		variant_frozen: "Gelé",
+		bonus_frozen: "Faible chance de trouver du butin très rare dans chaque coffre ouvert",
 		history_acquired: "Sprite obtenu : {item}",
 		history_removed: "Variante supprimée : {item}",
 		history_mastered: "Maîtrise terminée : {item}",
@@ -23897,7 +23987,7 @@ function populateVariantFilter() {
 
   // Ordine fisso per non ballare ad ogni cambio
 
-  const order = ['basic','gold','gummy','galaxy','holofoil','cube','gem','quack','cheat','hacker','bounty','trick','fortune','cursed','infinite','unvaulted'];
+  const order = ['basic','gold','gummy','galaxy','holofoil','cube','gem','quack','cheat','hacker','bounty','trick','fortune','cursed','infinite','frozen','unvaulted'];
   select.innerHTML = '';
 
   // Opzione "Tutte"
@@ -25641,6 +25731,7 @@ if (unvaultedBonusBox && unvaultedBonusText) {
 		infinite: TRANSLATIONS[currentLang]?.variant_infinite || 'Infinite',
 		unvaulted: TRANSLATIONS[currentLang]?.variant_unvaulted || 'Unvaulted',
 		out: TRANSLATIONS[currentLang]?.variant_out || 'Out Of Time',
+		frozen: TRANSLATIONS[currentLang]?.variant_frozen || 'Frozen',
   };
 
   sp.variants.forEach(v => {
@@ -36066,6 +36157,7 @@ function getVariantColor(variant) {
 		infinite: '#25DCEB',
 		unvaulted: '#60A5FA',
 		out: '#A78BFA',
+		frozen: '#8ED8F5',
     };
     return map[variant] || '#e6f0f6';
 }
