@@ -96,83 +96,96 @@ Track every Sprite, unlock every variant, monitor your progress and share your c
 ### 🗂️ Collection & Tracking
 | Feature | Description |
 |---------|-------------|
-| **Collection Management** | Track every Sprite and variant |
-| **Mastery System** | Mark completed Sprites and their variations with a crown |
-| **Variant Level System** | Every variant has its own Level 1→5 progression that feeds into mastery |
-| **Statistics** | Real-time completion tracking |
-| **Sprite Backgrounds** | Toggle decorative PNG/gradient backgrounds behind variants in Locker view |
+| **Collection Management** | Track every Sprite and its available variants |
+| **Mastery System** | Master Sprites and their variants with individual progression and visual crowns |
+| **Variant Level System** | Each variant has its own Level 1→5 progression |
+| **Statistics** | Real-time collection completion and progress tracking |
+| **Collection History** | Global timeline of collection changes, with individual Undo and Redo support |
+| **Sprite Backgrounds** | Toggle decorative PNG and gradient backgrounds behind variants in Locker view |
 
 ### 🖼️ Views & Navigation
 | Feature | Description |
 |---------|-------------|
-| **Locker & Grid View** | Two different viewing modes |
-| **Filters & Search** | Find any Sprite instantly |
-| **Sort & Group** | Sort by name, rarity, completion or last updated |
-| **Keyboard Shortcuts** | Full hotkey support (`?` to open the cheat-sheet modal) |
-| **Touch Gestures** | Swipe to navigate sprites/variants, long-press for details, double-tap to toggle |
+| **Locker & Grid View** | Switch between two collection viewing modes |
+| **Filters & Search** | Find Sprites by season, rarity and other criteria |
+| **Sort & Group** | Organize Sprites using different sorting and grouping options |
+| **Keyboard Shortcuts** | Keyboard controls with an interactive shortcut reference (`?`) |
+| **Touch Gestures** | Swipe navigation, double-tap interactions and mobile-friendly controls |
+| **More Menu** | Access additional tools, Collection History, Winterfest and shortcuts on mobile |
 
 ### 📅 Seasons Supported
 | Feature | Description |
 |---------|-------------|
-| **Chapter 6 Legacy (S1 & S3)** | Legacy sprites with no variants/mastery, still trackable and included in shared collections |
-| **Chapter 7 Season 4 (Override)** | Full support for Season 4 Sprites and variants |
-| **Chapter 7 Season 5 (Treasure Hunters)** | Full support for C7S5, including **Fortune** and **Cursed** variant categories |
+| **All Seasons** | Browse and manage Sprites from all supported seasons in one collection |
+| **Chapter 6 Legacy (S1 & S3)** | Legacy Sprites without the standard variant and mastery system |
+| **Chapter 7 Season 3** | Full support for Season 3 Sprites and their collection |
+| **Chapter 7 Season 4 (Override)** | Season-exclusive Sprites, variants, abilities and special content |
+| **Chapter 7 Season 5 (Treasure Hunters)** | Season-exclusive Sprites, Fortune and Cursed variants, and treasure content |
+| **Chapter 8 Season 1 (INFINITE)** | New season-exclusive Sprites, variants, Infinite progression and special seasonal features |
 
 ### 🏆 Mastery & Achievements
 | Feature | Description |
 |---------|-------------|
-| **Achievements** | **23** unlockable achievements with animated popup notifications |
-| **Random to Master** | Weighted random pick of a sprite that's ready (or almost ready) to be mastered |
-| **Mastery Pod** | Visualize all your mastered sprites in a special back bling view |
+| **Achievements** | Unlockable achievements with animated popup notifications |
+| **Random to Master** | Weighted random selection of a Sprite ready or almost ready to be mastered |
+| **Mastery Pod** | Display mastered Sprites in a special Back Bling preview |
+| **Infinite Pod** | Season-specific Infinite Pod presentation, including C8S1 |
+| **Mastery Preview** | Hover over mastered Sprites to preview them inside the Pod |
 
 ### 📤 Share & Data
 | Feature | Description |
 |---------|-------------|
-| **PNG Export** | Export collection images as a poster or a checklist |
-| **JSON Backup** | Import and export your progress |
-| **Share Collection** | Share your collection with a URL (compressed via LZ-String) |
-| **Import from Link** | Paste a shared link to import a collection, works cross-domain |
-| **Import Diff Comparison** | Visual before/after diff when importing — choose **Merge** or **Replace**, filter by season / rarity / variant |
-| **QR Code** | Open the app on another device via QR code |
+| **PNG Export** | Export collection images as posters or checklists |
+| **JSON Backup** | Import and export collection progress |
+| **Share Collection** | Share your collection through compressed URLs using LZ-String |
+| **Import from Link** | Import shared collections, including cross-domain links |
+| **Import Diff Comparison** | Compare collections before importing, with Merge or Replace options and filters |
+| **QR Code** | Open the application on another device using a QR code |
+| **Undo & Redo** | Reverse and restore individual collection modifications |
 
 ### 🎨 Tools & Studio
 | Feature | Description |
 |---------|-------------|
-| **Sprite Studio** | Create custom posters of your collection — download PNG or copy to clipboard |
-| **Sprite Dust Calculator** | Plan resummons with cost calculation and missing sprite dust tracking |
-| **Interactive Map** | Draw lines and place markers (Chests, Ammo, Healing, Fishing, Vehicles, Special) — filter by category |
-| **Sprite Garden** | Interactive garden showcasing all your collected Sprites |
+| **Sprite Studio** | Create custom collection posters with downloadable PNG output |
+| **Sprite Dust Calculator** | Calculate resummon costs and track missing Sprite Dust |
+| **Interactive Map** | Explore maps with custom markers, drawings and category filters |
+| **Sprite Garden** | Interactive garden showcasing collected Sprites |
+| **Collection History** | Browse a global timeline of collection actions |
 
 ### 🌟 Season-Exclusive Content
 | Feature | Description |
 |---------|-------------|
-| **Lobby Codes (S4)** | Copy special codes to unlock exclusive S4 rewards |
-| **Override List (S4)** | Browse all Season 4 abilities with descriptions and icons |
-| **Retro Mode (S4)** | Pixel-art style interface |
-| **Treasure Checklist (S5)** | Interactive drawing canvas over the treasures map |
-| **Golden Mode (S5)** | Full-gold cinematic skin for the interface |
+| **Lobby Codes (C7S4)** | Copy special codes for exclusive Season 4 rewards |
+| **Override List (C7S4)** | Browse Season 4 abilities with descriptions and icons |
+| **Retro Mode (C7S4)** | Pixel-art interface theme |
+| **Treasure Checklist (C7S5)** | Interactive drawing canvas over the treasure map |
+| **Golden Mode (C7S5)** | Gold-themed cinematic interface |
+| **Winterfest Gifts (C8S1)** | Dedicated overlay displaying Winterfest rewards |
+| **Winter Snowfall (C8S1)** | Animated snowfall effect with seasonal logo changes |
+| **Season Footer Effects** | Tap the season name in the footer to toggle Retro Mode, Golden Mode or Snowfall |
 
 ### 🎮 Mini-Games & Effects
 | Feature | Description |
 |---------|-------------|
-| **Sprite-Man Mini-Game** | Arcade game with 5 levels, power-ups, level selector, character carousel and per-season leaderboard |
-| **Season Completion Overlays** | Full-screen cinematic overlays when you complete a season (S3 / S4 / S5) |
-| **Completion Effects** | Confetti, sprite rain and dance video when you complete the collection |
-| **Animated Sprites** | Some basic sprites feature looping animated videos when SFX is enabled |
+| **Sprite-Man Mini-Game** | Arcade game with levels, power-ups, character selection and per-season leaderboards |
+| **Season Completion Overlays** | Cinematic overlays for completed seasons |
+| **Completion Effects** | Confetti, Sprite rain and dance video effects |
+| **Animated Sprites** | Selected basic Sprites feature looping animations when SFX is enabled |
 | **Background Music** | Optional Fortnite lobby music |
 
 ### 👤 Profile & Settings
 | Feature | Description |
 |---------|-------------|
-| **User Profile** | Custom username, avatar sprite, custom avatar upload and accent color — included in shared links |
-| **Settings & Sprite Companion** | Adjust volume and choose a floating sprite companion that bounces around your screen |
+| **User Profile** | Custom username, avatar Sprite, custom avatar upload and accent color |
+| **Settings & Sprite Companion** | Adjust audio settings and choose a floating Sprite companion |
+| **Seasonal Mascot** | The site mascot changes appearance when seasonal visual effects are active |
 
 ### 🌐 Technical
 | Feature | Description |
 |---------|-------------|
 | **Multi-language** | Italian, English, Spanish and French |
 | **Responsive Design** | Desktop, tablet and mobile support |
-| **Offline-Ready** | Runs 100% in your browser via PWA + LocalStorage |
+| **Offline-Ready** | Browser-based application using PWA and LocalStorage |
 
 ---
 
@@ -181,59 +194,94 @@ Track every Sprite, unlock every variant, monitor your progress and share your c
 ### 🧭 Navigation & Selection
 | Shortcut | Action |
 |----------|--------|
-| `←` / `→` | Navigate between sprites |
-| `↑` / `↓` | Navigate between variants of the current sprite |
-| `Space` | Toggle the selected variant (acquire / remove) |
-| `Shift + M` | Toggle "Mastered" for the current sprite |
-| `R` | Random to Master (weighted pick) |
+| `←` / `→` | Navigate between Sprites |
+| `↑` / `↓` | Navigate between variants |
+| `Space` | Acquire or remove the selected variant |
+| `Shift + M` | Toggle Mastered for the current Sprite |
+| `R` | Random to Master — weighted random Sprite selection |
 
 ### 🎛️ Interface
 | Shortcut | Action |
 |----------|--------|
-| `L` | Toggle Grid / Locker view (Layout) |
+| `L` | Toggle Grid / Locker view |
 | `S` | Focus the search bar |
-| `U` | Play / Pause music (SFX) |
-| `Esc` | Close any modal or blur the input field |
-| `?` | Open this Keyboard Shortcuts menu |
+| `U` | Play / Pause SFX |
+| `Esc` | Close the active modal |
+| `?` | Open the Keyboard Shortcuts menu |
 
 ### 📋 Panels & Tools
 | Shortcut | Action |
 |----------|--------|
 | `I` | Open Statistics |
 | `A` | Open Achievements |
-| `E` | Open the Export menu |
-| `G` | Open the Sprite Garden |
-| `M` | Open the Interactive Map |
+| `E` | Open Export |
+| `G` | Open Sprite Garden |
+| `H` | Open Collection History |
+| `M` | Open Interactive Map |
 | `P` | Open Mastery Pod |
 | `C` | Open Sprite Dust Calculator |
 | `Shift + S` | Open Sprite Studio |
-| `O` | Open the Override List (S4) |
-| `Y` | Open Lobby Codes (S4) |
-| `T` | Toggle Treasure Checklist (**S5 only**) |
+| `O` | Open Override List (C7S4 / All Seasons) |
+| `Y` | Open Lobby Codes (C7S4 / All Seasons) |
+| `T` | Open Treasure Checklist (C7S5 / All Seasons) |
+| `W` | Open Winterfest Gifts (C8S1 / All Seasons) |
+
+### ↩️ Collection History
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl + Z` | Undo last collection modification |
+| `Ctrl + Y` | Redo last collection modification |
+
+### ❄️ Seasonal Effects
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl + Alt + R` | Toggle Retro Mode (C7S4) |
+| `Ctrl + Alt + G` | Toggle Golden Mode (C7S5) |
+| `Ctrl + Alt + S` | Toggle Winter Snowfall (C8S1) |
 
 ### 🥚 Secrets & Easter Eggs
 | Shortcut | Action |
 |----------|--------|
-| `↑ ↑ ↓ ↓ ← → ← → b a` | Konami Code — quickly switch seasons |
-| `Ctrl + Alt + R` | Toggle Retro Mode (**S4 only**) |
-| `Ctrl + Alt + G` | Toggle Golden Mode (**S5 only**) |
-| `H` | Open Sprite-Man (when unlocked) |
+| `↑ ↑ ↓ ↓ ← → ← → B A` | Konami Code — quickly switch seasons |
 
-All shortcuts are available from anywhere in the app (except when typing in input fields).
+Some shortcuts are season-dependent and may be unavailable in other seasons.
+Shortcuts are disabled in certain input fields and while other modals are active.
 
 ---
 
-## 📱 Touch Gestures
+## 📱 Touch Gestures & Mobile Controls
 
+### 🎮 Sprite Interactions
 | Gesture | Action |
 |---------|--------|
-| Swipe `←` / `→` on sprite | Navigate between sprites |
-| Swipe `↑` / `↓` on sprite | Navigate between variants |
-| Double-tap on sprite | Toggle the selected variant |
-| Long-press on a variant button | Show variant details (cost, bonus, spawn rate) |
-| Double-tap Chapter 7 - Season ... header | Focus search |
-| Double-tap on logo | Open Sprite Garden |
-| Tap season in footer | Toggle **Retro Mode** (S4) / **Golden Mode** (S5) |
+| Swipe `←` / `→` on the main Sprite | Navigate between Sprites |
+| Swipe `↑` / `↓` on the main Sprite | Navigate between variants |
+| Double-tap on the main Sprite | Toggle the selected variant |
+| Double-tap on the logo | Open Sprite Garden |
+| Double-tap on the season header | Focus the search bar |
+
+### 🌟 Seasonal Footer Effects
+| Gesture | Action |
+|---------|--------|
+| Tap season name in footer (C7S4) | Toggle Retro Mode |
+| Tap season name in footer (C7S5) | Toggle Golden Mode |
+| Tap season name in footer (C8S1) | Toggle Winter Snowfall |
+
+### 📱 More Menu
+The **More** menu provides access to additional features on mobile devices:
+
+| Button | Action |
+|--------|--------|
+| **Shortcuts** | Open the keyboard and touch controls reference |
+| **Collection History** | View collection activity and use Undo / Redo |
+| **Winterfest Gifts** | Open the Winterfest rewards overlay (C8S1 / All Seasons) |
+| **Sprite Garden** | Open the interactive Sprite Garden |
+| **Sprite Dust Calculator** | Calculate resummon costs |
+| **Interactive Map** | Open the seasonal map |
+| **Mastery Pod** | View mastered Sprites |
+| **Sprite Studio** | Create custom collection posters |
+
+Mobile users can access these tools without relying on a physical keyboard.
 
 ---
 

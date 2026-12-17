@@ -4911,6 +4911,14 @@ body.retro-mode .toast {
     transform: translate(-50%, -50%) scale(1) !important;
 }
 
+/* INFINITE POD — C8S1 ONLY */
+#pod-overlay.pod-season-8-1 #pod-sprite-preview {
+    top: 35% !important;
+    left: 56% !important;
+    width: 90px !important;
+    height: 90px !important;
+}
+
 .pod-item img {
     width: 50px;
     height: 50px;
@@ -5002,6 +5010,45 @@ body.retro-mode .toast {
   box-shadow: 0 0 30px rgba(255, 122, 182, 0.4), inset 0 0 20px rgba(255, 122, 182, 0.1);
   transform: translateY(-3px) scale(1.05);
   padding-left: 16px; /* Piccolo movimento per far capire che è interattivo */
+}
+
+/* WINTERFEST GIFTS — ICE BLUE */
+
+#more-menu #btn-winterfest-mobile.btn-adaptive.ghost {
+    border: 1px solid rgba(125, 210, 255, 0.55);
+    color: #8EDCFF;
+    background: rgba(125, 210, 255, 0.07);
+    box-shadow: 0 0 10px rgba(125, 210, 255, 0.08);
+    transition: all 0.3s ease;
+}
+
+#more-menu #btn-winterfest-mobile.btn-adaptive.ghost:hover {
+    border-color: #8EDCFF;
+    background: rgba(125, 210, 255, 0.2);
+    color: #ffffff;
+    box-shadow: 0 0 30px rgba(125, 210, 255, 0.35),
+                inset 0 0 20px rgba(125, 210, 255, 0.1);
+    transform: translateY(-3px) scale(1.05);
+}
+
+
+/* COLLECTION HISTORY — PURPLE */
+
+#more-menu #btn-history-mobile.btn-adaptive.ghost {
+    border: 1px solid rgba(168, 133, 255, 0.55);
+    color: #B99AFF;
+    background: rgba(168, 133, 255, 0.07);
+    box-shadow: 0 0 10px rgba(168, 133, 255, 0.08);
+    transition: all 0.3s ease;
+}
+
+#more-menu #btn-history-mobile.btn-adaptive.ghost:hover {
+    border-color: #B99AFF;
+    background: rgba(168, 133, 255, 0.2);
+    color: #ffffff;
+    box-shadow: 0 0 30px rgba(168, 133, 255, 0.35),
+                inset 0 0 20px rgba(168, 133, 255, 0.1);
+    transform: translateY(-3px) scale(1.05);
 }
 
 .dust-tab.active {
@@ -11545,6 +11592,196 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
     transform: translateY(-3px) scale(1.06);
 }
 
+/* ===== WINTERFEST OVERLAY ===== */
+
+.winterfest-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 12, 25, .88);
+    backdrop-filter: blur(10px);
+}
+
+.winterfest-overlay.active {
+    display: flex;
+}
+
+.winterfest-panel {
+    position: relative;
+    width: min(780px, 92vw);
+    max-height: 88vh;
+    overflow: auto;
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid rgba(180, 226, 255, .5);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #173650, #071322 75%);
+    box-shadow:
+        0 20px 80px rgba(0,0,0,.65),
+        0 0 35px rgba(120,200,255,.12);
+    text-align: center;
+}
+
+.winterfest-rewards-image {
+    display: block;
+    width: 100%;
+    max-height: 64vh;
+    object-fit: contain;
+    margin: auto;
+    border-radius: 12px;
+}
+
+.winterfest-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    color: white;
+    background: rgba(255,255,255,.08);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.winterfest-heading {
+    color: #eaf8ff;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 900;
+    letter-spacing: .16em;
+}
+
+.winterfest-subheading {
+    margin: 8px 0 20px;
+    color: #9edbff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2em;
+}
+
+.winterfest-hint {
+    margin-top: 15px;
+    color: rgba(220,241,255,.6);
+    font-size: 10px;
+    letter-spacing: .16em;
+}
+
+/* ===== WINTER SNOW ===== */
+
+#winter-snow-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.winter-snowflake {
+    position: absolute;
+    top: -12vh;
+    left: var(--snow-left);
+    width: var(--snow-size);
+    height: var(--snow-size);
+    border-radius: 50%;
+    background: rgba(245,250,255,var(--snow-opacity));
+    box-shadow: 0 0 8px rgba(210,239,255,.65);
+    filter: blur(var(--snow-blur));
+    animation: winter-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+    will-change: transform;
+}
+
+@keyframes winter-snow-fall {
+    0% {
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate3d(calc(var(--snow-drift) * .35), 20vh, 0) rotate(90deg);
+    }
+    50% {
+        transform: translate3d(var(--snow-drift), 55vh, 0) rotate(180deg);
+    }
+    75% {
+        transform: translate3d(calc(var(--snow-drift) * .6), 85vh, 0) rotate(270deg);
+    }
+    100% {
+        transform: translate3d(0, 115vh, 0) rotate(360deg);
+    }
+}
+
+/* WINTERFEST + HISTORY — MORE MENU BUTTONS */
+
+#more-menu .more-winterfest-btn,
+#more-menu .more-history-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    justify-content: flex-start;
+    margin-top: 4px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    transition: all .2s ease;
+    font-weight: 700;
+}
+
+#more-menu .more-winterfest-btn {
+    color: #dff6ff;
+    background: linear-gradient(110deg,
+        rgba(64, 170, 230, .20),
+        rgba(125, 210, 255, .07));
+    border: 1px solid rgba(125, 210, 255, .30);
+}
+
+#more-menu .more-winterfest-btn:hover {
+    background: linear-gradient(110deg,
+        rgba(64, 170, 230, .34),
+        rgba(125, 210, 255, .15));
+    border-color: rgba(160, 225, 255, .65);
+    box-shadow: 0 0 14px rgba(100, 195, 255, .16);
+    transform: translateX(2px);
+}
+
+#more-menu .more-history-btn {
+    color: #e6ddff;
+    background: linear-gradient(110deg,
+        rgba(145, 105, 235, .20),
+        rgba(100, 130, 255, .07));
+    border: 1px solid rgba(160, 135, 255, .30);
+}
+
+#more-menu .more-history-btn:hover {
+    background: linear-gradient(110deg,
+        rgba(145, 105, 235, .34),
+        rgba(100, 130, 255, .15));
+    border-color: rgba(190, 170, 255, .65);
+    box-shadow: 0 0 14px rgba(145, 105, 235, .16);
+    transform: translateX(2px);
+}
+
+#more-menu .more-btn-icon {
+    font-size: 16px;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+#more-menu .more-btn-tag {
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    color: #a9e8ff;
+    background: rgba(80, 180, 235, .16);
+    border: 1px solid rgba(125, 210, 255, .25);
+    padding: 3px 6px;
+    border-radius: 5px;
+}
+
 </style>
 
 </head>
@@ -12361,6 +12598,10 @@ body.retro-mode select option {
                         <span>Space</span>
                         <span style="color:var(--muted);" data-i18n="shortcut_toggle">Toggle variant</span>
                     </div>
+					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+						<span>R</span>
+						<span style="color:var(--muted);" data-i18n="shortcut_random_master">Go to a random mastered sprite</span>
+					</div>
                     <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
                         <span>U</span>
                         <span style="color:var(--muted);" data-i18n="shortcut_music">Play/Pause SFX</span>
@@ -12425,6 +12666,12 @@ body.retro-mode select option {
 						<span>Y</span>
 						<span style="color:var(--muted);" data-i18n="shortcut_lobby_codes">Open Lobby Codes (S4)</span>
 					</div>
+					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+						<span>W</span>
+						<span style="color:var(--muted);" data-i18n="shortcut_winterfest">
+							Open Winterfest Gifts Image (C8S1)
+						</span>
+					</div>
                     <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
                         <span>↑ ↑ ↓ ↓ ← → ← → b a</span>
                         <span style="color:var(--muted);" data-i18n="shortcut_konami">Switch seasons quickly</span>
@@ -12434,9 +12681,24 @@ body.retro-mode select option {
                         <span style="color:var(--muted);" data-i18n="shortcut_retro">Toggle Retro Mode (S4 only)</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
-    			<span>Ctrl+Alt+G</span>
-    			<span style="color:var(--muted);" data-i18n="shortcut_coin_rain">Golden Mode (S5 only)</span>
-		    </div>
+						<span>Ctrl+Alt+G</span>
+						<span style="color:var(--muted);" data-i18n="shortcut_coin_rain">Golden Mode (S5 only)</span>
+					</div>
+					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+						<span>Ctrl+Alt+S</span>
+						<span style="color:var(--muted);" data-i18n="shortcut_snowfall">
+							Toggle Snowfall (C8S1)
+						</span>
+					</div>
+					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+						<span>Ctrl + Z</span>
+						<span style="color:var(--muted);" data-i18n="shortcut_undo">Undo last modification</span>
+					</div>
+
+					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+						<span>Ctrl + Y</span>
+						<span style="color:var(--muted);" data-i18n="shortcut_redo">Redo last modification</span>
+					</div>
                     <div style="display:flex;justify-content:space-between;padding:4px 0;">
                         <span>?</span>
                         <span style="color:var(--muted);" data-i18n="shortcut_help">Show this menu</span>
@@ -12469,9 +12731,19 @@ body.retro-mode select option {
 						<span data-i18n="touch_gesture_doubletap_logo">Double‑tap on website logo</span>
 						<span style="color:var(--muted);" data-i18n="shortcut_garden">Open Sprite Garden</span>
 					</div>
-					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
-						<span data-i18n="touch_gesture_tap_footer">Tap season in footer</span>
-						<span style="color:var(--muted);" data-i18n="shortcut_retro">Toggle Retro Mode (S4 only)</span>
+					<div style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+						<div data-i18n="touch_footer_override">Tap footer season · C7S4</div>
+						<div style="color:var(--muted);font-size:11px;" data-i18n="touch_footer_override_desc">Toggle Retro Mode</div>
+					</div>
+
+					<div style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+						<div data-i18n="touch_footer_golden">Tap footer season · C7S5</div>
+						<div style="color:var(--muted);font-size:11px;" data-i18n="touch_footer_golden_desc">Toggle Golden Mode</div>
+					</div>
+
+					<div style="padding:5px 0;">
+						<div data-i18n="touch_footer_winterfest">Tap footer season · C8S1</div>
+						<div style="color:var(--muted);font-size:11px;" data-i18n="touch_footer_winterfest_desc">Toggle Snowfall</div>
 					</div>
 				</div>
 			</div>
@@ -13936,10 +14208,12 @@ body.retro-mode select option {
 			  <button class="btn-adaptive ghost" id="btn-more" data-i18n="more">⋯ More</button>
 			  <div id="more-menu" style="display:none; position:absolute; right:0; top:100%; background:#0b1220; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:6px; z-index:1000; box-shadow:0 10px 30px rgba(0,0,0,0.5); min-width:200px;">
 				<button class="btn-adaptive ghost" id="btn-settings" data-i18n="settings" style="width:100%; text-align:left;">⚙️ Settings</button>
+				<button class="btn-adaptive ghost" id="btn-history-mobile" style="width:100%; text-align:left;"><span data-i18n="menu_history">Collection History</span></button>
 				<button class="btn-adaptive ghost" id="btn-shortcuts-mobile" data-i18n="shortcuts_mobile" style="width:100%; text-align:left;">⚡ Shortcuts</button>
 				<button class="btn-adaptive ghost" id="btn-codes-s4" data-i18n="lobby_codes" style="width:100%; text-align:left;">📋 Lobby Codes S4</button>
 				<button class="btn-adaptive ghost" id="btn-overrides" data-i18n="menu_overrides" style="width:100%; text-align:left;">⚡ Overrides List </button>
 				<button class="btn-adaptive ghost" id="btn-treasures" data-i18n="menu_treasures" style="width:100%; text-align:left; display:none;">💎 Lista Tesori</button>
+				<button class="btn-adaptive ghost" id="btn-winterfest-mobile" style="width:100%; text-align:left;"><span data-i18n="menu_winterfest">Winterfest Gifts</span></button>
 				<button class="btn-adaptive ghost" id="btn-garden" style="width:100%; text-align:left;"> 🌱 <span data-i18n="garden_title">Sprite Garden</span></button>
 				<button class="btn-adaptive ghost" id="btn-planner" data-i18n="calculator_title" style="width:100%; text-align:left;">🧮 Sprite Dust Calculator</button>
 				<button class="btn-adaptive ghost" id="btn-map" data-i18n="map" style="width:100%; text-align:left;">🗺️ Map</button>
@@ -14170,6 +14444,24 @@ body.retro-mode select option {
       </div>
     </div>
   </section>
+	<!-- WINTERFEST REWARDS OVERLAY -->
+	<div id="winterfest-overlay" class="winterfest-overlay" aria-hidden="true">
+
+	  <div class="winterfest-panel" role="dialog" aria-modal="true">
+
+		<button type="button" class="winterfest-close" id="winterfest-close">×</button>
+
+		<div class="winterfest-heading">WINTERFEST</div>
+
+		<img
+		  src="assets/ui/winterfest-presents-2026.png"
+		  alt="Winterfest 2026 Rewards"
+		  class="winterfest-rewards-image"
+		>
+
+	  </div>
+
+	</div>
 <div class="footer">
 
   <!-- Riga principale -->
@@ -14598,7 +14890,6 @@ if (sidebarOverlay) {
 // === MODAL MANAGER ===
 
 const ALL_MODAL_IDS = [
-
   'modal-backdrop',
   'stats-modal',
   'qr-modal',
@@ -14612,8 +14903,8 @@ const ALL_MODAL_IDS = [
   'pod-overlay',
   'video-overlay',
   'import-diff-modal',
-
-  'profile-modal'
+  'winterfest-overlay',
+  'profile-modal',
 ];
 function closeAllModals(exceptId = null) {
   ALL_MODAL_IDS.forEach(id => {
@@ -19292,6 +19583,33 @@ function createHistoryOverlay() {
 			padding: 22px 26px;
 			overflow-y: auto;
 			min-height: 280px;
+
+			/* Custom scrollbar */
+			scrollbar-width: thin;
+			scrollbar-color: rgba(75, 180, 255, .65) rgba(255,255,255,.035);
+		}
+
+		.history-timeline::-webkit-scrollbar {
+			width: 6px;
+		}
+
+		.history-timeline::-webkit-scrollbar-track {
+			background: rgba(255,255,255,.035);
+			border-radius: 10px;
+		}
+
+		.history-timeline::-webkit-scrollbar-thumb {
+			background: linear-gradient(
+				180deg,
+				#75d6ff,
+				#328bd8
+			);
+			border-radius: 10px;
+			border: 1px solid rgba(255,255,255,.12);
+		}
+
+		.history-timeline::-webkit-scrollbar-thumb:hover {
+			background: #a4e5ff;
 		}
 
 		.history-entry {
@@ -19838,6 +20156,12 @@ const TRANSLATIONS = {
     it: {
         banner_sub: "LA MIA COLLEZIONE DI SPIRITELLI",
 		history_title: "CRONOLOGIA COLLEZIONE",
+		touch_footer_override: "Tap sul footer · C7S4",
+		touch_footer_override_desc: "Attiva/disattiva Retro Mode",
+		touch_footer_golden: "Tap sul footer · C7S5",
+		touch_footer_golden_desc: "Attiva/disattiva Golden Mode",
+		touch_footer_winterfest: "Tap sul footer · C8S1",
+		touch_footer_winterfest_desc: "Attiva/disattiva la nevicata",
 		history_summary: "{count} operazioni registrate",
 		history_empty: "Nessuna attività registrata.",
 		history_undo: "ANNULLA",
@@ -19960,6 +20284,8 @@ const TRANSLATIONS = {
 		progress_unlocked: "🔓 {badge} sbloccato!",
 		shortcuts_title: "⚡Scorciatoie",
 		shortcut_navigate: "Naviga tra gli sprite",
+		shortcut_winterfest: "Apri i regali Winterfest (solo C8S1)",
+		shortcut_snowfall: "Attiva/disattiva la nevicata (solo C8S1)",
 		shortcut_toggle: "Cambio stato variante",
 		shortcut_music: "Avvia/Metti in pausa gli SFX",
 		shortcut_mastered: "Segna come padroneggiato",
@@ -20013,6 +20339,17 @@ const TRANSLATIONS = {
 		history_active: "ATTIVE",
 		history_undone: "ANNULLATE",
 		shortcut_history: "Apri cronologia collezione",
+		menu_winterfest: "🎁 Regali Winterfest",
+		menu_history: "🕘 Cronologia collezione",
+		shortcut_winterfest: "Apri i regali Winterfest (solo C8S1)",
+		shortcut_snowfall: "Attiva/disattiva la nevicata (solo C8S1)",
+		snowfall_on: "Nevicata invernale attivata",
+		snowfall_off: "Nevicata invernale disattivata",
+		snowfall_only_c8s1: "La nevicata è disponibile solo in C8S1",
+		shortcut_undo: "Annulla ultima modifica",
+		shortcut_redo: "Ripristina ultima modifica",
+		shortcut_random_master: "Vai a uno sprite con padronanza casuale",
+		shortcut_random_video: "Apri video casuale (3 pressioni)",
 		shortcut_variants: "Naviga tra le varianti",
 		touch_gesture_swipe_v: "Scorri ↑ / ↓ sullo sprite",
 		map: "🗺️ Mappa",
@@ -20604,6 +20941,12 @@ const TRANSLATIONS = {
     en: {
         banner_sub: "MY SPRITE COLLECTION",
 		history_title: "COLLECTION HISTORY",
+		touch_footer_override: "Tap footer · C7S4",
+		touch_footer_override_desc: "Toggle Retro Mode",
+		touch_footer_golden: "Tap footer · C7S5",
+		touch_footer_golden_desc: "Toggle Golden Mode",
+		touch_footer_winterfest: "Tap footer · C8S1",
+		touch_footer_winterfest_desc: "Toggle Snowfall",
 		history_summary: "{count} recorded actions",
 		history_empty: "No activity recorded yet.",
 		history_undo: "UNDO",
@@ -20727,6 +21070,8 @@ const TRANSLATIONS = {
 		progress_unlocked: "🔓 {badge} unlocked!",
 		shortcuts_title: "️⚡ Shortcuts",
 		shortcut_navigate: "Navigate sprites",
+		shortcut_winterfest: "Open Winterfest Gifts (C8S1 only)",
+		shortcut_snowfall: "Toggle Snowfall (C8S1 only)",
 		shortcut_toggle: "Toggle variant",
 		shortcut_music: "Play/Pause SFX",
 		shortcut_mastered: "Toggle Mastered",
@@ -20782,6 +21127,17 @@ const TRANSLATIONS = {
 		history_active: "ACTIVE",
 		history_undone: "UNDONE",
 		shortcut_history: "Open Collection History",
+		menu_winterfest: "🎁 Winterfest Gifts",
+		menu_history: "🕘 Collection History",
+		shortcut_winterfest: "Open Winterfest Gifts (C8S1 only)",
+		shortcut_snowfall: "Toggle Snowfall (C8S1 only)",
+		snowfall_on: "Winter snowfall enabled",
+		snowfall_off: "Winter snowfall disabled",
+		snowfall_only_c8s1: "Snowfall is only available in C8S1",
+		shortcut_undo: "Undo last modification",
+		shortcut_redo: "Redo last modification",
+		shortcut_random_master: "Go to a random mastered sprite",
+		shortcut_random_video: "Open a random video (3 presses)",
 		map: "🗺️ Map",
 		map_title_season3: "Chapter 7 S3 Map - RUNNERS",
 		map_title_season4: "Chapter 7 S4 Map - OVERRIDE",
@@ -21367,6 +21723,12 @@ const TRANSLATIONS = {
     es: {
         banner_sub: "MI COLECCIÓN DE SPRITES",
 		history_title: "HISTORIAL DE LA COLECCIÓN",
+		touch_footer_override: "Tocar el pie de página · C7S4",
+		touch_footer_override_desc: "Activar/desactivar Retro Mode",
+		touch_footer_golden: "Tocar el pie de página · C7S5",
+		touch_footer_golden_desc: "Activar/desactivar Golden Mode",
+		touch_footer_winterfest: "Tocar el pie de página · C8S1",
+		touch_footer_winterfest_desc: "Activar/desactivar la nevada",
 		history_summary: "{count} acciones registradas",
 		history_empty: "Todavía no hay actividad registrada.",
 		history_undo: "DESHACER",
@@ -21489,6 +21851,8 @@ const TRANSLATIONS = {
 		progress_unlocked: "🔓 ¡{badge} desbloqueado!",
 		shortcuts_title: "⚡ Atajos de teclado",
 		shortcut_navigate: "Navegar sprites",
+		shortcut_winterfest: "Abrir regalos Winterfest (solo C8S1)",
+		shortcut_snowfall: "Activar/desactivar la nevada (solo C8S1)",
 		shortcut_toggle: "Alternar variante",
 		shortcut_music: "Reproducir/Pausa SFX",
 		shortcut_mastered: "Alternar Dominado",
@@ -21544,6 +21908,17 @@ const TRANSLATIONS = {
 		history_active: "ACTIVAS",
 		history_undone: "DESHECHAS",
 		shortcut_history: "Abrir historial de la colección",
+		menu_winterfest: "🎁 Regalos Winterfest",
+		menu_history: "🕘 Historial de colección",
+		shortcut_winterfest: "Abrir regalos Winterfest (solo C8S1)",
+		shortcut_snowfall: "Activar/desactivar la nevada (solo C8S1)",
+		snowfall_on: "Nevada invernal activada",
+		snowfall_off: "Nevada invernal desactivada",
+		snowfall_only_c8s1: "La nevada solo está disponible en C8S1",
+		shortcut_undo: "Deshacer último cambio",
+		shortcut_redo: "Rehacer último cambio",
+		shortcut_random_master: "Ir a un sprite dominado aleatorio",
+		shortcut_random_video: "Abrir vídeo aleatorio (3 pulsaciones)",
 		map: "🗺️ Mapa",
 		map_title_season3: "Mapa Capítulo 7 T3 - CORREDORES",
 		map_title_season4: "Mapa Capítulo 7 T4 - GLITCH",
@@ -22131,6 +22506,12 @@ const TRANSLATIONS = {
     fr: {
         banner_sub: "MA COLLECTION DE SPRITES",
 		history_title: "HISTORIQUE DE LA COLLECTION",
+		touch_footer_override: "Toucher le pied de page · C7S4",
+		touch_footer_override_desc: "Activer/désactiver Retro Mode",
+		touch_footer_golden: "Toucher le pied de page · C7S5",
+		touch_footer_golden_desc: "Activer/désactiver Golden Mode",
+		touch_footer_winterfest: "Toucher le pied de page · C8S1",
+		touch_footer_winterfest_desc: "Activer/désactiver la neige",
 		history_summary: "{count} actions enregistrées",
 		history_empty: "Aucune activité enregistrée.",
 		history_undo: "ANNULER",
@@ -22253,6 +22634,8 @@ const TRANSLATIONS = {
 		progress_unlocked: "🔓 {badge} débloqué !",
 		shortcuts_title: "⚡ Raccourcis clavier",
 		shortcut_navigate: "Naviguer entre les sprites",
+		shortcut_winterfest: "Ouvrir les cadeaux Winterfest (C8S1 uniquement)",
+		shortcut_snowfall: "Activer/désactiver la neige (C8S1 uniquement)",
 		shortcut_toggle: "Basculer la variante",
 		shortcut_music: "Lecture/Pause SFX",
 		shortcut_mastered: "Basculer Maîtrisé",
@@ -22308,6 +22691,17 @@ const TRANSLATIONS = {
 		history_active: "ACTIVES",
 		history_undone: "ANNULÉES",
 		shortcut_history: "Ouvrir l'historique de la collection",
+		menu_winterfest: "🎁 Cadeaux Winterfest",
+		menu_history: "🕘 Historique de la collection",
+		shortcut_winterfest: "Ouvrir les cadeaux Winterfest (C8S1 uniquement)",
+		shortcut_snowfall: "Activer/désactiver la neige (C8S1 uniquement)",
+		snowfall_on: "Neige hivernale activée",
+		snowfall_off: "Neige hivernale désactivée",
+		snowfall_only_c8s1: "La neige est disponible uniquement en C8S1",
+		shortcut_undo: "Annuler la dernière modification",
+		shortcut_redo: "Rétablir la dernière modification",
+		shortcut_random_master: "Aller à un sprite maîtrisé aléatoire",
+		shortcut_random_video: "Ouvrir une vidéo aléatoire (3 pressions)",
 		map: "🗺️ Carte",
 		map_title_season3: "Carte Chapitre 7 S3 - RUNNERS",
 		map_title_season4: "Carte Chapitre 7 S4 - SYSTÈME HACKÉ",
@@ -24821,7 +25215,17 @@ function renderPod() {
     // Gestione singola stagione
 
     const season = seasonFilter;
-    document.getElementById('pod-overlay').classList.remove('treasure-pod');
+	const podOverlay = document.getElementById('pod-overlay');
+
+	podOverlay.classList.remove(
+		'treasure-pod',
+		'pod-season-7-3',
+		'pod-season-7-4',
+		'pod-season-7-5',
+		'pod-season-8-1'
+	);
+
+	podOverlay.classList.add('pod-season-' + season);
     if (season === "7-3") {
         title.textContent = TRANSLATIONS[currentLang]?.pod_title_s3 || 'SPRITE MASTERY POD';
         subtitle.textContent = TRANSLATIONS[currentLang]?.pod_subtitle_s3 || 'Season 3 - Runners';
@@ -26488,6 +26892,10 @@ document.getElementById('btn-stats').addEventListener('click', openStats);
 document.getElementById('stats-close').addEventListener('click', ()=>{
   document.getElementById('stats-modal').style.display = 'none';
 });
+document.getElementById('btn-winterfest-mobile')
+    .addEventListener('click', toggleWinterfestOverlay);
+document.getElementById('btn-history-mobile')
+    .addEventListener('click', openHistoryOverlay);
 
 // Chiusura modale QR
 
@@ -26553,12 +26961,15 @@ document.getElementById('codes-modal').addEventListener('click', (e) => {
 
 document.getElementById('footer-season').addEventListener('click', function() {
     const season = document.getElementById('filter-season').value;
+
     if (season === '7-4') {
         toggleRetroMode();
     } else if (season === '7-5') {
         toggleGoldMode();
+    } else if (season === '8-1') {
+        toggleWinterSnow();
     } else {
-        showToast('📌 Effects available in Season 4 (Retro) or Season 5 (Golden Mode)');
+        showToast('📌 Special effects available only in selected seasons');
     }
 });
 
@@ -26574,6 +26985,10 @@ if (btnMap) {
 document.getElementById('filter-season').addEventListener('change', function(e) {
     const value = e.target.value;
 
+	if (value !== '8-1') {
+        setWinterSnow(false);
+        closeWinterfestOverlay();
+    }
 	updateBannerSeasonTitle()
     // Background + retro
 
@@ -26857,6 +27272,46 @@ document.addEventListener('keydown', e=>{
     return;
   }
 
+    // W → Winterfest Overlay (C8S1 + All Seasons)
+
+	if (e.key.toLowerCase() === 'w' && !e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat) {
+		const season = document.getElementById('filter-season')?.value;
+
+		if (season === '8-1' || season === 'all') {
+			e.preventDefault();
+			toggleWinterfestOverlay();
+		} else {
+			showToast(
+				(TRANSLATIONS[currentLang] || TRANSLATIONS.en).winterfest_only_c8s1_all
+			);
+		}
+		return;
+	}
+
+  // CTRL + ALT + S → Winter Snow
+
+  if (e.ctrlKey && e.altKey && !e.metaKey && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+
+      if (document.getElementById('filter-season')?.value === '8-1') {
+          toggleWinterSnow();
+      } else {
+          showToast(
+				(TRANSLATIONS[currentLang] || TRANSLATIONS.en).snowfall_only_c8s1
+			);
+      }
+
+      return;
+  }
+
+  // ESC → chiude Winterfest
+
+  if (e.key === 'Escape' && document.getElementById('winterfest-overlay')?.classList.contains('active')) {
+      closeWinterfestOverlay();
+      e.preventDefault();
+      return;
+  }
+  
   if (isAnyModalOpen() && e.key !== 'Escape') {
     e.preventDefault();
     return;
@@ -33408,6 +33863,96 @@ function showSeasonModal(season, fromKonami = false) {
 	}, 3000);
 }
 
+/* ===== WINTERFEST — C8S1 ONLY ===== */
+
+function openWinterfestOverlay() {
+    const season = document.getElementById('filter-season')?.value;
+
+    if (season !== '8-1' && season !== 'all') {
+        showToast(
+            (TRANSLATIONS[currentLang] || TRANSLATIONS.en).winterfest_only_c8s1_all
+        );
+        return;
+    }
+
+    const overlay = document.getElementById('winterfest-overlay');
+    if (!overlay) return;
+
+    overlay.classList.add('active');
+    overlay.style.display = 'flex';
+    overlay.setAttribute('aria-hidden', 'false');
+}
+
+function closeWinterfestOverlay() {
+    const overlay = document.getElementById('winterfest-overlay');
+    if (!overlay) return;
+
+    overlay.classList.remove('active');
+    overlay.style.display = 'none';
+    overlay.setAttribute('aria-hidden', 'true');
+}
+
+function toggleWinterfestOverlay() {
+    const overlay = document.getElementById('winterfest-overlay');
+
+    if (overlay?.classList.contains('active')) {
+        closeWinterfestOverlay();
+    } else {
+        openWinterfestOverlay();
+    }
+}
+
+document.getElementById('winterfest-close')?.addEventListener('click', closeWinterfestOverlay);
+
+document.getElementById('winterfest-overlay')?.addEventListener('click', function(e) {
+    if (e.target === this) closeWinterfestOverlay();
+});
+
+
+/* ===== WINTER SNOW ===== */
+
+function setWinterSnow(enabled) {
+    const existing = document.getElementById('winter-snow-layer');
+
+    if (!enabled) {
+        existing?.remove();
+        updateSiteLogo();
+        return;
+    }
+
+    if (document.getElementById('filter-season')?.value !== '8-1' || existing) return;
+
+    const layer = document.createElement('div');
+    layer.id = 'winter-snow-layer';
+
+    for (let i = 0; i < 110; i++) {
+        const flake = document.createElement('span');
+
+        flake.className = 'winter-snowflake';
+        flake.style.setProperty('--snow-left', `${Math.random() * 100}%`);
+        flake.style.setProperty('--snow-size', `${2 + Math.random() * 6}px`);
+        flake.style.setProperty('--snow-opacity', `${0.35 + Math.random() * 0.6}`);
+        flake.style.setProperty('--snow-duration', `${7 + Math.random() * 13}s`);
+        flake.style.setProperty('--snow-delay', `${-Math.random() * 20}s`);
+        flake.style.setProperty('--snow-drift', `${-100 + Math.random() * 200}px`);
+        flake.style.setProperty('--snow-blur', `${Math.random() * 1.2}px`);
+
+        layer.appendChild(flake);
+    }
+
+    document.body.appendChild(layer);
+    updateSiteLogo();
+}
+
+function toggleWinterSnow() {
+    const active = !!document.getElementById('winter-snow-layer');
+
+    setWinterSnow(!active);
+
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+	showToast(active ? t.snowfall_off : t.snowfall_on);
+}
+
 /* ===== GOLDEN MODE — S5 only ===== */
 
 function updateSiteLogo() {
@@ -33424,6 +33969,10 @@ function updateSiteLogo() {
         logoDefault.src = 'assets/ui/gold-logo.png';
         logoHover.src = 'assets/ui/gold-logo-hover.png';
     } 
+	else if (document.getElementById('winter-snow-layer')) {
+        logoDefault.src = 'assets/icons/winter-logo.png';
+        logoHover.src = 'assets/icons/winter-logo-hover.png';
+    }
     else {
         logoDefault.src = 'assets/icons/logo.png';
         logoHover.src = 'assets/icons/logo-yay.png';
