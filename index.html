@@ -4815,6 +4815,46 @@ body.retro-mode .toast {
     overflow-y: auto;
 }
 
+/* MASTERY POD — layout mobile */
+@media (max-width: 600px) {
+    #pod-overlay {
+        padding: 10px;
+        align-items: center;
+    }
+
+    #pod-overlay .modal-box {
+        width: 100% !important;
+        max-width: 560px !important;
+        max-height: 94dvh;
+        overflow-y: auto;
+        padding: 16px !important;
+    }
+
+    #pod-overlay .modal-box > div:nth-child(2) {
+        flex-direction: column;
+        gap: 14px !important;
+    }
+
+    #pod-left-col {
+        flex: 0 0 auto !important;
+        width: 100%;
+        min-height: 210px;
+        padding: 12px !important;
+    }
+
+    #pod-character {
+        max-width: 190px;
+        max-height: 190px;
+    }
+
+    #pod-container {
+        width: 100%;
+        max-height: 38dvh !important;
+        overflow-y: auto;
+        grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+    }
+}
+
 /* Pod: elemento griglia */
 
 .pod-item {
@@ -11780,6 +11820,329 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
     border: 1px solid rgba(125, 210, 255, .25);
     padding: 3px 6px;
     border-radius: 5px;
+}
+
+/* ===== MOBILE FIX: ACHIEVEMENTS BUTTON ===== */
+
+@media (max-width: 600px) {
+    #btn-achievements {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: 5px;
+        box-sizing: border-box;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 8px 9px !important;
+        font-size: 12px !important;
+        white-space: nowrap;
+        transform: none !important;
+    }
+
+    #achievement-badge-wrap {
+        flex-shrink: 0;
+        gap: 3px;
+        margin-left: 2px;
+    }
+
+    #achievement-ring {
+        flex-shrink: 0;
+    }
+
+    #btn-achievements .achievement-ring {
+        width: 19px;
+        height: 19px;
+    }
+
+    #achievement-badge {
+        min-width: 0 !important;
+        padding: 2px 5px;
+        font-size: 10px;
+    }
+
+    .header-right .controls {
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        gap: 6px;
+    }
+}
+
+/* ===== MOBILE SIDEBAR: FULL OPAQUE DRAWER ===== */
+
+@media (max-width: 1100px) {
+
+    .app > .sidebar,
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+
+        width: 280px !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+
+        background: #080f1b !important;
+        opacity: 1 !important;
+
+        z-index: 1001 !important;
+        border-radius: 0 !important;
+        border-top: 0 !important;
+
+        padding-top: max(14px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(14px, env(safe-area-inset-bottom)) !important;
+        box-sizing: border-box !important;
+    }
+
+    /* La lista occupa tutto lo spazio rimanente e scorre autonomamente */
+
+    .sidebar .list {
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        touch-action: pan-y;
+    }
+
+    /* Oscura leggermente la pagina, senza trasformarla in uno schermo nero */
+
+    .sidebar-overlay {
+        z-index: 1000 !important;
+        background: rgba(3, 7, 14, .55) !important;
+        backdrop-filter: blur(3px) !important;
+        -webkit-backdrop-filter: blur(3px) !important;
+    }
+
+    .sidebar-overlay.active {
+        display: block !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+}
+
+/* ===== WINTERFEST MOBILE ===== */
+
+@media (max-width: 600px) {
+
+    .winterfest-overlay {
+        padding: 10px !important;
+        padding-top: max(10px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    }
+
+    .winterfest-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 94dvh !important;
+        padding: 18px 12px 14px !important;
+        border-radius: 16px;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+    .winterfest-heading {
+        font-size: clamp(24px, 8vw, 34px);
+        letter-spacing: .10em;
+        padding-right: 28px;
+    }
+
+    .winterfest-rewards-image {
+        width: auto !important;
+        height: auto !important;
+        max-width: 100% !important;
+        max-height: 68dvh !important;
+        object-fit: contain;
+    }
+
+    .winterfest-close {
+        top: 8px;
+        right: 8px;
+        width: 38px;
+        height: 38px;
+        font-size: 25px;
+    }
+}
+
+/* ===== LOBBY CODES MOBILE ===== */
+
+@media (max-width: 600px) {
+
+    #codes-modal .modal {
+        width: calc(100vw - 20px) !important;
+        max-width: 560px !important;
+        max-height: 94dvh !important;
+        padding: 12px 10px !important;
+        margin: auto;
+        box-sizing: border-box;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    #codes-modal .modal table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        font-size: 11px !important;
+    }
+
+    #codes-modal .modal table td,
+    #codes-modal .modal table th {
+        padding: 6px 4px !important;
+        font-size: 11px !important;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    #codes-modal .modal button {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
+/* ===== MASTERY POD / BACK BLING MOBILE ===== */
+
+@media (max-width: 600px) {
+
+    #pod-overlay {
+        padding: 10px !important;
+        box-sizing: border-box;
+        align-items: center !important;
+    }
+
+    #pod-overlay .modal-box {
+        width: calc(100vw - 20px) !important;
+        max-width: 560px !important;
+        max-height: 94dvh !important;
+        overflow-y: auto !important;
+        padding: 14px !important;
+        box-sizing: border-box;
+    }
+
+    #pod-title {
+        font-size: 17px !important;
+        letter-spacing: 1px !important;
+    }
+
+    #pod-subtitle {
+        font-size: 11px !important;
+        margin-bottom: 8px !important;
+    }
+
+    #pod-overlay .modal-box > div:nth-child(2) {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    #pod-left-col {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        box-sizing: border-box;
+        padding: 10px !important;
+    }
+
+    #pod-character {
+        width: min(190px, 55vw) !important;
+        height: min(190px, 55vw) !important;
+    }
+
+    #pod-container {
+        max-height: 36dvh !important;
+        overflow-y: auto !important;
+        grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+        gap: 8px !important;
+        padding: 6px !important;
+    }
+
+    #pod-close {
+        min-width: 38px;
+        min-height: 38px;
+    }
+}
+}
+
+/* STATISTICS — layout mobile */
+@media (max-width: 600px) {
+    #stats-modal {
+        padding: 10px;
+        align-items: center;
+    }
+
+    #stats-modal .modal {
+        width: 100% !important;
+        max-width: 560px !important;
+        max-height: 94dvh;
+        overflow-y: auto;
+        padding: 14px !important;
+    }
+
+    #stats-content {
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    #stats-content .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    #stats-content .stat-card {
+        min-width: 0;
+        overflow: hidden;
+    }
+}
+
+/* STATISTICS — counter responsive */
+@media (max-width: 600px) {
+    #stats-modal .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #stats-modal .stat-card {
+        min-width: 0;
+        padding: 12px 6px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    #stats-modal .stat-card .number {
+        font-size: clamp(15px, 4.5vw, 23px);
+        line-height: 1.2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        letter-spacing: -0.5px;
+    }
+
+    #stats-modal .stat-card .label {
+        font-size: 10px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* EXPORT MODAL — mobile scrolling */
+@media (max-width: 600px) {
+    #modal-backdrop .modal {
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto !important;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        touch-action: pan-y;
+        box-sizing: border-box;
+    }
 }
 
 </style>
