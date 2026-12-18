@@ -27642,7 +27642,9 @@ document.addEventListener('keydown', e=>{
 
 		if (season === '8-1' || season === 'all') {
 			e.preventDefault();
-			toggleWinterfestOverlay();
+			if (!document.getElementById('winterfest-overlay')?.classList.contains('active')) {
+				toggleWinterfestOverlay();
+			}
 		} else {
 			showToast(
 				(TRANSLATIONS[currentLang] || TRANSLATIONS.en).winterfest_only_c8s1_all
