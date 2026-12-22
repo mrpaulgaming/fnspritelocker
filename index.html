@@ -2962,6 +2962,15 @@ body.retro-mode #global-progress-percent {
   transition: all .2s ease;
 }
 
+.stat-card .stat-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 8px;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,.2));
+}
+
 .stat-card:hover {
   background: rgba(255, 255, 255, 0.07);
   border-color: rgba(47, 182, 255, 0.2);
@@ -5711,6 +5720,132 @@ body.retro-mode .toast {
 @keyframes companionFloat {
     0% { transform: translateY(0px) rotate(-2deg); }
     100% { transform: translateY(-18px) rotate(2deg); }
+}
+
+/* COMPANION MODE SELECTOR */
+
+.companion-mode-section {
+    margin-bottom: 18px;
+}
+
+.companion-mode-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: .4px;
+}
+
+.companion-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.companion-mode-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-height: 105px;
+    padding: 12px;
+    text-align: left;
+    color: #e6f0f6;
+    background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.025));
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease,
+                transform .2s ease, box-shadow .2s ease;
+}
+
+.companion-mode-card:hover {
+    background: rgba(47,182,255,.09);
+    border-color: rgba(47,182,255,.35);
+    transform: translateY(-2px);
+}
+
+.companion-mode-card.active {
+    background: linear-gradient(145deg, rgba(47,182,255,.18), rgba(47,182,255,.06));
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px rgba(47,182,255,.12),
+                0 5px 18px rgba(47,182,255,.10);
+}
+
+.companion-mode-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(47,182,255,.12);
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.companion-mode-name {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.companion-mode-desc {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.companion-mode-card.active .companion-mode-desc {
+    color: #b9dff2;
+}
+
+@media (max-width: 400px) {
+    .companion-mode-grid {
+        gap: 7px;
+    }
+
+    .companion-mode-card {
+        padding: 10px;
+    }
+}
+
+/* COMPANION ANIMATION MODES */
+
+#companion-sprite.mode-floating {
+    animation: companionFloat 3s ease-in-out infinite normal;
+}
+
+#companion-sprite.mode-idle {
+    animation: none;
+}
+
+@keyframes companionFloat {
+    0% {
+        transform: translateY(0) rotate(-3deg);
+        filter: drop-shadow(0 8px 20px rgba(47,182,255,.25));
+    }
+
+    50% {
+        transform: translateY(-13px) rotate(0deg);
+        filter: drop-shadow(0 13px 25px rgba(47,182,255,.40));
+    }
+
+    100% {
+        transform: translateY(0) rotate(3deg);
+        filter: drop-shadow(0 8px 20px rgba(47,182,255,.25));
+    }
+}
+
+@keyframes companionIdle {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.025);
+    }
 }
 
 /* Su mobile riduci dimensione e spostalo leggermente */
@@ -13812,6 +13947,48 @@ body.retro-mode select option {
 			<div style="font-size:12px; color:var(--muted); margin-top:4px;" data-i18n="companion_desc">Choose your favorite sprite companion</div>
 	    </div>
 
+		<!-- COMPANION ANIMATION MODE -->
+		<div class="companion-mode-section">
+			<label class="companion-mode-title" for="companion-mode">
+				Animation mode
+			</label>
+
+			<div class="companion-mode-grid" id="companion-mode-grid">
+
+				<button type="button" class="companion-mode-card" data-mode="floating">
+					<span class="companion-mode-icon">〰</span>
+					<span class="companion-mode-name">Floating</span>
+					<span class="companion-mode-desc">Float gently in place</span>
+				</button>
+
+				<button type="button" class="companion-mode-card" data-mode="dvd">
+					<span class="companion-mode-icon">↗</span>
+					<span class="companion-mode-name">DVD Bounce</span>
+					<span class="companion-mode-desc">Bounce around the screen</span>
+				</button>
+
+				<button type="button" class="companion-mode-card" data-mode="idle">
+					<span class="companion-mode-icon">◉</span>
+					<span class="companion-mode-name">Idle</span>
+					<span class="companion-mode-desc">Stay still and occasionally move</span>
+				</button>
+
+				<button type="button" class="companion-mode-card" data-mode="wander">
+					<span class="companion-mode-icon">⌁</span>
+					<span class="companion-mode-name">Wander</span>
+					<span class="companion-mode-desc">Explore the screen randomly</span>
+				</button>
+
+			</div>
+
+			<select id="companion-mode" hidden>
+				<option value="floating">Floating</option>
+				<option value="dvd">DVD Bounce</option>
+				<option value="idle">Idle</option>
+				<option value="wander">Wander</option>
+			</select>
+		</div>
+		
 		<!-- TOGGLE COMPAGNO SPRITE -->
 
 		<div style="margin-bottom:16px; display:flex; align-items:center; gap:10px;">
@@ -27182,21 +27359,28 @@ function openStats() {
         </div>
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="number">${ownedVariants}/${totalVariants}</div>
-                <div class="label">${TRANSLATIONS[lang]?.stats_variants_acquired || "Variants acquired"}</div>
-            </div>
-            <div class="stat-card">
-                <div class="number">${masteredVariants}/${totalVariants}</div>
-                <div class="label">${TRANSLATIONS[lang]?.stats_variants_mastered || "Variants mastered"}</div>
-            </div>
-            <div class="stat-card">
-                <div class="number">${ownedSprites}/${totalSprites}</div>
-                <div class="label">${TRANSLATIONS[lang]?.stats_sprite_acquired || "Sprites acquired"}</div>
-            </div>
-            <div class="stat-card">
-                <div class="number">${overallPercent}%</div>
-                <div class="label">${TRANSLATIONS[lang]?.stats_overall_completion || "Overall completion"}</div>
-            </div>
+				<img class="stat-icon" src="assets/ui/sprite-chest.png" alt="">
+				<div class="number">${ownedVariants}/${totalVariants}</div>
+				<div class="label">${TRANSLATIONS[lang]?.stats_variants_acquired || "Variants acquired"}</div>
+			</div>
+
+			<div class="stat-card">
+				<img class="stat-icon" src="assets/ui/mastered.png" alt="">
+				<div class="number">${masteredVariants}/${totalVariants}</div>
+				<div class="label">${TRANSLATIONS[lang]?.stats_variants_mastered || "Variants mastered"}</div>
+			</div>
+
+			<div class="stat-card">
+				<img class="stat-icon" src="assets/icons/logo.png" alt="">
+				<div class="number">${ownedSprites}/${totalSprites}</div>
+				<div class="label">${TRANSLATIONS[lang]?.stats_sprite_acquired || "Sprites acquired"}</div>
+			</div>
+
+			<div class="stat-card">
+				<img class="stat-icon" src="assets/icons/xp.png" alt="">
+				<div class="number">${overallPercent}%</div>
+				<div class="label">${TRANSLATIONS[lang]?.stats_overall_completion || "Overall completion"}</div>
+			</div>
         </div>
         <div style="margin-top:16px;font-weight:700;">${TRANSLATIONS[lang]?.stats_details_rarity || "Details by rarity"}</div>
                 <div class="rarity-stats">
@@ -27260,6 +27444,16 @@ document.getElementById('btn-winterfest-mobile')
     .addEventListener('click', toggleWinterfestOverlay);
 document.getElementById('btn-history-mobile')
     .addEventListener('click', openHistoryOverlay);
+	
+function updateWinterfestButtonVisibility() {
+    const season = document.getElementById('filter-season')?.value;
+    const btn = document.getElementById('btn-winterfest-mobile');
+
+    if (!btn) return;
+
+    btn.style.display =
+        (season === 'all' || season === '8-1') ? 'block' : 'none';
+}
 
 // Chiusura modale QR
 
@@ -27348,6 +27542,7 @@ if (btnMap) {
 
 document.getElementById('filter-season').addEventListener('change', function(e) {
     const value = e.target.value;
+	updateWinterfestButtonVisibility();
 
 	if (value !== '8-1') {
         setWinterSnow(false);
@@ -36276,48 +36471,180 @@ document.body.appendChild(companionEl);
 let companionX = 20, companionY = 20;
 let companionVx = 1.2, companionVy = 0.8;
 let companionAnimId = null;
+let companionMode = localStorage.getItem('companion_mode') || 'floating';
+
+const companionModeSelect = document.getElementById('companion-mode');
+const companionModeCards = document.querySelectorAll('.companion-mode-card');
+
+let wanderTimer = null;
+let idleTimer = null;
+
 function startCompanionBounce() {
-  if (companionAnimId) cancelAnimationFrame(companionAnimId);
-  updateCompanionBounce();
+    if (companionAnimId) cancelAnimationFrame(companionAnimId);
+    updateCompanionBounce();
 }
 
 function updateCompanionBounce() {
-  if (companionEl.style.display === 'none') {
+    if (companionEl.style.display === 'none') {
+        companionAnimId = null;
+        return;
+    }
+
+    const size = 56;
+    const padding = 10;
+    const maxX = window.innerWidth - size - padding;
+    const maxY = window.innerHeight - size - padding;
+
+    companionX += companionVx;
+    companionY += companionVy;
+
+    if (companionX < padding || companionX > maxX) {
+        companionVx *= -1;
+        companionX = Math.max(padding, Math.min(maxX, companionX));
+    }
+
+    if (companionY < padding || companionY > maxY) {
+        companionVy *= -1;
+        companionY = Math.max(padding, Math.min(maxY, companionY));
+    }
+
+    companionEl.style.left = companionX + 'px';
+    companionEl.style.top = companionY + 'px';
+
+    const angleDeg = Math.atan2(companionVy, companionVx) * (180 / Math.PI);
+    companionEl.style.transform = `rotate(${angleDeg}deg)`;
+
     companionAnimId = requestAnimationFrame(updateCompanionBounce);
-    return;
-  }
+}
 
-  const size = parseInt(getComputedStyle(companionEl).width) || 56;
-  const padding = 10;
-  const maxX = window.innerWidth - size - padding;
-  const maxY = window.innerHeight - size - padding;
+function stopCompanionMovement() {
+    if (companionAnimId) {
+        cancelAnimationFrame(companionAnimId);
+        companionAnimId = null;
+    }
 
-  // Aggiorna posizione
+    clearTimeout(wanderTimer);
+    clearTimeout(idleTimer);
 
-  companionX += companionVx;
-  companionY += companionVy;
+    wanderTimer = null;
+    idleTimer = null;
+}
 
-  // Rimbalza sui bordi
+function setCompanionMode(mode) {
+    companionMode = mode;
+    localStorage.setItem('companion_mode', mode);
 
-  if (companionX < padding) { companionX = padding; companionVx = -companionVx; }
+    stopCompanionMovement();
 
-  if (companionX > maxX) { companionX = maxX; companionVx = -companionVx; }
+    companionEl.classList.remove('mode-floating', 'mode-idle');
+    companionEl.style.transition = 'none';
+    companionEl.style.transform = '';
 
-  if (companionY < padding) { companionY = padding; companionVy = -companionVy; }
+    companionModeCards.forEach(card => {
+        card.classList.toggle('active', card.dataset.mode === mode);
+    });
 
-  if (companionY > maxY) { companionY = maxY; companionVy = -companionVy; }
+    if (companionModeSelect) {
+        companionModeSelect.value = mode;
+    }
 
-  // Applica posizione
+    if (mode === 'floating') {
+        companionEl.classList.add('mode-floating');
+        companionEl.style.left = '';
+        companionEl.style.top = '';
+        companionEl.style.right = '20px';
+        companionEl.style.bottom = '20px';
+    }
 
-  companionEl.style.transition = 'none';
-  companionEl.style.left = companionX + 'px';
-  companionEl.style.top = companionY + 'px';
+    else if (mode === 'idle') {
+        companionEl.classList.add('mode-idle');
+        companionEl.style.left = '';
+        companionEl.style.top = '';
+        companionEl.style.right = '20px';
+        companionEl.style.bottom = '20px';
 
-  // Rotazione in base alla direzione
+        function idleAction() {
+			if (companionEl.style.display === 'none') return;
 
-  const angleDeg = Math.atan2(companionVy, companionVx) * (180 / Math.PI);
-  companionEl.style.transform = `rotate(${angleDeg}deg)`;
-  companionAnimId = requestAnimationFrame(updateCompanionBounce);
+			companionEl.animate([
+				{ transform: 'translateY(0) rotate(0deg) scale(1)' },
+				{ transform: 'translateY(-4px) rotate(-2deg) scale(1.02)' },
+				{ transform: 'translateY(0) rotate(1deg) scale(1)' },
+				{ transform: 'translateY(0) rotate(0deg) scale(1)' }
+			], {
+				duration: 1100,
+				easing: 'ease-in-out'
+			});
+
+			idleTimer = setTimeout(
+				idleAction,
+				6000 + Math.random() * 5000
+			);
+		}
+
+		idleTimer = setTimeout(idleAction, 3500);
+    }
+
+    else if (mode === 'dvd') {
+        companionX = 20;
+        companionY = 20;
+        companionVx = 2.2;
+        companionVy = 1.7;
+        companionEl.style.right = 'auto';
+        companionEl.style.bottom = 'auto';
+        startCompanionBounce();
+    }
+
+    else if (mode === 'wander') {
+        companionEl.style.right = 'auto';
+        companionEl.style.bottom = 'auto';
+
+        companionX = 20;
+        companionY = 20;
+
+        function wanderToNextPosition() {
+            if (companionEl.style.display === 'none') return;
+
+            const size = 56;
+            const padding = 20;
+
+            const targetX = padding + Math.random() *
+                Math.max(0, window.innerWidth - size - padding * 2);
+
+            const targetY = padding + Math.random() *
+                Math.max(0, window.innerHeight - size - padding * 2);
+
+            const distance = Math.hypot(targetX - companionX, targetY - companionY);
+            const duration = Math.max(1200, distance * 7);
+
+            companionEl.style.transition =
+                `left ${duration}ms ease-in-out, top ${duration}ms ease-in-out`;
+
+            companionEl.style.left = targetX + 'px';
+            companionEl.style.top = targetY + 'px';
+
+            companionX = targetX;
+            companionY = targetY;
+
+            wanderTimer = setTimeout(() => {
+                wanderTimer = setTimeout(wanderToNextPosition, 800 + Math.random() * 1800);
+            }, duration);
+        }
+
+        wanderToNextPosition();
+    }
+}
+
+if (companionModeSelect) {
+    companionModeSelect.value = companionMode;
+
+    companionModeCards.forEach(card => {
+        card.addEventListener('click', () => {
+            setCompanionMode(card.dataset.mode);
+        });
+    });
+
+    setCompanionMode(companionMode);
 }
 
 // Gestione toggle (come sopra)
@@ -36327,7 +36654,7 @@ if (companionToggle) {
   companionToggle.checked = companionOn;
   companionEl.style.display = companionOn ? 'block' : 'none';
   if (companionOn) {
-    setTimeout(startCompanionBounce, 100);
+    setTimeout(() => setCompanionMode(companionMode), 100);
   }
 
   companionToggle.addEventListener('change', function() {
@@ -36335,10 +36662,13 @@ if (companionToggle) {
     companionEl.style.display = checked ? 'block' : 'none';
     localStorage.setItem('companion_enabled', checked ? 'true' : 'false');
     if (checked) {
-      startCompanionBounce();
-    } else {
-      if (companionAnimId) cancelAnimationFrame(companionAnimId);
-    }
+		setCompanionMode(companionMode);
+	} else {
+		if (companionAnimId) {
+			cancelAnimationFrame(companionAnimId);
+			companionAnimId = null;
+		}
+	}
   });
 }
 
