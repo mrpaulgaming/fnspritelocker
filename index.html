@@ -36054,22 +36054,24 @@ function renderTreasureChecklist() {
                     ${dropRateHTML}
                 `;
 
-                // Solo le settimane LIVE sono cliccabili
-                if (isLive) {
-                    card.addEventListener('click', () => {
-                        let current = [];
-                        try { current = JSON.parse(localStorage.getItem('treasure_checked_items')) || []; }
-                        catch (e) {}
+                // Settimane LIVE ed ENDED: ricompense sempre modificabili
+				if (!isUpcoming) {
+					card.addEventListener('click', () => {
+						let current = [];
+						try {
+							current = JSON.parse(localStorage.getItem('treasure_checked_items')) || [];
+						} catch (e) {}
 
-                        if (current.includes(item.id)) {
-                            current = current.filter(id => id !== item.id);
-                        } else {
-                            current.push(item.id);
-                        }
-                        localStorage.setItem('treasure_checked_items', JSON.stringify(current));
-                        renderTreasureChecklist();
-                    });
-                } else if (isEnded) {
+						if (current.includes(item.id)) {
+							current = current.filter(id => id !== item.id);
+						} else {
+							current.push(item.id);
+						}
+
+						localStorage.setItem('treasure_checked_items', JSON.stringify(current));
+						renderTreasureChecklist();
+					});
+				} else if (isEnded) {
                     card.addEventListener('click', () => {
                         if (typeof showToast === 'function') {
                             showToast(t('treasure_week_ended_toast', 'This week has ended. You can no longer modify your progress.'));
