@@ -1305,33 +1305,34 @@ body.retro-mode #global-progress-percent {
     border: 1px solid rgba(59, 130, 246, 0.4);
 }
 
-/* FROZEN - Ice Crystal */
+/* FROZEN - Deep Ice Crystal */
 
 .variant-btn.frozen .dot,
 .fan-dot.dot-frozen {
     background: linear-gradient(
         135deg,
-        #DDFBFF 0%,
-        #8ED8F5 45%,
-        #FFFFFF 100%
+        #24485F 0%,
+        #397F9D 40%,
+        #83B9CD 75%,
+        #C5E0E9 100%
     );
-    box-shadow: 0 0 8px rgba(142, 216, 245, 0.65);
+    box-shadow: 0 0 8px rgba(57, 127, 157, 0.65);
 }
 
 .variant-btn.frozen:hover {
     box-shadow:
-        0 0 12px rgba(142, 216, 245, 0.55),
-        0 0 22px rgba(221, 251, 255, 0.3);
+        0 0 12px rgba(57, 127, 157, 0.65),
+        0 0 22px rgba(131, 185, 205, 0.35);
 }
 
 .badge-variant-frozen {
     background: linear-gradient(
         120deg,
-        rgba(221, 251, 255, 0.15),
-        rgba(142, 216, 245, 0.2)
+        rgba(36, 72, 95, 0.25),
+        rgba(57, 127, 157, 0.25)
     );
-    color: #DDFBFF;
-    border: 1px solid rgba(142, 216, 245, 0.55);
+    color: #C5E0E9;
+    border: 1px solid rgba(131, 185, 205, 0.65);
 }
 
 .fan-dot.dot-fortune {
@@ -18960,7 +18961,7 @@ const VARIANT_GRADIENTS = {
   cursed:  'linear-gradient(135deg, #7CB342 0%, #6B8E23 18%, #8B7355 35%, #6B6B6B 55%, #5D4037 75%, #3A3A3A 90%, #2E2E2E 100%)',
   infinite: 'linear-gradient(135deg, #25DCEB, #168FEA, #7656E8, #EC72D0)',
   out: 'linear-gradient(135deg, #17132F 0%, #5141A5 35%, #A78BFA 65%, #F4C56A 100%)',
-  frozen: 'linear-gradient(135deg, #DDFBFF, #8ED8F5, #FFFFFF)',
+  frozen: 'linear-gradient(135deg, #24485F, #397F9D, #83B9CD, #C5E0E9)',
 };
 
 const RARITY_COST = {
@@ -37071,7 +37072,7 @@ function getVariantColor(variant) {
 		infinite: '#25DCEB',
 		unvaulted: '#60A5FA',
 		out: '#A78BFA',
-		frozen: '#8ED8F5',
+		frozen: '#397F9D',
     };
     return map[variant] || '#e6f0f6';
 }
