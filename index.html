@@ -17011,7 +17011,19 @@ const SPRITES = [
 
 // --- ACQUA ---
 
-{ id:"water", name:"Water", season: "7-3", alsoInSeasons: ["8-1"], passive:"Replenishes Shield for its user and their squadmates while in water.", variants:["basic","gold","gummy","galaxy","holofoil","gem","quack"], unreleasedVariants:[], rarity:"rare", unreleased:false,
+{ id:"water", name:"Water", season: "7-3", alsoInSeasons: ["8-1"], 
+  seasonPrices: {
+    "8-1": {
+        basic: 1500,
+        gold: 1800,
+        gummy: 1800,
+        galaxy: 1800,
+        holofoil: 1800,
+        gem: 1800,
+        quack: 1800
+	}
+  },
+  passive:"Replenishes Shield for its user and their squadmates while in water.", variants:["basic","gold","gummy","galaxy","holofoil","gem","quack"], unreleasedVariants:[], rarity:"rare", unreleased:false,
   spawn:{ basic:"0%", gold:"0.75%", gummy:"0.62%", galaxy:"0.5%", holofoil:"0.25%", gem:"0%", quack:"0.01%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest", gem:"chest", quack:"chest" },
   levelUp: "📦 Chests | 💀 Eliminations"
@@ -17043,7 +17055,17 @@ const SPRITES = [
 
 // --- FANTASMA ---
 
-{ id:"ghost", name:"Ghost", season: "7-3", alsoInSeasons: ["8-1"], passive:"Grants Cloak for a short duration upon reloading.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"epic", unreleased:false,
+{ id:"ghost", name:"Ghost", season: "7-3", alsoInSeasons: ["8-1"], 
+  seasonPrices: {
+    "8-1": {
+        basic: 1800,
+        gold: 2100,
+        gummy: 2100,
+        galaxy: 2100,
+        holofoil: 2100
+		}
+	},
+  passive:"Grants Cloak for a short duration upon reloading.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"epic", unreleased:false,
   spawn:{ basic:"9%", gold:"0.4%", gummy:"0.3%", galaxy:"0.16%", holofoil:"0.06%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest" },
   levelUp: "📦 Chests | 💀 Eliminations"
@@ -17086,7 +17108,19 @@ const SPRITES = [
 { id:"zeropoint", name:"Zero Point", season: "7-3", alsoInSeasons: ["8-1"], passive:"Spawns a Shield Bubble Jr. around the player when they use a healing item.", variants:["basic","gold","gummy","galaxy","holofoil", "cube","gem","quack"], unreleasedVariants:[], rarity:"mythic", unreleased:false,
   spawn:{ basic:"0.00093%", gold:"0.000041%", gummy:"0.000031%", galaxy:"0.000016%", holofoil:"0.000008%", cube:"0.000001%", gem:"0%", quack:"0.000001%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest", cube:"chest", gem:"chest", quack:"chest" },
-  levelUp: "📦 Chests | 💀 Eliminations"
+  levelUp: "📦 Chests | 💀 Eliminations",
+  seasonPrices: {
+    "8-1": {
+        basic: 2000,
+        gold: 2400,
+        gummy: 2400,
+        galaxy: 2400,
+        holofoil: 2400,
+        cube: 2400,
+        gem: 2400,
+        quack: 2400
+		}
+	},
 },
 
 // --- ARACHIDE BRUCIATA ---
@@ -17118,7 +17152,16 @@ const SPRITES = [
 { id:"aura", name:"Aura", season: "7-3", alsoInSeasons: ["8-1"], passive:"Gain a Shock Rock charge when you deal enough damage to enemies.", variants:["basic","gold","gummy","galaxy","gem"], unreleasedVariants:[], rarity:"epic", unreleased:false,
   spawn:{ basic:"6.98%", gold:"0.31%", gummy:"0.23%", galaxy:"0.12%", gem:"0%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", gem:"chest" },
-  levelUp: "📦 Chests | 💀 Eliminations"
+  levelUp: "📦 Chests | 💀 Eliminations",
+  seasonPrices: {
+    "8-1": {
+        basic: 1800,
+        gold: 2100,
+        gummy: 2100,
+        galaxy: 2100,
+        gem: 2100
+		}
+	},
 },
 
 // --- BOSS ---
@@ -17142,7 +17185,16 @@ const SPRITES = [
 { id:"air", name:"Air", season: "7-3", alsoInSeasons: ["8-1"], passive:"Increases sprinting speed and jump height.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"rare", unreleased:false,
   spawn:{ basic:"0%", gold:"0.75%", gummy:"0.62%", galaxy:"0.5%", holofoil:"0.25%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest" },
-  levelUp: "📦 Chests | 💀 Eliminations"
+  levelUp: "📦 Chests | 💀 Eliminations",
+  seasonPrices: {
+    "8-1": {
+        basic: 1500,
+        gold: 1800,
+        gummy: 1800,
+        galaxy: 1800,
+        holofoil: 1800
+    }
+},
 },
 
 // --- SETTE ---
@@ -17150,7 +17202,16 @@ const SPRITES = [
 { id:"seven", name:"Seven", season: "7-3", alsoInSeasons: ["8-1"], passive:"Reveal enemy foot trails to all nearby squadmates around the island.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"legendary", unreleased:false,
   spawn:{ basic:"6.98%", gold:"0.31%", gummy:"0.23%", galaxy:"0.12%", holofoil:"0.05%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest" },
-  levelUp: "📦 Chests | 💀 Eliminations"
+  levelUp: "📦 Chests | 💀 Eliminations",
+  seasonPrices: {
+    "8-1": {
+        basic: 2100,
+        gold: 2400,
+        gummy: 2400,
+        galaxy: 2400,
+        holofoil: 2400
+    }
+},
 },
 
 // --- BATMAN ---
@@ -17187,10 +17248,19 @@ const SPRITES = [
 
 // --- PEELY ---
 
-{ id:"peely", name:"Peely", season: "7-3", alsoInSeasons: ["8-1"], passive:"Emits a ping for players with rare Sprites nearby but marks you on the map.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"legendary", unreleased:false,
+{ id:"peely", name:"Peeky Peely", season: "7-3", alsoInSeasons: ["8-1"], passive:"Emits a ping for players with rare Sprites nearby but marks you on the map.", variants:["basic","gold","gummy","galaxy","holofoil"], unreleasedVariants:[], rarity:"legendary", unreleased:false,
   spawn:{ basic:"6.98%", gold:"0.31%", gummy:"0.23%", galaxy:"0.12%", holofoil:"0.05%" },
   obtain: { basic:"chest", gold:"chest", gummy:"chest", galaxy:"chest", holofoil:"chest" },
-  levelUp: "📦 Chests | 💀 Eliminations"
+  levelUp: "📦 Chests | 💀 Eliminations",
+  seasonPrices: {
+    "8-1": {
+        basic: 2100,
+        gold: 2400,
+        gummy: 2400,
+        galaxy: 2400,
+        holofoil: 2400
+    }
+},
 },
 
 // --- IRONMOUSE ---
@@ -17720,8 +17790,8 @@ const SPRITES = [
     unreleasedVariants: ["frozen"],
     rarity: "mythic",
     unreleased: false,
-    prices: { basic: 2000, infinite: 2400 },
-    spawn: { basic: "0.0001%", infinite: "0.0001%", frozen: "0%" },
+    prices: { basic: 2100, infinite: 2400 },
+    spawn: { basic: "0.00001%", infinite: "0%", frozen: "0%" },
 	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17753,7 +17823,7 @@ const SPRITES = [
     rarity: "legendary",
     unreleased: false,
     prices: { basic: 1750, infinite: 2100 },
-    spawn: { basic: "5%", infinite: "5%", frozen: "0%" },
+    spawn: { basic: "3.33%", infinite: "0%", frozen: "0%" },
 	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17769,7 +17839,7 @@ const SPRITES = [
     rarity: "legendary",
     unreleased: false,
     prices: { basic: 1750, infinite: 2100 },
-    spawn: { basic: "18.33%", infinite: "18.33%", frozen: "0%" },
+    spawn: { basic: "3.33%", infinite: "0%", frozen: "0%" },
 	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17785,7 +17855,7 @@ const SPRITES = [
     rarity: "epic",
     unreleased: false,
     prices: { basic: 1500, infinite: 1800 },
-    spawn: { basic: "18.33%", infinite: "18.33%" },
+    spawn: { basic: "13.5%", infinite: "0%" },
     obtain: { basic: "chest", infinite: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17801,7 +17871,7 @@ const SPRITES = [
     rarity: "epic",
     unreleased: false,
     prices: { basic: 1500, infinite: 1800 },
-    spawn: { basic: "18.33%", infinite: "18.33%", frozen: "0%" },
+    spawn: { basic: "13.5%", infinite: "0%", frozen: "0%" },
 	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17817,7 +17887,7 @@ const SPRITES = [
     rarity: "epic",
     unreleased: false,
     prices: { basic: 1500, infinite: 1800 },
-    spawn: { basic: "18.33%", infinite: "18.33%", frozen: "0%" },
+    spawn: { basic: "13.5%", infinite: "0%", frozen: "0%" },
 	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17833,7 +17903,7 @@ const SPRITES = [
     rarity: "rare",
     unreleased: false,
     prices: { basic: 1250, infinite: 1500 },
-    spawn: { basic: "11.67%", infinite: "11.67%", frozen: "0%" },
+    spawn: { basic: "8.75%", infinite: "0%", frozen: "0%" },
 	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17849,7 +17919,7 @@ const SPRITES = [
     rarity: "rare",
     unreleased: false,
     prices: { basic: 1250, infinite: 1500 },
-    spawn: { basic: "11.67%", infinite: "11.67%", frozen: "0%" },
+    spawn: { basic: "8.75%", infinite: "0%", frozen: "0%" },
 	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17865,7 +17935,7 @@ const SPRITES = [
     rarity: "rare",
     unreleased: false,
     prices: { basic: 1250, infinite: 1500 },
-    spawn: { basic: "11.67%", infinite: "11.67%", frozen: "0%" },
+    spawn: { basic: "8.75%", infinite: "0%", frozen: "0%" },
 	obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17880,8 +17950,8 @@ const SPRITES = [
     unreleasedVariants: ["frozen"],
     rarity: "rare",
     unreleased: false,
-    prices: { basic: 1250, infinite: 625 },
-    spawn: { basic: "8.75%", infinite: "8.75%", frozen: "8.75%" },
+    prices: { basic: 1250, infinite: 1500 },
+    spawn: { basic: "8.75%", infinite: "0%", frozen: "0%" },
     obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17896,8 +17966,8 @@ const SPRITES = [
     unreleasedVariants: ["frozen"],
     rarity: "epic",
     unreleased: false,
-    prices: { basic: 1500, infinite: 750 },
-    spawn: { basic: "13.5%", infinite: "13.5%", frozen: "13.5%" },
+    prices: { basic: 1500, infinite: 1800 },
+    spawn: { basic: "13.5%",  infinite: "0%", frozen: "0%" },
     obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17912,8 +17982,8 @@ const SPRITES = [
     unreleasedVariants: ["frozen"],
     rarity: "legendary",
     unreleased: false,
-    prices: { basic: 1750, infinite: 875 },
-    spawn: { basic: "3.33%", infinite: "3.33%", frozen: "3.33%" },
+    prices: { basic: 1750, infinite: 2100 },
+    spawn: { basic: "3.33%", infinite: "0%", frozen: "0%" },
     obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -17923,13 +17993,13 @@ const SPRITES = [
     id: "glitch",
     name: "Glitch",
     season: "8-1",
-    passive: "Upgrades a random item in the player's inventory with each Level Up!",
+    passive: "Upgrades a random item in the player's inventory with each Level Up! It automatically resets to Level 1 and auto-extracts upon reaching its maximum level.",
     variants: ["basic", "infinite", "frozen"],
     unreleasedVariants: ["frozen"],
     rarity: "mythic",
     unreleased: false,
-    prices: { basic: 2000, infinite: 1000 },
-    spawn: { basic: "1%", infinite: "1%", frozen: "1%" },
+    prices: { basic: 2000, infinite: 2400 },
+    spawn: { basic: "1%", infinite: "0%", frozen: "0%" },
     obtain: { basic: "chest", infinite: "chest", frozen: "chest" },
     levelUp: "📦 Chests | 💀 Eliminations"
 },
@@ -18542,7 +18612,7 @@ const PASSIVE_TRANSLATIONS = {
 		"When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!": "Quando scatti, ottieni l'effetto Piccante per alcuni secondi. Il tempo di ricarica diminuisce a ogni aumento di livello!",
 		"You get revived and revive your allies faster. Revive speed increases with each Level Up!": "Vieni rianimato e rianimi i tuoi alleati più velocemente. La velocità di rianimazione aumenta a ogni aumento di livello!",
 		"Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!": "Potenzia le tue scivolate con il ghiaccio, permettendoti di scivolare più velocemente. La velocità aumenta a ogni aumento di livello!",
-		"Upgrades a random item in the player's inventory with each Level Up!": "Migliora un oggetto casuale nell'inventario del giocatore a ogni aumento di livello!",
+		"Upgrades a random item in the player's inventory with each Level Up! It automatically resets to Level 1 and auto-extracts upon reaching its maximum level.": "Migliora un oggetto casuale nell'inventario del giocatore a ogni aumento di livello! Al raggiungimento del livello massimo, si resetta automaticamente al Livello 1 e si auto-estrae.",
     },
 
     en: {
@@ -18621,7 +18691,7 @@ const PASSIVE_TRANSLATIONS = {
 		"When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!": "When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!",
 		"You get revived and revive your allies faster. Revive speed increases with each Level Up!": "You get revived and revive your allies faster. Revive speed increases with each Level Up!",
 		"Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!": "Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!",
-		"Upgrades a random item in the player's inventory with each Level Up!": "Upgrades a random item in the player's inventory with each Level Up!",
+		"Upgrades a random item in the player's inventory with each Level Up! It automatically resets to Level 1 and auto-extracts upon reaching its maximum level.": "Upgrades a random item in the player's inventory with each Level Up! It automatically resets to Level 1 and auto-extracts upon reaching its maximum level.",
     },
 
     es: {
@@ -18727,7 +18797,7 @@ const PASSIVE_TRANSLATIONS = {
 		"When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!": "Al correr, obtienes el efecto Picante durante unos segundos. ¡El tiempo de recarga disminuye con cada subida de nivel!",
 		"You get revived and revive your allies faster. Revive speed increases with each Level Up!": "Te reaniman y reanimas a tus aliados más rápido. ¡La velocidad de reanimación aumenta con cada subida de nivel!",
 		"Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!": "Potencia tus deslizamientos con hielo para deslizarte más rápido. ¡La velocidad aumenta con cada subida de nivel!",
-		"Upgrades a random item in the player's inventory with each Level Up!": "Mejora un objeto aleatorio del inventario del jugador con cada subida de nivel!",
+		"Upgrades a random item in the player's inventory with each Level Up! It automatically resets to Level 1 and auto-extracts upon reaching its maximum level.": "Mejora un objeto aleatorio del inventario del jugador con cada subida de nivel. Al alcanzar el nivel máximo, se reinicia automáticamente al Nivel 1 y se autoextrae.",
     },
 
     fr: {
@@ -18833,7 +18903,7 @@ const PASSIVE_TRANSLATIONS = {
 		"When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!": "Lorsque vous sprintez, vous obtenez l'effet Épicé pendant quelques secondes. Le temps de recharge diminue à chaque niveau !",
 		"You get revived and revive your allies faster. Revive speed increases with each Level Up!": "Vous êtes réanimé et vous réanimez vos alliés plus rapidement. La vitesse de réanimation augmente à chaque niveau !",
 		"Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!": "Améliore vos glissades grâce à la glace, vous permettant de glisser plus vite. La vitesse augmente à chaque niveau !",
-		"Upgrades a random item in the player's inventory with each Level Up!": "Améliore un objet aléatoire dans l'inventaire du joueur à chaque niveau !",
+		"Upgrades a random item in the player's inventory with each Level Up! It automatically resets to Level 1 and auto-extracts upon reaching its maximum level.": "Améliore un objet aléatoire dans l'inventaire du joueur à chaque niveau ! Il se réinitialise automatiquement au Niveau 1 et s'auto‑extrait lorsqu'il atteint le niveau maximum.",
     }
 };
 
@@ -18861,7 +18931,7 @@ const SPRITE_NAME_TRANSLATIONS = {
         "Pollo": "Pollo",
         "Vini Jr.": "Vini Jr.",
         "Llama": "Lama",
-        "Peely": "Peely",
+        "Peeky Peely": "Peeky Peely",
         "Ironmouse": "Ironmouse",
         "John Wick": "John Wick",
         "X-Ray": "Raggi X",
@@ -18901,6 +18971,20 @@ const SPRITE_NAME_TRANSLATIONS = {
 		"Transponder Snail": "Lumacofono",
 		"Plundarrgh": "Saccheggiarr",
 		"Squiplash": "Tentacolpo",
+        "Nox": "Nox",
+        "Specks": "Macchioline",
+		"Stitchup": "Rammendo",
+		"Fixem": "Riparali",
+		"Burdie": "Burdie",
+		"Maddival": "Maddival",
+		"Durrry": "Durrry",
+		"Cammo": "Mimetico",
+		"Dirk": "Dirk",
+		"Fin": "Fin",
+		"Pepp": "Pepp",
+		"Chiri": "Chiri",
+		"Snowbud": "Germoglio di Neve",
+		"Glitch": "Glitch",
     },
 
     en: {
@@ -18926,7 +19010,7 @@ const SPRITE_NAME_TRANSLATIONS = {
         "Pollo": "Pollo",
         "Vini Jr.": "Vini Jr.",
         "Llama": "Llama",
-        "Peely": "Peely",
+        "Peeky Peely": "Peeky Peely",
         "Ironmouse": "Ironmouse",
         "John Wick": "John Wick",
         "X-Ray": "X-Ray",
@@ -18951,6 +19035,20 @@ const SPRITE_NAME_TRANSLATIONS = {
 		"The Deer": "The Deer",
 		"Vampire": "Vampire",
 		"Obsession": "One Wish Willow",
+        "Nox": "Nox",
+        "Specks": "Specks",
+        "Stitchup": "Stitchup",
+        "Fixem": "Fixem",
+        "Burdie": "Burdie",
+        "Maddival": "Maddival",
+        "Durrry": "Durrry",
+        "Cammo": "Cammo",
+        "Dirk": "Dirk",
+        "Fin": "Fin",
+        "Pepp": "Pepp",
+        "Chiri": "Chiri",
+        "Snowbud": "Snowbud",
+        "Glitch": "Glitch",
     },
 
     es: {
@@ -18976,7 +19074,7 @@ const SPRITE_NAME_TRANSLATIONS = {
         "Pollo": "Pollo",
         "Vini Jr.": "Vini Jr.",
         "Llama": "Llama",
-        "Peely": "Peely",
+        "Peeky Peely": "Peeky Peely",
         "Ironmouse": "Ironmouse",
         "John Wick": "John Wick",
         "X-Ray": "Rayos X",
@@ -19015,6 +19113,21 @@ const SPRITE_NAME_TRANSLATIONS = {
 		"Lil' Squibbly": "Pequeño Squibbly",
 		"Lil' Flacko": "Pequeño Flacko",
 		"Transponder Snail": "Caracol Transmisor",
+        "Nox": "Nox",
+        "Peeky Peely": "Peeky Peely",
+		"Specks": "Motas",
+		"Stitchup": "Remiendo",
+		"Fixem": "Repáralos",
+		"Burdie": "Burdie",
+		"Maddival": "Maddival",
+		"Durrry": "Durrry",
+		"Cammo": "Camuflaje",
+		"Dirk": "Dirk",
+		"Fin": "Fin",
+		"Pepp": "Pepp",
+		"Chiri": "Chiri",
+		"Snowbud": "Brote de Nieve",
+		"Glitch": "Glitch",
     },
 
     fr: {
@@ -19040,7 +19153,7 @@ const SPRITE_NAME_TRANSLATIONS = {
         "Pollo": "Pollo",
         "Vini Jr.": "Vini Jr.",
         "Llama": "Lama",
-        "Peely": "Peely",
+        "Peeky Peely": "Peeky Peely",
         "Ironmouse": "Ironmouse",
         "John Wick": "John Wick",
         "X-Ray": "Rayons X",
@@ -19273,21 +19386,32 @@ const SEASON4_CODES = [
 	{ code: "POWEROUT", spriteId: null, variant: null, reward: "FNAF Jumpscare.", i18nKey: "reward_jumpscare" },
     { code: "S7H-50P-R03", spriteId: null, variant: null, reward: "Geno Lobby Easter Egg", bp: true, i18nKey: "reward_geno_easter_egg", note: "Complete all Geno Part 2 story quests first", noteKey: "note_geno_pt2" },
 ];
+
 function getVariantPrice(sp, variant) {
 
     // Gli sprite Legacy (Chapter 6) non hanno costo di evocazione
-
     if (sp.legacy) return 0;
 
-    // 1. Se lo sprite ha prezzi personalizzati e la variante è definita, li uso
+    // Prezzi specifici per la stagione in cui lo sprite ritorna
+    const activeSeason = document.getElementById('filter-season')?.value || 'all';
 
+    if (
+        activeSeason !== 'all' &&
+        activeSeason !== sp.season &&
+        sp.alsoInSeasons?.includes(activeSeason) &&
+        sp.seasonPrices?.[activeSeason]?.[variant] !== undefined
+    ) {
+        return sp.seasonPrices[activeSeason][variant];
+    }
+
+    // Prezzi personalizzati normali dello sprite
     if (sp.prices && sp.prices[variant] !== undefined) {
         return sp.prices[variant];
     }
 
-    // 2. Altrimenti usa la tabella generale RARITY_COST
-
+    // Tabella generale RARITY_COST
     const seasonCosts = RARITY_COST[sp.season] || RARITY_COST[3];
+
     if (variant === 'basic') {
         return seasonCosts[sp.rarity]?.base || 0;
     } else {
