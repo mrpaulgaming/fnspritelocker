@@ -2986,6 +2986,31 @@ body.retro-mode #global-progress-percent {
   display: block;
 }
 
+/* Colori semantici delle statistiche */
+.stat-card.acquired .number {
+    background: linear-gradient(90deg, #4FC3FF, #80D8FF);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.stat-card.mastered .number {
+    background: linear-gradient(90deg, #FFD34D, #FFE89A);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.stat-card.sprites .number {
+    background: linear-gradient(90deg, #65E6A5, #9AF0C3);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.stat-card.completion .number {
+    background: linear-gradient(90deg, #A855F7, #D0A0FF);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
 .stat-card .label {
   font-size: 11px;
   color: var(--muted);
@@ -3010,10 +3035,14 @@ body.retro-mode #global-progress-percent {
 }
 
 .rarity-stat-row .rarity-label {
-  width: 80px;
+  width: 125px;
+  min-width: 125px;
   font-size: 13px;
   font-weight: 700;
   flex-shrink: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
 }
 
 .rarity-stat-row .rarity-bar {
@@ -5688,6 +5717,48 @@ body.retro-mode .toast {
     padding-right: 36px;
 }
 
+/* SETTINGS - VOLUME SLIDER */
+
+#volume-slider {
+    --volume-progress: 10%;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+    background: linear-gradient(
+        to right,
+        #4FC3FF 0%,
+        #4FC3FF var(--volume-progress),
+        rgba(255,255,255,.12) var(--volume-progress),
+        rgba(255,255,255,.12) 100%
+    );
+}
+
+#volume-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #4FC3FF;
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px rgba(79,195,255,.55);
+    cursor: grab;
+}
+
+#volume-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #4FC3FF;
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px rgba(79,195,255,.55);
+    cursor: grab;
+}
+
 #companion-select:hover {
     border-color: var(--primary);
     box-shadow: 0 0 20px rgba(47, 182, 255, 0.15);
@@ -6284,6 +6355,9 @@ body.retro-mode .toast {
   background: rgba(16, 185, 129, 0.06);
   box-shadow: 0 0 15px rgba(16, 185, 129, 0.05);
   transition: all 0.3s ease;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  min-height: 36px;
 }
 
 #btn-achievements.btn-adaptive.ghost:hover {
@@ -6291,7 +6365,7 @@ body.retro-mode .toast {
   background: rgba(16, 185, 129, 0.15);
   color: #ffffff !important;
   box-shadow: 0 0 30px rgba(16, 185, 129, 0.4), inset 0 0 20px rgba(16, 185, 129, 0.1);
-  transform: translateY(-3px) scale(1.05);
+  transform: translateY(-2px) scale(1.05);
 }
 
 .achievement-card {
@@ -7039,6 +7113,38 @@ body.retro-mode #level-ticks {
     font-weight: 600;
     cursor: pointer;
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-variant-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.profile-variant-picker select {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-variant-thumb {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 9px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.profile-variant-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
 }
 
 #profile-avatar-variant:hover {
@@ -7990,21 +8096,6 @@ body.retro-mode .sprite-item .sidebar-crown {
 #import-diff-modal .modal::-webkit-scrollbar {
     width: 6px;
     height: 0px !important;
-}
-
-/* Fade in fondo al modal per suggerire contenuto sotto */
-
-#import-diff-modal .modal::after {
-    content: '';
-    position: sticky;
-    bottom: 0;
-    display: block;
-    height: 40px;
-    background: linear-gradient(to top,
-        rgba(15, 23, 42, 0.95),
-        transparent);
-    pointer-events: none;
-    margin-top: -40px;
 }
 
 #import-diff-modal .modal::-webkit-scrollbar-track {
@@ -11565,6 +11656,108 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
     border-radius: 5px;
 }
 
+/* Icona composita - All rarities */
+.filter-all-rarities-icon {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 0;
+    align-items: center;
+    justify-items: center;
+}
+
+.filter-all-rarities-icon img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+/* Prima riga: 2 icone centrate */
+.filter-all-rarities-icon img:nth-child(1) {
+    grid-column: 2 / 4;
+}
+
+.filter-all-rarities-icon img:nth-child(2) {
+    grid-column: 4 / 6;
+}
+
+/* Seconda riga: 3 icone */
+.filter-all-rarities-icon img:nth-child(3) {
+    grid-column: 1 / 3;
+}
+
+.filter-all-rarities-icon img:nth-child(4) {
+    grid-column: 3 / 5;
+}
+
+.filter-all-rarities-icon img:nth-child(5) {
+    grid-column: 5 / 7;
+}
+
+/* Piccolo distacco tra icona composita e testo */
+.filter-custom-trigger:has(.filter-all-rarities-icon) .filter-current-label,
+.filter-custom-trigger:has(.filter-all-seasons-icon) .filter-current-label,
+.filter-custom-trigger:has(.filter-all-variants-icon) .filter-current-label {
+    margin-left: 3px;
+}
+
+.filter-all-seasons-icon {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 0;
+    align-items: center;
+    justify-items: center;
+}
+
+.filter-all-seasons-icon img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+.filter-all-variants-icon {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1px;
+    align-items: center;
+    justify-items: center;
+}
+
+/* Isola i dot dalle regole dei normali pulsanti variante */
+.filter-all-variants-icon .variant-btn {
+    all: unset;
+    width: 6px;
+    height: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-all-variants-icon .variant-btn .dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    min-width: 6px;
+    border-radius: 2px;
+    margin: 0;
+}
+
+.filter-all-label,
+.filter-all-seasons-label,
+.filter-all-rarities-label {
+    margin-left: 3px;
+}
 
 /* ===== FIX FILTRI DIETRO SIDEBAR MOBILE ===== */
 
@@ -11825,10 +12018,29 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
 }
 
 .winterfest-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2vw, 20px);
     color: #eaf8ff;
     font-size: clamp(26px, 4vw, 42px);
     font-weight: 900;
     letter-spacing: .16em;
+}
+
+.winterfest-gift {
+    display: inline-block;
+    font-size: .75em;
+    letter-spacing: 0;
+    filter: drop-shadow(0 0 8px rgba(125, 210, 255, .35));
+}
+
+.winterfest-gift-left {
+    transform: rotate(-18deg);
+}
+
+.winterfest-gift-right {
+    transform: rotate(18deg);
 }
 
 .winterfest-subheading {
@@ -12279,6 +12491,168 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
         touch-action: pan-y;
         box-sizing: border-box;
     }
+}
+
+/* CUSTOM SPRITE COMPANION PICKER */
+
+.companion-picker {
+    position: relative;
+    width: 100%;
+}
+
+.companion-picker-trigger {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 8px 12px;
+    color: #e6f0f6;
+    background: rgba(255,255,255,.06);
+    border: 1.5px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: .2s ease;
+}
+
+.companion-picker-trigger:hover,
+.companion-picker.open .companion-picker-trigger {
+    border-color: var(--primary);
+    box-shadow: 0 0 18px rgba(47,182,255,.13);
+}
+
+.companion-picker-trigger img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex: 0 0 34px;
+}
+
+.companion-picker-trigger span:nth-child(2) {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.companion-picker-list {
+    display: none;
+    position: absolute;
+    z-index: 10050;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 5px;
+    background: #171d28;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.4);
+}
+
+.companion-picker.open .companion-picker-list {
+    display: block;
+}
+
+.companion-picker-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 9px;
+    color: #e6f0f6;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+    transition: background .15s ease;
+}
+
+.companion-picker-option:hover {
+    background: rgba(79,195,255,.12);
+}
+
+.companion-picker-option.active {
+    background: rgba(79,195,255,.16);
+    color: #80d8ff;
+}
+
+.companion-picker-option img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    flex: 0 0 32px;
+}
+
+.companion-picker-option span {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* OVERRIDE LIST SEARCH */
+
+/* OVERRIDE LIST SEARCH */
+.override-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    margin-bottom: 14px;
+    padding: 0 14px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(168,85,247,0.22);
+    transition: border-color .2s, background .2s;
+}
+
+.override-search-wrapper:focus-within {
+    border-color: #A855F7;
+    background: rgba(168,85,247,0.07);
+}
+
+.override-search-icon {
+    color: #A855F7;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+#override-list-search {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+}
+
+#override-list-search::placeholder {
+    color: var(--muted);
+}
+
+#override-search-clear {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 15px;
+    padding: 5px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, color .2s;
+}
+
+#override-search-clear.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#override-search-clear:hover {
+    color: #fff;
 }
 
 </style>
@@ -13926,11 +14300,15 @@ body.retro-mode select option {
 
         <!-- VOLUME -->
 
-        <div style="margin-bottom:16px;">
-            <label style="display:block; font-weight:700; margin-bottom:4px;" data-i18n="volume_label">🔊 Volume</label>
-            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.1" style="width:100%;">
-            <span id="volume-label" style="font-size:13px; color:var(--muted);">10%</span>
-        </div>
+        <div style="margin-bottom:20px;">
+			<label style="display:block; font-weight:700; margin-bottom:12px;" data-i18n="volume_label">🔊 Volume</label>
+
+			<div style="display:flex; align-items:center; gap:14px;">
+				<input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.1">
+
+				<span id="volume-label" style="font-size:13px; font-weight:800; color:#4FC3FF; min-width:38px; text-align:right;">10%</span>
+			</div>
+		</div>
 
        <!-- SPRITE COMPANION SELECTOR -->
 
@@ -13939,11 +14317,17 @@ body.retro-mode select option {
 			  <img src="assets/icons/logo.png" style="height:20px; vertical-align:middle; margin-right:4px;">
 			  <span data-i18n="companion_label">Sprite Companion</span>
 			</label>
-			<select id="companion-select" style="width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:white; padding:8px; border-radius:8px;">
+			<div class="companion-picker" id="companion-picker">
+				<button type="button" class="companion-picker-trigger" id="companion-picker-trigger"
+						aria-expanded="false">
+					<img id="companion-picker-image" src="" alt="">
+					<span id="companion-picker-name">Water Sprite</span>
+				</button>
 
-				<!-- Verrà popolato dinamicamente -->
+				<div class="companion-picker-list" id="companion-picker-list"></div>
 
-			</select>
+				<select id="companion-select" hidden></select>
+			</div>
 			<div style="font-size:12px; color:var(--muted); margin-top:4px;" data-i18n="companion_desc">Choose your favorite sprite companion</div>
 	    </div>
 
@@ -14018,11 +14402,23 @@ body.retro-mode select option {
             <button id="override-list-close" class="btn-adaptive ghost" style="flex-shrink:0;">✕</button>
         </div>
 
-        <!-- Lista scrollabile -->
+		<!-- Override search -->
+		<div class="override-search-wrapper">
+			<span class="override-search-icon">⌕</span>
+			<input
+				type="search"
+				id="override-list-search"
+				placeholder="Search overrides..."
+				autocomplete="off"
+			>
+			<button type="button" id="override-search-clear" title="Clear search">✕</button>
+		</div>
+		
+		 <!-- Lista scrollabile -->
 
         <div id="override-list-container" style="flex:1; overflow-y:auto; padding-right:6px; display:flex; flex-direction:column; gap:12px;">
 
-            <!-- Generato da JS -->
+			<!-- Generato da JS -->
 
         </div>
 
@@ -14180,8 +14576,15 @@ body.retro-mode select option {
 	<!-- VARIANTE AVATAR -->
 
 	<label style="display:block; font-weight:700; margin-bottom:6px; font-size:13px;" data-i18n="profile_avatar_variant">Avatar variant</label>
+
+	<div class="profile-variant-picker">
+		<div class="profile-variant-thumb">
+			<img id="profile-avatar-variant-thumb" src="" alt="">
+		</div>
+
 		<select id="profile-avatar-variant" style="width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:white; padding:8px; border-radius:8px; margin-bottom:16px; font-weight:600; cursor:pointer;">
 		</select>
+	</div>
 
 	<!-- AVATAR CUSTOM UPLOAD -->
 
@@ -14694,7 +15097,9 @@ body.retro-mode select option {
 			<label class="toggle-switch small">
 			  <input type="checkbox" id="toggle-group-rarity">
 			  <span class="toggle-slider"></span>
-			  <span class="toggle-icon">🎨</span>
+			  <span class="toggle-icon">
+					<img src="assets/ui/sort-rarity-desc.png" alt="" style="width:25px;height:25px;object-fit:contain;vertical-align:middle;">
+			  </span>
 			  <span class="toggle-label" data-i18n="group_rarity">Group by rarity</span>
 			</label>
 		    <label class="toggle-switch small" id="sprite-bg-toggle-wrap">
@@ -14992,7 +15397,11 @@ body.retro-mode select option {
 
 		<button type="button" class="winterfest-close" id="winterfest-close">×</button>
 
-		<div class="winterfest-heading">WINTERFEST</div>
+		<div class="winterfest-heading">
+			<span class="winterfest-gift winterfest-gift-left">🎁</span>
+			<span>WINTERFEST</span>
+			<span class="winterfest-gift winterfest-gift-right">🎁</span>
+		</div>
 
 		<img
 		  src="assets/ui/winterfest-presents-2026.png"
@@ -15154,6 +15563,13 @@ document.getElementById('settings-modal').addEventListener('click', function(e) 
 const volumeSlider = document.getElementById('volume-slider');
 const volumeLabel = document.getElementById('volume-label');
 
+function updateVolumeSlider(value) {
+    volumeSlider.style.setProperty(
+        '--volume-progress',
+        (value * 100) + '%'
+    );
+}
+
 // Funzione helper per applicare il volume a TUTTI gli elementi audio e video
 
 function applyVolumeToAll(volume) {
@@ -15175,6 +15591,7 @@ function applyVolumeToAll(volume) {
 
 const savedVolume = parseFloat(localStorage.getItem('sfx_volume')) || 0.1;
 volumeSlider.value = savedVolume;
+updateVolumeSlider(savedVolume);
 applyVolumeToAll(savedVolume);
 volumeLabel.textContent = Math.round(savedVolume * 100) + '%';
 
@@ -15182,6 +15599,7 @@ volumeLabel.textContent = Math.round(savedVolume * 100) + '%';
 
 volumeSlider.addEventListener('input', function() {
     const val = parseFloat(this.value);
+	updateVolumeSlider(val);
     applyVolumeToAll(val);
     volumeLabel.textContent = Math.round(val * 100) + '%';
     localStorage.setItem('sfx_volume', val);
@@ -15462,11 +15880,18 @@ function closeAllModals(exceptId = null) {
 }
 
 function isAnyModalOpen(exceptId = null) {
-  return ALL_MODAL_IDS.some(id => {
-    if (id === exceptId) return false;
-    const el = document.getElementById(id);
-    return el && (el.style.display === 'flex' || el.style.display === 'block');
-  });
+    return ALL_MODAL_IDS.some(id => {
+        if (id === exceptId) return false;
+
+        const el = document.getElementById(id);
+        if (!el) return false;
+
+        return (
+            el.style.display === 'flex' ||
+            el.style.display === 'block' ||
+            el.classList.contains('active')
+        );
+    });
 }
 
 let renderCounter = 0;
@@ -20004,10 +20429,14 @@ function describeHistoryChange(before, after) {
 
     if (changes.length === 1) return changes[0];
 
-    return {
-        type: changes.length > 1 ? 'multiple' : 'other',
-        count: changes.length
-    };
+    if (changes.length > 1) {
+        return {
+            type: 'multiple',
+            count: changes.length
+        };
+    }
+
+    return null;
 }
 
 function recordHistoryChange(previous, next) {
@@ -20021,15 +20450,20 @@ function recordHistoryChange(previous, next) {
 
     const historyData = getHistoryData();
 
+    const action = describeHistoryChange(before, after);
+
+    // Non registrare salvataggi senza modifiche effettive alla collezione
+    if (!action) return;
+
     // Se eravamo tornati indietro, elimina il ramo futuro
     historyData.entries = historyData.entries.slice(0, historyData.cursor);
 
     historyData.entries.push({
-		before,
-		after,
-		timestamp: new Date().toISOString(),
-		action: describeHistoryChange(before, after)
-	});
+        before,
+        after,
+        timestamp: new Date().toISOString(),
+        action
+    });
 
     // Mantieni soltanto le ultime 200 modifiche
     if (historyData.entries.length > HISTORY_LIMIT) {
@@ -20207,6 +20641,15 @@ function createHistoryOverlay() {
 			font-weight: 900;
 		}
 
+		.history-header-icon {
+			width: 32px;
+			height: 32px;
+			object-fit: contain;
+			vertical-align: -5px;
+			margin-right: 9px;
+			filter: drop-shadow(0 0 5px rgba(85, 197, 255, .35));
+		}
+		
 		.history-close {
 			border: 0;
 			color: #fff;
@@ -20233,6 +20676,9 @@ function createHistoryOverlay() {
 		}
 
 		.history-stat {
+			display: inline-flex;
+			align-items: center;
+			gap: 7px;
 			padding: 7px 11px;
 			border-radius: 8px;
 			background: rgba(255,255,255,.055);
@@ -20241,7 +20687,34 @@ function createHistoryOverlay() {
 
 		.history-stat strong {
 			color: #fff;
-			margin-right: 4px;
+			margin-right: 1px;
+		}
+
+		.history-stat-icon {
+			width: 15px;
+			height: 15px;
+			flex: 0 0 15px;
+			stroke: currentColor;
+			fill: none;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		.history-stat.total {
+			color: #a9bdd5;
+		}
+
+		.history-stat.active {
+			color: #65e6a5;
+			background: rgba(69,229,154,.08);
+			border-color: rgba(69,229,154,.18);
+		}
+
+		.history-stat.undone {
+			color: #ffad70;
+			background: rgba(255,160,90,.08);
+			border-color: rgba(255,160,90,.18);
 		}
 
 		.history-timeline {
@@ -20401,9 +20874,29 @@ function createHistoryOverlay() {
 			transition: .18s ease;
 		}
 
-		.history-btn:hover:not(:disabled) {
-			background: rgba(50,150,255,.25);
-			border-color: #39b9ff;
+		/* Undo - Orange */
+		#history-undo {
+			color: #ffad70;
+			background: rgba(255,160,90,.09);
+			border-color: rgba(255,173,112,.28);
+		}
+
+		#history-undo:hover:not(:disabled) {
+			background: rgba(255,160,90,.19);
+			border-color: #ffad70;
+			transform: translateY(-1px);
+		}
+
+		/* Redo - Green */
+		#history-redo {
+			color: #65e6a5;
+			background: rgba(69,229,154,.09);
+			border-color: rgba(101,230,165,.28);
+		}
+
+		#history-redo:hover:not(:disabled) {
+			background: rgba(69,229,154,.19);
+			border-color: #65e6a5;
 			transform: translateY(-1px);
 		}
 
@@ -20508,18 +21001,30 @@ function renderHistoryOverlay() {
     const entriesEl = document.getElementById('history-entries');
     if (!entriesEl) return;
 
-    document.getElementById('history-title').textContent = t.history_title;
+    document.getElementById('history-title').innerHTML = `<img src="assets/ui/sort-updated-desc.png" class="history-header-icon" alt="">${t.history_title}`;
     const activeCount = historyData.cursor;
 	const undoneCount = historyData.entries.length - historyData.cursor;
 
 	document.getElementById('history-summary').innerHTML = `
-		<span class="history-stat">
+		<span class="history-stat total">
+			<svg class="history-stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M8 6h13M8 12h13M8 18h13"/>
+				<path d="M3 6h.01M3 12h.01M3 18h.01"/>
+			</svg>
 			<strong>${historyData.entries.length}</strong> ${t.history_total}
 		</span>
-		<span class="history-stat">
+		<span class="history-stat active">
+			<svg class="history-stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+				<circle cx="12" cy="12" r="10"/>
+				<path d="m8 12 3 3 5-6"/>
+			</svg>
 			<strong>${activeCount}</strong> ${t.history_active}
 		</span>
-		<span class="history-stat">
+		<span class="history-stat undone">
+			<svg class="history-stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M9 14 4 9l5-5"/>
+				<path d="M4 9h10a6 6 0 0 1 0 12h-2"/>
+			</svg>
 			<strong>${undoneCount}</strong> ${t.history_undone}
 		</span>
 	`;
@@ -27482,25 +27987,25 @@ function openStats() {
             <span style="background: rgba(47,182,255,0.12); color: var(--primary); padding: 2px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid rgba(47,182,255,0.15);">${seasonLabel}</span>
         </div>
         <div class="stats-grid">
-            <div class="stat-card">
+            <div class="stat-card acquired">
 				<img class="stat-icon" src="assets/ui/sprite-chest.png" alt="">
 				<div class="number">${ownedVariants}/${totalVariants}</div>
 				<div class="label">${TRANSLATIONS[lang]?.stats_variants_acquired || "Variants acquired"}</div>
 			</div>
 
-			<div class="stat-card">
+			<div class="stat-card mastered">
 				<img class="stat-icon" src="assets/ui/mastered.png" alt="">
 				<div class="number">${masteredVariants}/${totalVariants}</div>
 				<div class="label">${TRANSLATIONS[lang]?.stats_variants_mastered || "Variants mastered"}</div>
 			</div>
 
-			<div class="stat-card">
+			<div class="stat-card sprites">
 				<img class="stat-icon" src="assets/icons/logo.png" alt="">
 				<div class="number">${ownedSprites}/${totalSprites}</div>
 				<div class="label">${TRANSLATIONS[lang]?.stats_sprite_acquired || "Sprites acquired"}</div>
 			</div>
 
-			<div class="stat-card">
+			<div class="stat-card completion">
 				<img class="stat-icon" src="assets/icons/xp.png" alt="">
 				<div class="number">${overallPercent}%</div>
 				<div class="label">${TRANSLATIONS[lang]?.stats_overall_completion || "Overall completion"}</div>
@@ -27520,10 +28025,14 @@ function openStats() {
                     return `
 
                         <div class="rarity-stat-row">
-                            <div class="rarity-label" style="color:${colors[r]};">${getRarityText(r)}</div>
-                            <div class="rarity-bar"><div class="fill" style="width:${percent}%;background:${colors[r]};"></div></div>
-                            <div class="rarity-percent">${data.owned}/${data.total}</div>
-                        </div>
+							<div class="rarity-label" style="color:${colors[r]};">
+								<img src="assets/ui/rarity-${r}.png" alt=""
+									 style="width:18px;height:18px;object-fit:contain;vertical-align:middle;margin-right:7px;">
+								${getRarityText(r)}
+							</div>
+							<div class="rarity-bar"><div class="fill" style="width:${percent}%;background:${colors[r]};"></div></div>
+							<div class="rarity-percent">${data.owned}/${data.total}</div>
+						</div>
 
                     `;
                 }).join('')}
@@ -27954,6 +28463,19 @@ document.addEventListener('keydown', e=>{
     }
     return;
   }
+  
+  // Blocca le shortcut globali quando un overlay è aperto
+if (
+    isAnyModalOpen() &&
+    e.key !== 'Escape' &&
+    !(
+        e.key.toLowerCase() === 'w' &&
+        document.getElementById('winterfest-overlay')?.classList.contains('active')
+    )
+) {
+    e.preventDefault();
+    return;
+}
 
     // W → Winterfest Overlay (C8S1 + All Seasons)
 
@@ -27995,11 +28517,6 @@ document.addEventListener('keydown', e=>{
       closeWinterfestOverlay();
       e.preventDefault();
       return;
-  }
-  
-  if (isAnyModalOpen() && e.key !== 'Escape') {
-    e.preventDefault();
-    return;
   }
   
   
@@ -29308,35 +29825,58 @@ function openProfile() {
         // Popola il select varianti in base allo sprite selezionato
 
    function refreshProfileVariantSelect() {
-    	variantSelect.innerHTML = '';
-    	const sp = SPRITES.find(s => s.id === _profileSelectedAvatarId);
-    	if (!sp) {
-        	variantSelect.disabled = true;
-        	variantSelect.style.opacity = '0.4';
-        	return;
-    	}
-   	variantSelect.disabled = false;
-   	variantSelect.style.opacity = '1';
-    	const released = getReleasedVariants(sp);
-    	released.forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v;
-        opt.textContent = TRANSLATIONS[currentLang]?.['variant_' + v] || v;
-        variantSelect.appendChild(opt);
-    	});
+		variantSelect.innerHTML = '';
 
-    	if (released.includes(_profileAvatarVariant)) {
-        	variantSelect.value = _profileAvatarVariant;
-    	} else {
-        	_profileAvatarVariant = released[0] || 'basic';
-       	 variantSelect.value = _profileAvatarVariant;
-    	}
-   }
+		const sp = SPRITES.find(s => s.id === _profileSelectedAvatarId);
+		const thumb = document.getElementById('profile-avatar-variant-thumb');
+
+		if (!sp) {
+			variantSelect.disabled = true;
+			variantSelect.style.opacity = '0.4';
+
+			if (thumb) {
+				thumb.removeAttribute('src');
+				thumb.style.visibility = 'hidden';
+			}
+
+			return;
+		}
+
+		variantSelect.disabled = false;
+		variantSelect.style.opacity = '1';
+
+		const released = getReleasedVariants(sp);
+
+		released.forEach(v => {
+			const opt = document.createElement('option');
+			opt.value = v;
+			opt.textContent = TRANSLATIONS[currentLang]?.['variant_' + v] || v;
+			variantSelect.appendChild(opt);
+		});
+
+		if (released.includes(_profileAvatarVariant)) {
+			variantSelect.value = _profileAvatarVariant;
+		} else {
+			_profileAvatarVariant = released[0] || 'basic';
+			variantSelect.value = _profileAvatarVariant;
+		}
+
+		// Aggiorna miniatura della variante selezionata
+		if (thumb) {
+			thumb.style.visibility = 'visible';
+			thumb.src = `${ASSET_BASE}${getVariantImageId(sp, _profileAvatarVariant)}.png`;
+
+			thumb.onerror = () => {
+				thumb.removeAttribute('src');
+			};
+		}
+	}
 
    variantSelect.addEventListener('change', () => {
-        	_profileAvatarVariant = variantSelect.value;
-    		refreshPreview();
-   });
+		_profileAvatarVariant = variantSelect.value;
+		refreshProfileVariantSelect();
+		refreshPreview();
+	});
 
       // Upload avatar custom
 
@@ -29891,8 +30431,7 @@ async function exportFiltered(mode) {
         max-width: 1200px;
         background: #07101a;
         background-image:
-
-            linear-gradient(180deg, rgba(7,16,26,0.94), rgba(7,16,26,0.97)),
+            linear-gradient(180deg, rgba(7,16,26,0.88), rgba(7,16,26,0.93)),
             url('${bgPath}');
         background-size: cover;
         background-position: center;
@@ -29939,8 +30478,6 @@ async function exportFiltered(mode) {
     if (rarityFilter !== 'all')  activeFilters.push(getRarityText(rarityFilter));
     if (variantFilter !== 'all') activeFilters.push(TRANSLATIONS[lang]?.['variant_' + variantFilter] || variantFilter);
     if (searchFilter)            activeFilters.push(`"${searchFilter}"`);
-    if (hideMastered)            activeFilters.push('No mastered');
-    if (hideUnreleased)          activeFilters.push('No unreleased');
 
     const filterBadgeHTML = activeFilters.length > 0
 
@@ -31325,8 +31862,6 @@ container.querySelectorAll('.import-group-body[data-body="new"] input[type="chec
     }
 
     // ─── FILTRI UI ───
-
-        // ─── FILTRI UI (initial markup — options are rebuilt dynamically) ───
 
     const filtersHTML = `
 
@@ -36800,23 +37335,88 @@ if (companionToggle) {
 
 function populateCompanionSelector() {
     const select = document.getElementById('companion-select');
-    if (!select) return;
+    const picker = document.getElementById('companion-picker');
+    const trigger = document.getElementById('companion-picker-trigger');
+    const list = document.getElementById('companion-picker-list');
+    const previewImage = document.getElementById('companion-picker-image');
+    const previewName = document.getElementById('companion-picker-name');
+
+    if (!select || !picker || !trigger || !list) return;
+
     select.innerHTML = '';
+    list.innerHTML = '';
+
     const releasedSprites = SPRITES.filter(sp => !sp.unreleased);
+
     releasedSprites.forEach(sp => {
-        const opt = document.createElement('option');
-        opt.value = sp.id;
         const translatedName = SPRITE_NAME_TRANSLATIONS[currentLang]?.[sp.name] || sp.name;
-        opt.textContent = translatedName;
-        select.appendChild(opt);
+
+        const option = document.createElement('option');
+        option.value = sp.id;
+        option.textContent = translatedName;
+        select.appendChild(option);
+
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'companion-picker-option';
+        item.dataset.spriteId = sp.id;
+
+        const img = document.createElement('img');
+        img.src = `${ASSET_BASE}${sp.id}_basic.png`;
+        img.alt = '';
+        img.onerror = function() {
+            this.style.visibility = 'hidden';
+        };
+
+        const name = document.createElement('span');
+        name.textContent = translatedName;
+
+        item.appendChild(img);
+        item.appendChild(name);
+
+        item.addEventListener('click', () => {
+            select.value = sp.id;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            picker.classList.remove('open');
+            trigger.setAttribute('aria-expanded', 'false');
+            refreshCompanionPickerSelection();
+        });
+
+        list.appendChild(item);
     });
 
     const saved = localStorage.getItem('companion_sprite_id') || 'water';
+
     if (select.querySelector(`option[value="${saved}"]`)) {
         select.value = saved;
     } else {
         select.value = releasedSprites[0]?.id || 'water';
     }
+
+    function refreshCompanionPickerSelection() {
+        const selectedSprite = releasedSprites.find(sp => sp.id === select.value);
+        if (!selectedSprite) return;
+
+        const translatedName =
+            SPRITE_NAME_TRANSLATIONS[currentLang]?.[selectedSprite.name] ||
+            selectedSprite.name;
+
+        previewImage.src = `${ASSET_BASE}${selectedSprite.id}_basic.png`;
+        previewName.textContent = translatedName;
+
+        list.querySelectorAll('.companion-picker-option').forEach(item => {
+            item.classList.toggle('active', item.dataset.spriteId === selectedSprite.id);
+        });
+    }
+
+    window.refreshCompanionPickerSelection = refreshCompanionPickerSelection;
+
+    trigger.onclick = () => {
+        const isOpen = picker.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    };
+
+    refreshCompanionPickerSelection();
     updateCompanionImage(select.value);
 }
 
@@ -36834,8 +37434,16 @@ function updateCompanionImage(spriteId) {
 function openOverrideList() {
     const modal = document.getElementById('override-list-modal');
     const container = document.getElementById('override-list-container');
-    const lang = currentLang;
-    container.innerHTML = '';
+	const searchInput = document.getElementById('override-list-search');
+	const searchClear = document.getElementById('override-search-clear');
+	const lang = currentLang;
+
+	container.innerHTML = '';
+	searchInput.value = '';
+	searchClear.classList.remove('visible');
+
+	if (searchInput) searchInput.value = '';
+	if (searchClear) searchClear.style.display = 'none';
     if (CUSTOM_OVERRIDES.length === 0) {
         container.innerHTML = `<div style="color:var(--muted); text-align:center; padding:20px;">${TRANSLATIONS[lang]?.no_overrides || 'No overrides available.'}</div>`;
         modal.style.display = 'flex';
@@ -36880,6 +37488,7 @@ function openOverrideList() {
         const title = TRANSLATIONS[lang]?.[titleKey] || override.title;
         const description = TRANSLATIONS[lang]?.[descKey] || override.description;
         const card = document.createElement('div');
+		card.dataset.search = `${title} ${description} ${override.id}`.toLowerCase();
 
         card.style.cssText = `
 
@@ -36965,9 +37574,73 @@ function openOverrideList() {
         card.appendChild(textWrapper);
         container.appendChild(card);
     });
+	// Ricerca override
+	searchInput.oninput = () => {
+		const query = searchInput.value.trim().toLowerCase();
+
+		searchClear.classList.toggle('visible', query.length > 0);
+
+		container.querySelectorAll('[data-search]').forEach(card => {
+			card.style.display = card.dataset.search.includes(query)
+				? 'flex'
+				: 'none';
+		});
+	};
+
+	searchClear.onclick = () => {
+		searchInput.value = '';
+		searchInput.dispatchEvent(new Event('input'));
+		searchInput.focus();
+	};
     modal.style.display = 'flex';
     modal.setAttribute('aria-hidden', 'false');
 }
+
+// Ricerca e filtraggio degli override
+(function() {
+    const searchInput = document.getElementById('override-search');
+    const searchClear = document.getElementById('override-search-clear');
+    const container = document.getElementById('override-list-container');
+
+    if (!searchInput || !searchClear || !container) return;
+
+    function filterOverrides() {
+        const query = searchInput.value.trim().toLocaleLowerCase();
+        const cards = [...container.children].filter(card => card.dataset.search !== undefined);
+
+        let visible = 0;
+
+        cards.forEach(card => {
+            const matches = card.dataset.search.includes(query);
+            card.style.display = matches ? '' : 'none';
+            if (matches) visible++;
+        });
+
+        let empty = container.querySelector('.override-search-empty');
+
+        if (visible === 0 && cards.length > 0) {
+            if (!empty) {
+                empty = document.createElement('div');
+                empty.className = 'override-search-empty';
+                empty.textContent = 'No overrides found.';
+                container.appendChild(empty);
+            }
+            empty.style.display = '';
+        } else if (empty) {
+            empty.style.display = 'none';
+        }
+
+        searchClear.style.display = query ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', filterOverrides);
+
+    searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        filterOverrides();
+        searchInput.focus();
+    });
+})();
 
 function closeOverrideList() {
     const modal = document.getElementById('override-list-modal');
@@ -39866,9 +40539,7 @@ if (hsEl) hsEl.textContent = localStorage.getItem('hunt_highscore') || '0';
 
 				const overlay = document.getElementById('history-overlay');
 
-				if (overlay?.classList.contains('active')) {
-					closeHistoryOverlay();
-				} else {
+				if (!overlay?.classList.contains('active')) {
 					openHistoryOverlay();
 				}
 				return;
@@ -41455,6 +42126,36 @@ if ('serviceWorker' in navigator) {
   // Crea l'immagine o il quadratino accanto al testo
   function makeIndicator(selectId, value) {
 
+	if (selectId === 'filter-season') {
+		if (value === 'all') {
+			const container = document.createElement('span');
+			container.className = 'filter-all-seasons-icon';
+
+			Object.entries(FILTER_OPTION_ICONS['filter-season'])
+				.filter(([key]) => key !== 'all')
+				.forEach(([, src]) => {
+					const img = document.createElement('img');
+					img.src = src;
+					img.alt = '';
+					img.onerror = () => img.remove();
+					container.appendChild(img);
+				});
+
+			return container;
+		}
+
+		const src = FILTER_OPTION_ICONS[selectId]?.[value];
+		if (!src) return null;
+
+		const img = document.createElement('img');
+		img.className = 'filter-option-icon';
+		img.src = src;
+		img.alt = '';
+		img.onerror = () => img.remove();
+
+		return img;
+	}
+
     // Immagini per stagione e ordinamento
     if (selectId === 'filter-season' || selectId === 'sort-order') {
       const src = FILTER_OPTION_ICONS[selectId]?.[value];
@@ -41471,24 +42172,78 @@ if ('serviceWorker' in navigator) {
     }
 
     // Indicatore colorato per la rarità
-    if (selectId === 'filter-rarity' && value !== 'all') {
-	  const img = document.createElement('img');
+    if (selectId === 'filter-rarity') {
 
-	  img.className = 'filter-option-rarity-icon';
-	  img.src = FILTER_RARITY_ICONS[value] || '';
-	  img.alt = '';
+      // Icona composita per All rarities
+      if (value === 'all') {
+        const container = document.createElement('span');
+        container.className = 'filter-all-rarities-icon';
 
-	  // Fallback: se il PNG manca, mostra il vecchio quadratino
-	  img.onerror = () => {
+        Object.values(FILTER_RARITY_ICONS).forEach(src => {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = '';
+          img.onerror = () => img.remove();
+
+          container.appendChild(img);
+        });
+
+        return container;
+      }
+
+      const img = document.createElement('img');
+
+      img.className = 'filter-option-rarity-icon';
+      img.src = FILTER_RARITY_ICONS[value] || '';
+      img.alt = '';
+
+      // Fallback: se il PNG manca, mostra il vecchio quadratino
+      img.onerror = () => {
+        const dot = document.createElement('span');
+
+        dot.className = 'filter-option-dot';
+        dot.style.backgroundColor = rarityColors[value] || '#888';
+
+        img.replaceWith(dot);
+      };
+
+      return img;
+    }
+
+	if (selectId === 'filter-variant') {
+		if (value === 'all') {
+			const container = document.createElement('span');
+			container.className = 'filter-all-variants-icon';
+
+			[
+				'basic', 'gold', 'gummy',
+				'galaxy', 'holofoil', 'cube',
+				'gem', 'quack', 'cheat',
+				'hacker', 'bounty', 'trick'
+			].forEach(variant => {
+				const swatch = document.createElement('span');
+				swatch.className = 'variant-btn ' + variant;
+
+				const dot = document.createElement('span');
+				dot.className = 'dot';
+
+				swatch.appendChild(dot);
+				container.appendChild(swatch);
+			});
+
+			return container;
+		}
+
+		const swatch = document.createElement('span');
+		swatch.className =
+			'variant-btn ' + (value === 'holofoil' ? 'holo' : value);
+
 		const dot = document.createElement('span');
+		dot.className = 'dot';
 
-		dot.className = 'filter-option-dot';
-		dot.style.backgroundColor = rarityColors[value] || '#888';
+		swatch.appendChild(dot);
 
-		img.replaceWith(dot);
-	  };
-
-	  return img;
+		return swatch;
 	}
 
     // Indicatore per le varianti
@@ -41531,7 +42286,15 @@ if ('serviceWorker' in navigator) {
     }
 
     const label = document.createElement('span');
-    label.textContent = option.textContent;
+
+	if (
+		option.value === 'all' &&
+		['filter-rarity', 'filter-season', 'filter-variant'].includes(selectId)
+	) {
+		label.classList.add('filter-all-label');
+	}
+
+	label.textContent = option.textContent;
 
     item.appendChild(label);
 
@@ -41560,8 +42323,16 @@ if ('serviceWorker' in navigator) {
     }
 
     const label = document.createElement('span');
-    label.className = 'filter-current-label';
-    label.textContent = selected.textContent;
+	label.className = 'filter-current-label';
+
+	if (
+		selected.value === 'all' &&
+		['filter-rarity', 'filter-season', 'filter-variant'].includes(select.id)
+	) {
+		label.classList.add('filter-all-label');
+	}
+
+	label.textContent = selected.textContent;
 
     trigger.appendChild(label);
 
