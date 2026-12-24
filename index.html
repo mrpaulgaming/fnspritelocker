@@ -12655,6 +12655,552 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
     color: #fff;
 }
 
+/* ===== IMPORT & COMPARE - CUSTOM FILTERS ===== */
+
+.import-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: nowrap;
+    min-width: 0;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: 10px;
+}
+
+.import-filter-dropdown {
+    position: relative;
+    min-width: 0;
+    z-index: 1;
+}
+
+#import-season-dropdown {
+    flex: 1.3 1 0;
+}
+
+#import-rarity-dropdown,
+#import-variant-dropdown {
+    flex: 0.85 1 0;
+}
+
+/* Mantiene il menu sopra gli altri filtri */
+.import-filter-dropdown:has(.import-filter-menu[style*="display: block"]) {
+    z-index: 10;
+}
+
+/* Filtri sempre in primo piano */
+.import-filter-bar {
+    position: relative;
+    z-index: 100;
+    isolation: isolate;
+}
+
+.import-filter-dropdown {
+    position: relative;
+    z-index: 1;
+}
+
+.import-filter-dropdown:focus-within,
+.import-filter-dropdown:hover {
+    z-index: 20;
+}
+
+/* Menu sopra qualsiasi elemento sottostante */
+.import-filter-menu {
+    position: absolute;
+    z-index: 9999;
+}
+
+#import-variant-dropdown .import-filter-option {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.import-filter-trigger {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    background: rgba(255,255,255,.045);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.import-filter-trigger:hover {
+    background: rgba(255,255,255,.09);
+    border-color: rgba(255,255,255,.22);
+}
+
+.import-filter-icon {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    object-fit: contain;
+}
+
+/* Icona composita stagioni */
+.import-filter-all-seasons,
+.import-filter-all-rarities,
+.import-filter-all-variants {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    overflow: hidden;
+}
+
+.import-filter-all-seasons {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.import-filter-all-seasons img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+/* Icona composita rarità */
+.import-filter-all-rarities {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 0;
+}
+
+.import-filter-all-rarities img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+.import-filter-all-rarities img:nth-child(4) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.import-filter-all-rarities img:nth-child(5) {
+    grid-column: 3;
+    grid-row: 2;
+}	
+
+/* Testo e freccia */
+.import-filter-current-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.import-filter-arrow {
+    width: 0;
+    height: 0;
+    flex: 0 0 auto;
+    margin-left: auto;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid currentColor;
+    opacity: .8;
+}
+
+/* Menu */
+.import-filter-menu {
+    display: none;
+    position: absolute;
+    z-index: 10020;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-width: 0;
+    max-height: 230px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 5px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 9px;
+    background: #171b23;
+    box-shadow: 0 12px 30px rgba(0,0,0,.45);
+}
+
+.import-filter-dropdown.open .import-filter-menu {
+    display: block;
+}
+
+.import-filter-option {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 9px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #e6f0f6;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.import-filter-option:hover,
+.import-filter-option.selected {
+    background: rgba(255,255,255,.10);
+}
+
+.import-filter-option > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.import-filter-bar #import-filter-reset {
+    flex: 0 0 48px;
+    height: 48px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .import-filter-bar {
+        gap: 5px;
+        padding: 7px;
+    }
+
+    .import-filter-trigger {
+        height: 42px;
+        gap: 5px;
+        padding: 5px;
+        font-size: 10px;
+    }
+
+    .import-filter-icon,
+    .import-filter-all-seasons,
+    .import-filter-all-rarities,
+    .import-filter-all-variants {
+        width: 21px;
+        height: 21px;
+        flex-basis: 21px;
+    }
+
+    .import-filter-bar #import-filter-reset {
+        flex-basis: 38px;
+        height: 42px;
+    }
+}
+
+/* ===== FIX: RIUTILIZZO INDICATORI ORIGINALI HEADER ===== */
+
+/* Composizioni originali */
+.import-filter-trigger .filter-all-seasons-icon,
+.import-filter-option .filter-all-seasons-icon,
+.import-filter-trigger .filter-all-rarities-icon,
+.import-filter-option .filter-all-rarities-icon,
+.import-filter-trigger .filter-all-variants-icon,
+.import-filter-option .filter-all-variants-icon {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    flex: 0 0 25px;
+}
+
+/* Stessa disposizione delle stagioni dell'header */
+.import-filter-trigger .filter-all-seasons-icon,
+.import-filter-option .filter-all-seasons-icon {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 0;
+    align-items: center;
+    justify-items: center;
+    overflow: hidden;
+}
+
+.import-filter-trigger .filter-all-seasons-icon img,
+.import-filter-option .filter-all-seasons-icon img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+/* Stessa disposizione delle rarità dell'header */
+.import-filter-trigger .filter-all-rarities-icon,
+.import-filter-option .filter-all-rarities-icon {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 0;
+    align-items: center;
+    justify-items: center;
+}
+
+.import-filter-trigger .filter-all-rarities-icon img,
+.import-filter-option .filter-all-rarities-icon img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+.import-filter-trigger .filter-all-rarities-icon img:nth-child(1),
+.import-filter-option .filter-all-rarities-icon img:nth-child(1) {
+    grid-column: 2 / 4;
+}
+
+.import-filter-trigger .filter-all-rarities-icon img:nth-child(2),
+.import-filter-option .filter-all-rarities-icon img:nth-child(2) {
+    grid-column: 4 / 6;
+}
+
+.import-filter-trigger .filter-all-rarities-icon img:nth-child(3),
+.import-filter-option .filter-all-rarities-icon img:nth-child(3) {
+    grid-column: 1 / 3;
+}
+
+.import-filter-trigger .filter-all-rarities-icon img:nth-child(4),
+.import-filter-option .filter-all-rarities-icon img:nth-child(4) {
+    grid-column: 3 / 5;
+}
+
+.import-filter-trigger .filter-all-rarities-icon img:nth-child(5),
+.import-filter-option .filter-all-rarities-icon img:nth-child(5) {
+    grid-column: 5 / 7;
+}
+
+/* Stessa disposizione degli indicatori varianti dell'header */
+.import-filter-trigger .filter-all-variants-icon,
+.import-filter-option .filter-all-variants-icon {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1px;
+    align-items: center;
+    justify-items: center;
+    overflow: hidden;
+}
+
+/* I pulsanti contenitori non devono ereditare le dimensioni normali */
+.import-filter-trigger > .variant-btn,
+.import-filter-option > .variant-btn {
+    all: unset;
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    flex: 0 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Dot originali: dimensione e colori provengono dal CSS globale */
+.import-filter-trigger > .variant-btn .dot,
+.import-filter-option > .variant-btn .dot {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    border-radius: 4px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Dot della composizione: dimensioni identiche all'header */
+.import-filter-trigger .filter-all-variants-icon .variant-btn,
+.import-filter-option .filter-all-variants-icon .variant-btn {
+    all: unset;
+    width: 6px;
+    height: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.import-filter-trigger .filter-all-variants-icon .variant-btn .dot,
+.import-filter-option .filter-all-variants-icon .variant-btn .dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    min-width: 6px;
+    border-radius: 2px;
+    margin: 0;
+}
+
+/* Evita tagli e scorrimento orizzontale nei menu */
+.import-filter-menu {
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+}
+
+.import-filter-option {
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.import-filter-option > span:last-child {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Le stagioni e le rarità devono mantenere l'icona accanto al testo */
+.import-filter-trigger .import-filter-current-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== IMPORT & COMPARE - DROPDOWN FIX ===== */
+
+.import-filter-menu {
+    width: 240px !important;
+    min-width: 0 !important;
+    max-width: min(240px, calc(100vw - 32px)) !important;
+    max-height: 230px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+/* Stagioni */
+#import-season-menu {
+    width: 255px !important;
+    max-width: min(255px, calc(100vw - 32px)) !important;
+}
+
+/* Rarità */
+#import-rarity-menu {
+    width: 210px !important;
+    max-width: min(210px, calc(100vw - 32px)) !important;
+}
+
+/* Varianti */
+#import-variant-menu {
+    width: 220px !important;
+    min-width: 0 !important;
+    max-width: min(220px, calc(100vw - 32px)) !important;
+    max-height: 230px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* Singole opzioni */
+.import-filter-option {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+}
+
+/* Icone */
+.import-filter-option > img,
+.import-filter-option > .variant-btn,
+.import-filter-option > .filter-all-seasons-icon,
+.import-filter-option > .filter-all-rarities-icon,
+.import-filter-option > .filter-all-variants-icon {
+    flex-shrink: 0 !important;
+}
+
+/* Testi */
+.import-filter-option > span:last-child {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #e6f0f6;
+}
+
+/* Etichette rarità */
+.import-filter-option > img.filter-option-rarity-icon + span {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    color: #e6f0f6 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* ===== SCROLLBAR PERSONALIZZATA ===== */
+
+.import-filter-menu {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(160, 180, 205, .42) rgba(255,255,255,.035);
+}
+
+.import-filter-menu::-webkit-scrollbar {
+    width: 7px;
+}
+
+.import-filter-menu::-webkit-scrollbar-track {
+    background: rgba(255,255,255,.035);
+    border-radius: 10px;
+    margin: 5px 0;
+}
+
+.import-filter-menu::-webkit-scrollbar-thumb {
+    background: rgba(160, 180, 205, .38);
+    border: 2px solid #171b23;
+    border-radius: 10px;
+}
+
+.import-filter-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(160, 180, 205, .65);
+}
+
+.import-filter-menu::-webkit-scrollbar-button {
+    display: none;
+}
+
+/* Evita che le scrollbar creino scorrimento orizzontale */
+.import-filter-menu,
+.import-filter-option {
+    overflow-x: hidden !important;
+}
+
+/* Fix dimensioni icone rarità nell'overlay */
+.import-filter-option > img.filter-option-rarity-icon {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    flex: 0 0 20px !important;
+    object-fit: contain !important;
+}
+
+/* Fix icona rarità selezionata nel pulsante */
+.import-filter-trigger > img.filter-option-rarity-icon {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    flex: 0 0 20px !important;
+    object-fit: contain !important;
+}
+
 </style>
 
 </head>
@@ -31864,55 +32410,52 @@ container.querySelectorAll('.import-group-body[data-body="new"] input[type="chec
     // ─── FILTRI UI ───
 
     const filtersHTML = `
+		<div class="import-filter-bar">
 
-        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; padding:10px 12px; 
-                    background:rgba(255,255,255,0.02); border-radius:10px; 
-                    border:1px solid rgba(255,255,255,0.05); align-items:center;">
+			<div class="import-filter-dropdown" id="import-season-dropdown">
+				<button type="button" class="import-filter-trigger" data-filter="season">
+					<img src="assets/ui/filter-season-all.png" alt="">
+					<span>Tutte le stagioni</span>
+					<span class="import-filter-arrow"></span>
+				</button>
+				<div class="import-filter-menu" id="import-season-menu"></div>
+			</div>
 
-            <span style="font-size:10px; color:var(--muted); font-weight:800; letter-spacing:0.8px; 
+			<div class="import-filter-dropdown" id="import-rarity-dropdown">
+				<button type="button" class="import-filter-trigger" data-filter="rarity">
+					<img src="assets/ui/rarity-common.png" alt="">
+					<span>Tutte le rarità</span>
+					<span class="import-filter-arrow"></span>
+				</button>
+				<div class="import-filter-menu" id="import-rarity-menu"></div>
+			</div>
 
-                         text-transform:uppercase; margin-right:4px; white-space:nowrap;">
+			<div class="import-filter-dropdown" id="import-variant-dropdown">
+				<button type="button" class="import-filter-trigger" data-filter="variant">
+					<span class="variant-btn basic"><span class="dot"></span></span>
+					<span>Tutte le varianti</span>
+					<span class="import-filter-arrow"></span>
+				</button>
+				<div class="import-filter-menu" id="import-variant-menu"></div>
+			</div>
 
-                🔍 ${t('import_filters_label', 'Filtri')}
-            </span>
+			<button id="import-filter-reset" class="btn-adaptive ghost"
+					title="${t('import_filters_reset', 'Reset filtri')}">↺</button>
 
-            <select id="import-filter-season" class="filter-select" 
+			<div style="display:none">
+				<select id="import-filter-season">
+					<option value="all">${t('filter_all_seasons', 'Tutte le stagioni')}</option>
+					${sortedSeasons.map(s => {
+						const cfg = getSeasonConfig(s);
+						return `<option value="${s}">${cfg.label}</option>`;
+					}).join('')}
+				</select>
+				<select id="import-filter-rarity"></select>
+				<select id="import-filter-variant"></select>
+			</div>
 
-                    style="flex:1; min-width:110px; padding:5px 8px; font-size:11px; border-radius:8px;">
-
-                <option value="all">${t('filter_all_seasons', 'Tutte le stagioni')}</option>
-
-                ${sortedSeasons.map(s => {
-                    const cfg = getSeasonConfig(s);
-                    return `<option value="${s}">${cfg.label}</option>`;
-                }).join('')}
-            </select>
-
-            <select id="import-filter-rarity" class="filter-select" 
-
-                    style="flex:1; min-width:90px; padding:5px 8px; font-size:11px; border-radius:8px;">
-
-                <!-- popolato dinamicamente da rebuildRaritySelect() -->
-
-            </select>
-
-            <select id="import-filter-variant" class="filter-select" 
-
-                    style="flex:1; min-width:100px; padding:5px 8px; font-size:11px; border-radius:8px;">
-
-                <!-- popolato dinamicamente da rebuildVariantSelect() -->
-
-            </select>
-
-            <button id="import-filter-reset" class="btn-adaptive ghost" 
-
-                    style="padding:5px 9px; font-size:12px; min-width:auto;" 
-
-                    title="${t('import_filters_reset', 'Reset filtri')}">↺</button>
-
-        </div>
-
-    `;
+		</div>
+	`;
 
     // ─── RENDER PRINCIPALE ───
 
@@ -32015,41 +32558,214 @@ container.querySelectorAll('.import-group-body[data-body="new"] input[type="chec
         rebuildRaritySelect();
         rebuildVariantSelect();
     }
+	
+	// ─── DROPDOWN GRAFICI DEI FILTRI IMPORT ───
+
+	const importFilterIcons = {
+			season: {
+				all: 'assets/ui/filter-season-all.png',
+				'6-1': 'assets/ui/filter-season-6-1.png',
+				'6-3': 'assets/ui/filter-season-6-3.png',
+				'7-3': 'assets/ui/filter-season-7-3.png',
+				'7-4': 'assets/ui/filter-season-7-4.png',
+				'7-5': 'assets/ui/filter-season-7-5.png',
+				'8-1': 'assets/ui/filter-season-8-1.png'
+			},
+			rarity: {
+				common: 'assets/ui/rarity-common.png',
+				rare: 'assets/ui/rarity-rare.png',
+				epic: 'assets/ui/rarity-epic.png',
+				legendary: 'assets/ui/rarity-legendary.png',
+				mythic: 'assets/ui/rarity-mythic.png'
+			}
+		};
+
+		const importFilterLabels = {
+			season: 'Tutte le stagioni',
+			rarity: 'Tutte le rarità',
+			variant: 'Tutte le varianti'
+		};
+
+		function getImportFilterIcon(type, value) {
+
+		// ALL SEASONS: stessa composizione dell'header
+		if (type === 'season' && value === 'all') {
+			return `
+				<span class="filter-all-seasons-icon">
+					${[
+						'6-1', '6-3', '7-3',
+						'7-4', '7-5', '8-1'
+					].map(v => `
+						<img src="assets/ui/filter-season-${v}.png" alt="">
+					`).join('')}
+				</span>
+			`;
+		}
+
+		// ALL RARITIES: stessa composizione e disposizione dell'header
+		if (type === 'rarity' && value === 'all') {
+			return `
+				<span class="filter-all-rarities-icon">
+					${['common', 'rare', 'epic', 'legendary', 'mythic'].map(v => `
+						<img src="assets/ui/rarity-${v}.png" alt="">
+					`).join('')}
+				</span>
+			`;
+		}
+
+		// ALL VARIANTS: identica struttura dell'header
+		if (type === 'variant' && value === 'all') {
+			return `
+				<span class="filter-all-variants-icon">
+					${[
+						'basic', 'gold', 'gummy',
+						'galaxy', 'holofoil', 'cube',
+						'gem', 'quack', 'cheat',
+						'hacker', 'bounty', 'trick'
+					].map(variant => `
+						<span class="variant-btn ${variant === 'holofoil' ? 'holo' : variant}">
+							<span class="dot"></span>
+						</span>
+					`).join('')}
+				</span>
+			`;
+		}
+
+		// Singole icone stagione
+		if (type === 'season') {
+			return `<img class="import-filter-icon" src="assets/ui/filter-season-${value}.png" alt="">`;
+		}
+
+		// Singole icone rarità
+		if (type === 'rarity') {
+			return `<img class="filter-option-rarity-icon" src="assets/ui/rarity-${value}.png" alt="">`;
+		}
+
+		// Singoli indicatori variante: classi ORIGINALI dell'header
+		if (type === 'variant') {
+			const variantClass = value === 'holofoil' ? 'holo' : value;
+
+			return `
+				<span class="variant-btn ${variantClass}">
+					<span class="dot"></span>
+				</span>
+			`;
+		}
+
+		return '';
+	}
+
+	function renderImportFilter(type) {
+		const select = document.getElementById(`import-filter-${type}`);
+		const menu = document.getElementById(`import-${type}-menu`);
+		const trigger = document.querySelector(`#import-${type}-dropdown .import-filter-trigger`);
+
+		if (!select || !menu || !trigger) return;
+
+		const selected = select.value || 'all';
+		const selectedOption = [...select.options].find(o => o.value === selected);
+
+		const label = selected === 'all'
+			? (TRANSLATIONS[lang]?.[
+				type === 'season' ? 'filter_all_seasons' :
+				type === 'rarity' ? 'filter_all_rarities' :
+				'variant_filter_all'
+			] || importFilterLabels[type])
+			: (selectedOption?.textContent || selected);
+
+		trigger.innerHTML = `
+			${getImportFilterIcon(type, selected)}
+			<span class="import-filter-current-label">${label}</span>
+			<span class="import-filter-arrow"></span>
+		`;
+
+		menu.innerHTML = [...select.options].map(option => `
+			<button type="button"
+					class="import-filter-option ${option.value === selected ? 'selected' : ''}"
+					data-value="${option.value}">
+				${getImportFilterIcon(type, option.value)}
+				<span>${option.textContent}</span>
+			</button>
+		`).join('');
+
+		menu.querySelectorAll('.import-filter-option').forEach(button => {
+			button.addEventListener('click', () => {
+				select.value = button.dataset.value;
+				select.dispatchEvent(new Event('change', { bubbles: true }));
+
+				document.querySelectorAll('.import-filter-dropdown').forEach(dropdown => {
+					dropdown.classList.remove('open');
+				});
+			});
+		});
+	}
+
+	function renderAllImportFilters() {
+		renderImportFilter('season');
+		renderImportFilter('rarity');
+		renderImportFilter('variant');
+	}
+
+	document.querySelectorAll('.import-filter-trigger').forEach(trigger => {
+		trigger.addEventListener('click', () => {
+			const dropdown = trigger.closest('.import-filter-dropdown');
+			const wasOpen = dropdown.classList.contains('open');
+
+			document.querySelectorAll('.import-filter-dropdown').forEach(item => {
+				item.classList.remove('open');
+			});
+
+			if (!wasOpen) dropdown.classList.add('open');
+		});
+	});
+
+	document.addEventListener('click', e => {
+		if (!e.target.closest('.import-filter-dropdown')) {
+			document.querySelectorAll('.import-filter-dropdown').forEach(item => {
+				item.classList.remove('open');
+			});
+		}
+	});
 
     // ─── PRIMA RENDERIZZAZIONE ───
 
-    rebuildDependentSelects();
-    renderGroupsContainer();
+	rebuildDependentSelects();
+	renderAllImportFilters();
+	renderGroupsContainer();
 
-    // ─── LISTENER FILTRI ───
+	// ─── LISTENER FILTRI ───
 
-    document.getElementById('import-filter-season').addEventListener('change', e => {
-        filters.season = e.target.value;
+	document.getElementById('import-filter-season').addEventListener('change', e => {
+		filters.season = e.target.value;
 
-        // La stagione guida rarità e varianti
+		rebuildDependentSelects();
+		renderAllImportFilters();
+		renderGroupsContainer();
+	});
 
-        rebuildDependentSelects();
-        renderGroupsContainer();
-    });
+	document.getElementById('import-filter-rarity').addEventListener('change', e => {
+		filters.rarity = e.target.value;
+		renderImportFilter('rarity');
+		renderGroupsContainer();
+	});
 
-    document.getElementById('import-filter-rarity').addEventListener('change', e => {
-        filters.rarity = e.target.value;
-        renderGroupsContainer();
-    });
+	document.getElementById('import-filter-variant').addEventListener('change', e => {
+		filters.variant = e.target.value;
+		renderImportFilter('variant');
+		renderGroupsContainer();
+	});
 
-    document.getElementById('import-filter-variant').addEventListener('change', e => {
-        filters.variant = e.target.value;
-        renderGroupsContainer();
-    });
+	document.getElementById('import-filter-reset').addEventListener('click', () => {
+		filters.season = 'all';
+		filters.rarity = 'all';
+		filters.variant = 'all';
 
-    document.getElementById('import-filter-reset').addEventListener('click', () => {
-        filters.season = 'all';
-        filters.rarity = 'all';
-        filters.variant = 'all';
-        document.getElementById('import-filter-season').value = 'all';
-        rebuildDependentSelects();
-        renderGroupsContainer();
-    });
+		document.getElementById('import-filter-season').value = 'all';
+
+		rebuildDependentSelects();
+		renderAllImportFilters();
+		renderGroupsContainer();
+	});
 
     // ─── BOTTONI ───
 
