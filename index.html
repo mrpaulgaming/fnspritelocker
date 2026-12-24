@@ -816,23 +816,41 @@ body.retro-mode #global-progress-percent {
   transform: translateX(-20px) scale(1);
 }
 
-/* Pulsante Settings nel dropdown - colore grigio/argento con glow */
+/* SETTINGS BUTTON — HEADER */
 
 #btn-settings.btn-adaptive.ghost {
-    border-color: rgba(200, 200, 220, 0.4);
-    color: #c8c8dc;
-    background: rgba(255, 255, 255, 0.03);
-    box-shadow: 0 0 10px rgba(200, 200, 220, 0.05);
-    transition: all 0.3s ease;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+
+    color: var(--muted);
+    font-size: 24px;
+    cursor: pointer;
+
+    transition: color 0.25s ease, transform 0.65s ease;
 }
 
 #btn-settings.btn-adaptive.ghost:hover {
-    border-color: #c8c8dc;
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    box-shadow: 0 0 30px rgba(200, 200, 220, 0.3), inset 0 0 20px rgba(200, 200, 220, 0.05);
-    transform: translateY(-3px) scale(1.04);
-    padding-left: 16px;
+    color: var(--primary, #2fb6ff);
+    transform: rotate(180deg);
+    background: transparent;
+    box-shadow: none;
+}
+
+#btn-settings.btn-adaptive.ghost:focus-visible {
+    outline: 2px solid var(--primary, #2fb6ff);
+    outline-offset: 3px;
+    border-radius: 8px;
 }
 
 /* 6. PREV / NEXT – azzurro (già presenti, li miglioro) */
@@ -13201,6 +13219,411 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
     object-fit: contain !important;
 }
 
+
+/* =========================================
+				SPRITE HUB
+========================================= */
+
+#sprite-hub {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 99990;
+}
+
+#sprite-hub-trigger {
+    width: 58px;
+    height: 58px;
+    padding: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(120, 190, 255, .5);
+    background: linear-gradient(145deg, #243c60, #111b30);
+    cursor: pointer;
+    box-shadow: 0 5px 24px rgba(0,0,0,.45),
+                0 0 18px rgba(75,160,255,.2);
+    transition: .2s ease;
+}
+
+#sprite-hub-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
+}
+
+#sprite-hub-trigger img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    object-fit: contain;
+}
+
+.sprite-hub-brand img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#sprite-hub-trigger img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+#sprite-hub-trigger:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 7px 28px rgba(0,0,0,.5),
+                0 0 22px rgba(75,160,255,.3);
+}
+
+#sprite-hub-panel {
+    position: fixed;
+    left: 22px;
+    bottom: 92px;
+    width: 370px;
+    height: 465px;
+    max-width: calc(100vw - 28px);
+    max-height: calc(100vh - 110px);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(120,190,255,.3);
+    border-radius: 16px;
+    background: rgba(13,20,34,.97);
+    color: #edf4ff;
+    box-shadow: 0 14px 50px rgba(0,0,0,.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+#sprite-hub-panel.open {
+    display: flex;
+}
+
+.sprite-hub-header {
+    min-height: 62px;
+    padding: 11px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(
+        110deg,
+        rgba(42,91,145,.35),
+        rgba(30,43,68,.2)
+    );
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.sprite-hub-header:active {
+    cursor: grabbing;
+}
+
+.sprite-hub-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: .6px;
+}
+
+.sprite-hub-brand img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+#sprite-hub-close {
+    width: 31px;
+    height: 31px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.sprite-hub-tabs {
+    display: flex;
+    gap: 5px;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.sprite-hub-tab {
+    flex: 1;
+    padding: 10px 5px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: rgba(255,255,255,.045);
+    color: #aebbd0;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.sprite-hub-tab:hover {
+    background: rgba(255,255,255,.09);
+    color: #fff;
+}
+
+.sprite-hub-tab.active {
+    color: #fff;
+    background: rgba(65,139,220,.2);
+    border-color: rgba(100,175,255,.35);
+}
+
+.sprite-hub-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px;
+}
+
+.sprite-hub-page {
+    display: none;
+}
+
+.sprite-hub-page.active {
+    display: block;
+}
+
+.sprite-hub-page h3 {
+    margin: 0 0 9px;
+    font-size: 17px;
+}
+
+.sprite-hub-page p {
+    margin: 0;
+    color: #aebbd0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.sprite-hub-placeholder {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 11px;
+    background: rgba(255,255,255,.035);
+    color: #c4d0e2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Assistant toggle */
+
+.sprite-hub-setting {
+    margin-top: 20px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 11px;
+    background: rgba(255,255,255,.035);
+}
+
+.sprite-hub-setting-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sprite-hub-setting-info strong {
+    font-size: 13px;
+}
+
+.sprite-hub-setting-info span {
+    color: #aebbd0;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.sprite-hub-switch {
+    position: relative;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 24px;
+}
+
+.sprite-hub-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.sprite-hub-switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: #39465b;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.sprite-hub-switch-track::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: #fff;
+    transition: .2s ease;
+}
+
+.sprite-hub-switch input:checked + .sprite-hub-switch-track {
+    background: #3987d8;
+}
+
+.sprite-hub-switch input:checked + .sprite-hub-switch-track::before {
+    transform: translateX(20px);
+}
+
+.sprite-hub-switch input:focus-visible + .sprite-hub-switch-track {
+    outline: 2px solid #8cc8ff;
+    outline-offset: 3px;
+}
+
+/* SPRITE ASSISTANT CHAT */
+
+.sprite-assistant-intro {
+    margin-bottom: 14px;
+}
+
+.sprite-assistant-intro h3 {
+    margin-bottom: 5px;
+}
+
+.sprite-assistant-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 245px;
+    overflow-y: auto;
+    padding: 4px 3px 12px;
+    scroll-behavior: smooth;
+}
+
+.sprite-assistant-message {
+    max-width: 90%;
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.sprite-assistant-message.bot {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .08);
+}
+
+.sprite-assistant-message.user {
+    align-self: flex-end;
+    background: rgba(65, 139, 220, .22);
+    border: 1px solid rgba(100, 175, 255, .22);
+}
+
+.sprite-assistant-message-label {
+    margin-bottom: 4px;
+    color: #91bfff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.sprite-assistant-form {
+    display: flex;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.sprite-assistant-form input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 9px;
+    outline: none;
+    background: rgba(255, 255, 255, .06);
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+}
+
+.sprite-assistant-form input:focus {
+    border-color: rgba(100, 175, 255, .65);
+}
+
+.sprite-assistant-form button {
+    width: 42px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 9px;
+    background: #347ac4;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.sprite-assistant-form button:hover {
+    background: #428edb;
+}
+
+@media (max-width: 600px) {
+    #sprite-hub {
+        left: 14px;
+        bottom: 14px;
+    }
+
+    #sprite-hub-panel {
+        left: 14px;
+        bottom: 82px;
+        width: calc(100vw - 28px);
+        height: min(465px, calc(100vh - 100px));
+    }
+}
+
+/* SETTINGS MODAL - altezza contenuta e scroll invisibile */
+#settings-modal .modal {
+    max-height: 78vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#settings-modal .modal::-webkit-scrollbar {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    #sprite-hub-panel {
+        z-index: 998 !important;
+    }
+}
+
 </style>
 
 </head>
@@ -13911,7 +14334,356 @@ body.retro-mode select option {
     background: #000800 !important;
     color: #33ff33 !important;
 }
+
+/* ================================
+   SPRITE HUB
+================================ */
+
+#sprite-hub {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 99990;
+    font-family: inherit;
+}
+
+#sprite-hub-trigger {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 1px solid rgba(120, 190, 255, .55);
+    background: linear-gradient(145deg, #243c60, #111b30);
+    color: #fff;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 24px rgba(0, 0, 0, .45),
+                0 0 18px rgba(75, 160, 255, .18);
+    transition: .2s ease;
+}
+
+#sprite-hub-trigger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 28px rgba(0, 0, 0, .5),
+                0 0 22px rgba(75, 160, 255, .3);
+}
+
+#sprite-hub-panel {
+    position: fixed;
+    left: 22px;
+    bottom: 88px;
+    width: 360px;
+    height: 460px;
+    max-width: calc(100vw - 28px);
+    max-height: calc(100vh - 110px);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(120, 190, 255, .3);
+    border-radius: 16px;
+    background: rgba(13, 20, 34, .97);
+    color: #edf4ff;
+    box-shadow: 0 14px 50px rgba(0, 0, 0, .55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+#sprite-hub-panel.open {
+    display: flex;
+}
+
+.sprite-hub-header {
+    min-height: 58px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(110deg, rgba(42, 91, 145, .35), rgba(30, 43, 68, .2));
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.sprite-hub-header:active {
+    cursor: grabbing;
+}
+
+.sprite-hub-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.sprite-hub-brand-icon {
+    font-size: 23px;
+}
+
+#sprite-hub-close {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.sprite-hub-tabs {
+    display: flex;
+    gap: 5px;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+
+.sprite-hub-tab {
+    flex: 1;
+    padding: 9px 5px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .045);
+    color: #aebbd0;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.sprite-hub-tab:hover {
+    background: rgba(255, 255, 255, .09);
+    color: #fff;
+}
+
+.sprite-hub-tab.active {
+    color: #fff;
+    background: rgba(65, 139, 220, .2);
+    border-color: rgba(100, 175, 255, .35);
+}
+
+.sprite-hub-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px;
+}
+
+.sprite-hub-page {
+    display: none;
+}
+
+.sprite-hub-page.active {
+    display: block;
+}
+
+.sprite-hub-page h3 {
+    margin: 0 0 9px;
+    font-size: 17px;
+}
+
+.sprite-hub-page p {
+    margin: 0;
+    color: #aebbd0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.sprite-hub-placeholder {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .035);
+    color: #c4d0e2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =================================
+   SPRITE ASSISTANT - FINAL UI
+================================= */
+
+/* Pulsante flottante */
+
+#sprite-hub-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
+}
+
+#sprite-hub-trigger img {
+    display: block;
+    width: 25px;
+    height: 25px;
+    max-width: 25px;
+    max-height: 25px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Logo nell'intestazione */
+
+.sprite-hub-brand img {
+    display: block;
+    width: 25px;
+    height: 25px;
+    max-width: 25px;
+    max-height: 25px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Pannello */
+
+#sprite-hub-panel {
+    overflow: hidden;
+}
+
+.sprite-hub-content {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+/* Chat */
+
+.sprite-assistant {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.sprite-assistant-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sprite-assistant-messages::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.sprite-assistant-message {
+    max-width: 90%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    flex-shrink: 0;
+}
+
+.sprite-assistant-message.bot {
+    align-self: flex-start;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.sprite-assistant-message.user {
+    align-self: flex-end;
+    background: rgba(65,139,220,.22);
+    border: 1px solid rgba(100,175,255,.22);
+}
+
+.sprite-assistant-message-label {
+    margin-bottom: 5px;
+    color: #91bfff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.sprite-assistant-message-text {
+    white-space: pre-line;
+}
+
+/* Indicatore di risposta */
+
+.sprite-assistant-message.typing {
+    opacity: .7;
+}
+
+/* Input sempre in fondo */
+
+.sprite-assistant-form {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    background: rgba(10,16,28,.98);
+}
+
+.sprite-assistant-form input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 9px;
+    outline: none;
+    background: rgba(255,255,255,.06);
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+}
+
+.sprite-assistant-form input:focus {
+    border-color: rgba(100,175,255,.65);
+}
+
+.sprite-assistant-form button {
+    width: 42px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 9px;
+    background: #347ac4;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.sprite-assistant-form button:hover {
+    background: #428edb;
+}
+
+@media (max-width: 600px) {
+    #sprite-hub {
+        left: 14px;
+        bottom: 14px;
+    }
+
+    #sprite-hub-panel {
+        left: 14px;
+        bottom: 78px;
+        width: calc(100vw - 28px);
+        height: min(460px, calc(100vh - 100px));
+    }
+}
+
 </style>
+
 <body>
 <div id="bg-layer-a" class="bg-layer" aria-hidden="true"></div>
 <div id="bg-layer-b" class="bg-layer" aria-hidden="true"></div>
@@ -14856,6 +15628,22 @@ body.retro-mode select option {
 			</div>
 		</div>
 
+	   <!-- SPRITE ASSISTANT TOGGLE -->
+
+		<div style="margin-bottom:20px; padding:12px; border-radius:12px; background:rgba(65,139,220,.08); border:1px solid rgba(100,175,255,.18);">
+
+			<label style="display:flex; align-items:center; gap:10px; font-weight:700; cursor:pointer;">
+				<input type="checkbox" id="sprite-assistant-toggle" checked>
+				<span data-i18n="settings_sprite_assistant">Sprite Assistant</span>
+			</label>
+
+			<div style="font-size:12px; color:var(--muted); margin-top:6px; margin-left:26px;"
+				 data-i18n="settings_sprite_assistant_desc">
+				Enable or disable the floating Sprite Assistant.
+			</div>
+
+		</div>
+		
        <!-- SPRITE COMPANION SELECTOR -->
 
 	   <div style="margin-bottom:16px;">
@@ -15480,10 +16268,18 @@ body.retro-mode select option {
     <div class="banner" role="banner">
       <button id="sidebar-toggle" class="btn-adaptive ghost">☰</button>
       <div class="brand" id="logo-brand">
-  			<img src="assets/icons/logo.png" class="site-logo site-logo-default" alt="Logo">
-  			<img src="assets/icons/logo-yay.png" class="site-logo site-logo-hover" alt="" aria-hidden="true">
-      </div>
-      <div class="title">
+		<img src="assets/icons/logo.png" class="site-logo site-logo-default" alt="Logo">
+		<img src="assets/icons/logo-yay.png" class="site-logo site-logo-hover" alt="" aria-hidden="true">
+	  </div>
+
+	  <button class="btn-adaptive ghost" id="btn-settings"
+			type="button"
+			title="Settings"
+			aria-label="Settings">
+		⚙
+	  </button>
+
+	  <div class="title">
         <div style="font-size:12px;color:var(--muted)" data-i18n="banner_sub">MY SPRITE COLLECTION</div>
         <div style="font-size:16px;font-weight:800" data-i18n="banner_title">CHAPTER 7 • SEASON 3</div>
       </div>
@@ -15699,7 +16495,6 @@ body.retro-mode select option {
 			<div class="dropdown" style="position:relative;">
 			  <button class="btn-adaptive ghost" id="btn-more" data-i18n="more">⋯ More</button>
 			  <div id="more-menu" style="display:none; position:absolute; right:0; top:100%; background:#0b1220; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:6px; z-index:1000; box-shadow:0 10px 30px rgba(0,0,0,0.5); min-width:200px;">
-				<button class="btn-adaptive ghost" id="btn-settings" data-i18n="settings" style="width:100%; text-align:left;">⚙️ Settings</button>
 				<button class="btn-adaptive ghost" id="btn-history-mobile" style="width:100%; text-align:left;"><span data-i18n="menu_history">Collection History</span></button>
 				<button class="btn-adaptive ghost" id="btn-shortcuts-mobile" data-i18n="shortcuts_mobile" style="width:100%; text-align:left;">⚡ Shortcuts</button>
 				<button class="btn-adaptive ghost" id="btn-codes-s4" data-i18n="lobby_codes" style="width:100%; text-align:left;">📋 Lobby Codes S4</button>
@@ -16001,6 +16796,71 @@ body.retro-mode select option {
 	</span>
   </div>
 </div><!-- /footer -->
+
+<!-- SPRITE HUB -->
+<div id="sprite-hub">
+
+    <button id="sprite-hub-trigger"
+            type="button"
+            aria-label="Open Sprite Assistant"
+            title="Sprite Assistant">
+        <img src="assets/icons/logo.png" alt="">
+    </button>
+
+    <section id="sprite-hub-panel"
+             role="dialog"
+             aria-label="Sprite Assistant"
+             aria-hidden="true">
+
+        <div class="sprite-hub-header" id="sprite-hub-drag">
+            <div class="sprite-hub-brand">
+                <img src="assets/icons/logo.png" alt="">
+                <span>SPRITE ASSISTANT</span>
+            </div>
+
+            <button id="sprite-hub-close"
+                    type="button"
+                    aria-label="Close">
+                ✕
+            </button>
+        </div>
+
+        <div class="sprite-hub-content">
+            <div class="sprite-assistant">
+
+                <div id="sprite-assistant-messages"
+                     class="sprite-assistant-messages"
+                     aria-live="polite">
+
+                    <div class="sprite-assistant-message bot">
+                        <div class="sprite-assistant-message-label">Sprite Assistant</div>
+                        <div class="sprite-assistant-message-text">
+                            Ciao! Sono lo Sprite Assistant. Posso aiutarti a utilizzare Fortnite Sprite Locker, gestire la tua collezione e trovare le funzioni del sito.
+                        </div>
+                    </div>
+
+                </div>
+
+                <form id="sprite-assistant-form" class="sprite-assistant-form">
+                    <input id="sprite-assistant-input"
+                           type="text"
+                           placeholder="Scrivi un messaggio..."
+                           autocomplete="off"
+                           maxlength="500"
+                           aria-label="Scrivi un messaggio">
+
+                    <button type="submit" aria-label="Invia messaggio">➤</button>
+                </form>
+
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- END SPRITE HUB -->
+
 <input type="file" id="file-import" accept="application/json" style="display:none">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
@@ -16103,6 +16963,879 @@ document.getElementById('settings-modal').addEventListener('click', function(e) 
         this.setAttribute('aria-hidden', 'true');
     }
 });
+
+// =========================================
+// 				SPRITE HUB
+// =========================================
+
+(function initSpriteHub() {
+
+    const panel = document.getElementById('sprite-hub-panel');
+    const trigger = document.getElementById('sprite-hub-trigger');
+    const close = document.getElementById('sprite-hub-close');
+    const drag = document.getElementById('sprite-hub-drag');
+
+    const messages = document.getElementById('sprite-assistant-messages');
+    const form = document.getElementById('sprite-assistant-form');
+    const input = document.getElementById('sprite-assistant-input');
+
+    if (!panel || !trigger || !close || !drag ||
+        !messages || !form || !input) return;
+
+    const POSITION_KEY = 'spriteHubPosition';
+
+	// =====================================
+	// SPRITE ASSISTANT ENABLE / DISABLE
+	// =====================================
+
+	const ASSISTANT_ENABLED_KEY = 'spriteAssistantEnabled';
+
+	const assistantToggle = document.getElementById('sprite-assistant-toggle');
+
+	function setAssistantEnabled(enabled) {
+
+		trigger.style.display = enabled ? '' : 'none';
+
+		if (!enabled) {
+			panel.classList.remove('open');
+			panel.setAttribute('aria-hidden', 'true');
+		}
+
+		try {
+			localStorage.setItem(ASSISTANT_ENABLED_KEY, enabled ? 'true' : 'false');
+		} catch (error) {}
+	}
+
+	const assistantEnabled =
+		localStorage.getItem(ASSISTANT_ENABLED_KEY) !== 'false';
+
+	if (assistantToggle) {
+		assistantToggle.checked = assistantEnabled;
+
+		assistantToggle.addEventListener('change', () => {
+			setAssistantEnabled(assistantToggle.checked);
+		});
+	}
+
+	setAssistantEnabled(assistantEnabled);
+
+    function getAssistantLanguage(message = '') {
+
+		const text = message.toLowerCase();
+
+		const italianWords = [
+			'come', 'cosa', 'quale', 'quali', 'dove',
+			'quando', 'perche', 'perché', 'quanto',
+			'vorrei', 'posso', 'puoi', 'devo',
+			'spiegami', 'dimmi', 'mostrami',
+			'funziona', 'serve', 'utilizzare',
+			'aprire', 'fare', 'usare', 'collezione',
+			'giardino', 'regali', 'tesori', 'mappa',
+			'impostazioni', 'varianti', 'masteria',
+			'grazie', 'ciao', 'salve', 'aiuto',
+			'attivare', 'disattivare', 'calcolatrice',
+			'scorciatoie', 'compagno', 'personaggio'
+		];
+
+		const englishWords = [
+			'what', 'how', 'where', 'when', 'which',
+			'why', 'can', 'could', 'would', 'should',
+			'explain', 'show me', 'tell me',
+			'feature', 'garden', 'gifts', 'treasure',
+			'map', 'settings', 'variants', 'collection',
+			'help', 'thanks', 'hello', 'open',
+			'enable', 'disable', 'calculator',
+			'shortcuts', 'companion'
+		];
+
+		const italianScore = italianWords.filter(word =>
+			new RegExp('\\b' + word + '\\b', 'i').test(text)
+		).length;
+
+		const englishScore = englishWords.filter(word =>
+			new RegExp('\\b' + word + '\\b', 'i').test(text)
+		).length;
+
+		if (italianScore > englishScore) return 'it';
+		if (englishScore > italianScore) return 'en';
+
+		return currentLang === 'it' ? 'it' : 'en';
+	}
+
+	const isItalian = () => getAssistantLanguage();
+
+    // =====================================
+    // APERTURA E CHIUSURA
+    // =====================================
+
+    function scrollToBottom() {
+        requestAnimationFrame(() => {
+            messages.scrollTop = messages.scrollHeight;
+        });
+    }
+
+    function openHub() {
+        panel.classList.add('open');
+        panel.setAttribute('aria-hidden', 'false');
+
+        // Aspetta che il pannello sia visibile prima di posizionare lo scroll.
+        requestAnimationFrame(() => {
+            scrollToBottom();
+            input.focus({ preventScroll: true });
+        });
+    }
+
+    function closeHub() {
+        panel.classList.remove('open');
+        panel.setAttribute('aria-hidden', 'true');
+    }
+
+    trigger.addEventListener('click', () => {
+        if (panel.classList.contains('open')) {
+            closeHub();
+        } else {
+            openHub();
+        }
+    });
+
+    close.addEventListener('click', closeHub);
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && panel.classList.contains('open')) {
+            closeHub();
+        }
+    });
+
+    // =====================================
+    // MESSAGGI
+    // =====================================
+
+    function addMessage(text, sender) {
+        const message = document.createElement('div');
+        message.className = 'sprite-assistant-message ' + sender;
+
+        const label = document.createElement('div');
+        label.className = 'sprite-assistant-message-label';
+        label.textContent = sender === 'bot'
+            ? 'Sprite Assistant'
+            : (isItalian() === 'it' ? 'Tu' : 'You');
+
+        const content = document.createElement('div');
+        content.className = 'sprite-assistant-message-text';
+        content.textContent = text;
+
+        message.appendChild(label);
+        message.appendChild(content);
+        messages.appendChild(message);
+
+        scrollToBottom();
+
+        return message;
+    }
+
+    function showTyping() {
+        const typing = document.createElement('div');
+        typing.className = 'sprite-assistant-message bot typing';
+        typing.textContent = isItalian() === 'it'
+			? 'Sprite Assistant sta scrivendo ...'
+			: 'Sprite Assistant is typing ...'
+
+        messages.appendChild(typing);
+        scrollToBottom();
+
+        return typing;
+    }
+
+    // =====================================
+    // RICONOSCIMENTO DELLE RICHIESTE
+    // =====================================
+    
+	
+	function getAssistantResponse(message) {
+
+		const lang = getAssistantLanguage(message);
+		const it = lang === 'it';
+
+		const text = message
+			.toLowerCase()
+			.normalize('NFD')
+			.replace(/[\u0300-\u036f]/g, '')
+			.replace(/[^\w\s]/g, ' ')
+			.replace(/\s+/g, ' ')
+			.trim();
+
+		function has(...words) {
+			return words.some(word => {
+				const normalized = word
+					.toLowerCase()
+					.normalize('NFD')
+					.replace(/[\u0300-\u036f]/g, '');
+
+				return text.includes(normalized);
+			});
+		}
+
+		const answers = [
+
+			// =====================================
+			// SALUTI E AIUTO
+			// =====================================
+
+			{
+				match: () => has('ciao', 'hello', 'hi', 'salve', 'hey'),
+				it: 'Ciao! Sono lo Sprite Assistant. Conosco le principali funzionalità di Fortnite Sprite Locker e posso spiegarti come utilizzarle, dove trovarle e quali opzioni offrono.\n\nPuoi chiedermi informazioni su Sprite Garden, Overrides, Sprite Studio, Companion, Dust Calculator, Map, Winterfest, Sprite-Man e molto altro!',
+				en: 'Hello! I am the Sprite Assistant. I can explain the main Fortnite Sprite Locker features, where to find them and how to use them.\n\nAsk me about Sprite Garden, Overrides, Sprite Studio, Companion, Dust Calculator, Map, Winterfest, Sprite-Man and much more!'
+			},
+
+			{
+				match: () => has('cosa sai fare', 'cosa puoi fare', 'what can you do', 'help', 'aiuto', 'funzionalita', 'funzionalità', 'features'),
+				it: 'Posso spiegarti praticamente tutte le aree principali del sito:\n\nCOLLEZIONE\n• Sprite, varianti e Mastery\n• Rarità, stagioni e filtri\n• Import, Export e Compare\n• Stats e History\n\nSTRUMENTI\n• Sprite Dust Calculator\n• Sprite Studio\n• Interactive Map\n• Treasure Checklist\n• Lobby Codes\n• Overrides List\n\nPERSONALIZZAZIONE\n• Sprite Companion\n• Mastery Pod / Backbling\n• Sprite Backgrounds\n• Profilo\n\nEXTRA\n• Sprite Garden\n• Winterfest Gifts\n• Sprite-Man\n• Easter egg e modalità segrete\n• Shortcuts e SFX\n\nPuoi chiedermi anche una spiegazione dettagliata di una singola funzione.',
+				en: 'I can explain the main areas of the website:\n\nCOLLECTION\n• Sprites, variants and Mastery\n• Rarities, seasons and filters\n• Import, Export and Compare\n• Stats and History\n\nTOOLS\n• Sprite Dust Calculator\n• Sprite Studio\n• Interactive Map\n• Treasure Checklist\n• Lobby Codes\n• Overrides List\n\nCUSTOMIZATION\n• Sprite Companion\n• Mastery Pod / Backbling\n• Sprite Backgrounds\n• Profile\n\nEXTRAS\n• Sprite Garden\n• Winterfest Gifts\n• Sprite-Man\n• Easter eggs and secret modes\n• Shortcuts and SFX\n\nYou can also ask for a detailed explanation of any individual feature.'
+			},
+
+			// =====================================
+			// OVERRIDES
+			// =====================================
+
+			{
+				match: () => has('lista override', 'override', 'overrides', 'potenziamento', 'potenziamenti'),
+				it: 'Gli Overrides sono una raccolta di modificatori speciali legati a Chapter 7 Season 4.\n\nOgni Override rappresenta un effetto o un vantaggio particolare, con un nome, un\'immagine e una descrizione. Puoi consultare l\'elenco completo tramite More → Overrides List oppure premendo O sulla tastiera.\n\nLa lista contiene 24 Override, tra cui Big Loot, Constant Heal, Extra Life, Loot Hack, More XP, Overshield, Sonic Speed, Prop Hunt, Dynamic Storm e Health Siphon.\n\nLa Override List è disponibile soltanto quando il filtro stagione è impostato su All Seasons oppure Chapter 7 Season 4. Puoi utilizzare la ricerca nella finestra per trovare rapidamente un Override specifico. La lista serve a consultare gli effetti: non attiva direttamente i modificatori in Fortnite.',
+				en: 'Overrides are a collection of special modifiers associated with Chapter 7 Season 4.\n\nEach Override represents a particular effect or advantage, with its own name, image and description. Open More → Overrides List or press O to browse them.\n\nThe list contains 24 Overrides, including Big Loot, Constant Heal, Extra Life, Loot Hack, More XP, Overshield, Sonic Speed, Prop Hunt, Dynamic Storm and Health Siphon.\n\nUse the search field to find a specific Override. This list is a reference guide; it does not activate modifiers inside Fortnite.'
+			},
+
+			// =====================================
+			// SPRITE GARDEN
+			// =====================================
+
+			{
+				match: () => has('garden', 'giardino', 'sprite garden', 'giardino degli spiritelli', 'giardino sprite', 'il mio giardino'),
+				it: 'Sprite Garden, chiamato anche Giardino degli Spiritelli, è una rappresentazione interattiva della tua collezione.\n\nIl giardino cresce e si arricchisce man mano che acquisisci nuovi Spiritelli: più Spiritelli raccogli, più il tuo giardino si sviluppa. Non è quindi una semplice visualizzazione statica, ma riflette i progressi della tua collezione.\n\nCOME APRIRLO\n• More → Sprite Garden\n• Premi G sulla tastiera\n• Su dispositivi touch puoi fare doppio tap sul logo del sito.\n\nIl giardino è collegato alla stagione selezionata nel filtro principale. Puoi chiuderlo con la X oppure premendo Escape.',
+				en: 'Sprite Garden is an interactive representation of your collection.\n\nThe garden is generated according to the season selected in the main season filter. When opened, the website reads the current season, updates the title and then display.\n\nHOW TO OPEN IT\n• More → Sprite Garden\n• Press G\n• On touch devices, double-tap the website logo.\n\nIts content is connected to your collection rather than being a static list. Close it using the X button or Escape.\n\nTo view a different garden, change the season in the main selector first.'
+			},
+
+			// =====================================
+			// WINTERFEST
+			// =====================================
+
+			{
+				match: () => has('winterfest', 'regali di natale', 'regali natalizi', 'natale', 'christmas gifts', 'winterfest gifts', 'presents', 'evento natalizio'),
+				it: 'Winterfest Gifts è la sezione dedicata all\'immagine dei regali dell\'evento natalizio di Chapter 8 Season 1.\n\nCOME APRIRLA\n• More → Winterfest Gifts\n• Premi W sulla tastiera.\n\nLa funzione è disponibile soltanto quando il filtro stagione è impostato su C8S1 oppure All Seasons. Se selezioni un\'altra stagione, il sito mostra un avviso e non apre l\'overlay.\n\nLa finestra mostra l\'immagine dedicata ai regali Winterfest. Puoi chiuderla con la X oppure cliccando fuori dall\'area del contenuto.',
+				en: 'Winterfest Gifts is the section dedicated to the Christmas event gifts image for Chapter 8 Season 1.\n\nHOW TO OPEN IT\n• More → Winterfest Gifts\n• Press W.\n\nThe feature is available only when the season filter is set to C8S1 or All Seasons. Selecting another season displays a warning instead of opening the overlay.\n\nThe window displays the dedicated Winterfest gifts image. Close it using the X or by clicking outside the content area.'
+			},
+
+			// =====================================
+			// SPRITE COMPANION
+			// =====================================
+
+			{
+				match: () => has('companion', 'sprite companion', 'mascotte', 'compagno', 'sprite che si muove'),
+				it: 'Sprite Companion è il piccolo Sprite che puoi mostrare sullo schermo mentre utilizzi il sito.\n\nPer configurarlo:\n1. Apri More → Settings.\n2. Scegli il Companion dal selettore degli Sprite.\n3. Seleziona una modalità di animazione.\n4. Attiva o disattiva Show Companion per mostrarlo o nasconderlo.\n\nLE QUATTRO MODALITÀ\n\n• Floating: lo Sprite fluttua delicatamente sul posto.\n• DVD Bounce: rimbalza sullo schermo cambiando direzione.\n• Idle: rimane fermo e ogni tanto esegue piccoli movimenti.\n• Wander: esplora casualmente lo schermo.\n\nLa selezione dello Sprite e la modalità vengono gestite dalle impostazioni del Companion.',
+				en: 'Sprite Companion is a small Sprite that can appear on your screen while using the website.\n\nTo configure it:\n1. Open More → Settings.\n2. Choose a Companion using the Sprite selector.\n3. Select an animation mode.\n4. Toggle Show Companion to display or hide it.\n\nTHE FOUR MODES\n\n• Floating: gently floats in place.\n• DVD Bounce: bounces around the screen.\n• Idle: stays still and occasionally moves.\n• Wander: randomly explores the screen.\n\nThe selected Sprite and animation mode are managed through Companion settings.'
+			},
+
+			// =====================================
+			// DUST CALCULATOR
+			// =====================================
+
+			{
+				match: () => has('dust calculator', 'dust', 'calcolatrice', 'calcolatore', 'risummon', 'resummon', 'polvere'),
+				it: 'Sprite Dust Calculator serve a calcolare quanta Sprite Dust ti occorre per risummonare le varianti.\n\nCOME SI USA\n1. Apri More → Sprite Dust Calculator oppure premi C.\n2. Seleziona le varianti che vuoi risummonare.\n3. Controlla il riepilogo delle varianti selezionate.\n4. Verifica il costo totale.\n5. Inserisci o controlla la quantità di Dust disponibile.\n\nLa finestra mostra tre valori fondamentali:\n• Variants selected: quante varianti hai selezionato.\n• Resummon Cost: il costo complessivo.\n• Missing Dust: quanta Dust ti manca per coprire il costo.\n\nPuoi usare Clear selection per azzerare la selezione e ricominciare il calcolo.',
+				en: 'Sprite Dust Calculator helps calculate how much Sprite Dust you need to resummon variants.\n\nHOW TO USE IT\n1. Open More → Sprite Dust Calculator or press C.\n2. Select the variants you want to resummon.\n3. Review the selected variants summary.\n4. Check the total cost.\n5. Check how much Dust you currently have.\n\nThe calculator displays three important values:\n• Variants selected: the number of selected variants.\n• Resummon Cost: the total cost.\n• Missing Dust: how much more Dust you need.\n\nUse Clear selection to reset the selection and start again.'
+			},
+
+			// =====================================
+			// MAP
+			// =====================================
+
+			{
+				match: () => has('map', 'mappa', 'interactive map', 'cartina'),
+				it: 'La Interactive Map permette di visualizzare le mappe delle diverse stagioni e aggiungere annotazioni personalizzate.\n\nSTAGIONI DISPONIBILI\n• C6S1 – Hunters\n• C6S3 – Super\n• C7S3 – Runners\n• C7S4 – Override\n• C7S5 – Treasure Hunters\n• C8S1 – INFINITE\n\nSTRUMENTI\n• Zoom In e Zoom Out per ingrandire o ridurre.\n• Pan per spostare la mappa.\n• Reset per ripristinare la visualizzazione.\n• Line per disegnare linee.\n• Marker per inserire indicatori.\n• Eraser per cancellare.\n• Undo per annullare l\'ultima modifica.\n• Clear per cancellare i disegni.\n\nPuoi anche filtrare le categorie dei marker ed esportare la mappa in JSON, PNG o JPG. È disponibile anche l\'importazione dei dati JSON.\n\nAprila da More → Map oppure premi M.',
+				en: 'Interactive Map lets you view maps from different seasons and add custom annotations.\n\nAVAILABLE SEASONS\n• C6S1 – Hunters\n• C6S3 – Super\n• C7S3 – Runners\n• C7S4 – Override\n• C7S5 – Treasure Hunters\n• C8S1 – INFINITE\n\nTOOLS\n• Zoom In and Zoom Out to change magnification.\n• Pan to move around the map.\n• Reset to restore the view.\n• Line to draw lines.\n• Marker to add markers.\n• Eraser to erase.\n• Undo to undo the last change.\n• Clear to remove drawings.\n\nYou can filter marker categories and export the map as JSON, PNG or JPG. JSON map data can also be imported.\n\nOpen it through More → Map or press M.'
+			},
+
+			// =====================================
+			// BACKBLING / MASTERY POD
+			// =====================================
+
+			{
+				match: () => has('backbling', 'back bling', 'mastery pod', 'pod', 'schienale', 'zaino', 'zaino della maestria', 'zaino mastery', 'zaini'),
+				it: 'Mastery Pod è la visualizzazione dedicata al Back Bling della collezione.\n\nMostra un personaggio e il relativo elemento Back Bling, con la possibilità di visualizzare lo Sprite selezionato nell\'anteprima.\n\nPuoi aprirlo con P oppure tramite More → Mastery Pod. La finestra permette di visualizzare il Back Bling e cambiare la selezione disponibile.\n\nNon va confuso con il normale Sprite Companion: il Companion è un elemento animato che si muove sullo schermo, mentre il Mastery Pod è una visualizzazione della collezione.',
+				en: 'Mastery Pod is the collection\'s dedicated Back Bling display.\n\nIt shows a character and its Back Bling, with an option to preview the selected Sprite inside it.\n\nOpen it by pressing P or through More → Mastery Pod. The window lets you view the Back Bling and change the available selection.\n\nDo not confuse it with Sprite Companion: Companion is an animated character moving around the screen, while Mastery Pod is a collection display.'
+			},
+
+			// =====================================
+			// LOBBY CODES
+			// =====================================
+
+			{
+				match: () => has('lobby codes', 'lobby code', 'codici lobby', 'codici', 'codice lobby', 'lista codici'),
+				it: 'Lobby Codes è una raccolta di codici associati a Chapter 7 Season 4.\n\nLa finestra mostra i codici da utilizzare nella lobby per ottenere ricompense speciali. Puoi aprirla da More → Lobby Codes S4 oppure premendo Y.\n\nAttenzione: il sito raccoglie e mostra i codici, ma non li inserisce automaticamente nel gioco. Devi utilizzarli direttamente nella lobby secondo le modalità previste.',
+				en: 'Lobby Codes is a collection of codes associated with Chapter 7 Season 4.\n\nThe window displays codes to use in the lobby to unlock special rewards. Open it through More → Lobby Codes S4 or press Y.\n\nThe website displays the codes but does not automatically enter them in the game. You must use them directly in the lobby.'
+			},
+
+			// =====================================
+			// TREASURE CHECKLIST
+			// =====================================
+
+			{
+				match: () => has('treasure', 'treasures', 'tesoro', 'tesori', 'treasure checklist', 'lista tesori'),
+				it: 'Treasure Checklist è lo strumento dedicato alla caccia ai tesori di Chapter 7 Season 5. La funzione è disponibile soltanto quando il filtro stagione è impostato su All Seasons oppure Chapter 7 Season 5.\n\nLa checklist organizza i tesori per settimana e include anche una sezione per l\'evento finale. Ogni settimana può avere uno stato: live, upcoming oppure ended.\n\nPuoi consultare le informazioni dei tesori e segnare gli elementi già completati. Le selezioni vengono salvate nel browser tramite localStorage, quindi restano disponibili sullo stesso dispositivo e browser.\n\nPuoi aprirla da More → Lista Tesori oppure utilizzare la scorciatoia T solo per il Secret Overlay C7S5: non confondere le due funzioni.',
+				en: 'Treasure Checklist is the tool dedicated to the Chapter 7 Season 5 treasure hunt.\n\nThe checklist organizes treasures by week and also includes a final event section. Each week can have a status: live, upcoming or ended.\n\nYou can review treasure information and mark completed items. Your selections are saved in browser localStorage, so they remain available on the same browser and device.\n\nOpen it through More → Lista Tesori. The T shortcut opens the separate C7S5 Secret Overlay, not the checklist itself.'
+			},
+
+			// =====================================
+			// SPRITE STUDIO
+			// =====================================
+
+			{
+				match: () => has('sprite studio', 'studio', 'poster', 'manifesto'),
+				it: 'Sprite Studio permette di creare un poster personalizzato della tua collezione.\n\nPuoi personalizzare:\n• Formato: Post, Story, Card, Banner e Square Small.\n• Sprite e variante da mostrare.\n• Titolo e sottotitolo.\n• Font e colori.\n• Sfondo, anche personalizzato.\n• Cornici e relativi colori.\n• Effetti, scintille e vignettatura.\n• Badge di rarità e stagione.\n• Statistiche e lista varianti.\n• Profilo e posizione dell\'avatar.\n\nL\'anteprima viene aggiornata mentre modifichi i controlli. Al termine puoi scaricare il poster in PNG oppure utilizzare Copy per copiarlo.\n\nAprilo da More → Sprite Studio oppure premi Shift + S.',
+				en: 'Sprite Studio lets you create a custom collection poster.\n\nYou can customize:\n• Format: Post, Story, Card, Banner and Square Small.\n• Sprite and variant.\n• Title and subtitle.\n• Fonts and colors.\n• Background, including custom images.\n• Frames and frame colors.\n• Effects, sparkles and vignette.\n• Rarity and season badges.\n• Statistics and variant list.\n• Profile and avatar position.\n\nThe preview updates as you change the controls. When finished, download the poster as PNG or use Copy to copy it.\n\nOpen it through More → Sprite Studio or press Shift + S.'
+			},
+
+			// =====================================
+			// SPRITE-MAN
+			// =====================================
+
+			{
+				match: () => has('sprite man', 'spriteman', 'sprite-man', 'minigioco', 'mini gioco', 'arcade', 'gioco', 'pac-man', 'pacman'),
+				it: 'Sprite-Man è un minigioco arcade integrato in Fortnite Sprite Locker ispirato a Pac-Man.\n\nIl gioco utilizza una griglia e una partita a tempo, con vite, punteggio, nemici, oggetti da raccogliere e power-up.\n\nI power-up disponibili nel codice includono:\n• Speed: aumenta temporaneamente la velocità.\n• Freeze: blocca temporaneamente i nemici.\n• Shield: fornisce protezione.\n\nLa partita standard ha una durata di 60 secondi e tre vite. Puoi muoverti con WASD o con le frecce direzionali; su dispositivi touch sono disponibili i controlli direzionali sullo schermo.\n\nIl gioco tiene traccia del punteggio migliore. Puoi chiuderlo con Escape o con il pulsante X.',
+				en: 'Sprite-Man is an arcade mini-game integrated into Fortnite Sprite Locker inspired by Pac-Man.\n\nIt uses a grid-based timed game with lives, score, enemies, collectible items and power-ups.\n\nPower-ups in the code include:\n• Speed: temporarily increases movement speed.\n• Freeze: temporarily freezes enemies.\n• Shield: provides protection.\n\nA standard round lasts 60 seconds and starts with three lives. Move using WASD or the arrow keys; touch devices have on-screen directional controls.\n\nThe game tracks your best score. Close it with Escape or the X button.'
+			},
+
+			// =====================================
+			// SHORTCUTS
+			// =====================================
+
+			{
+				match: () => has('shortcut', 'shortcuts', 'scorciatoie', 'tasti rapidi', 'keyboard', 'tastiera', 'touch'),
+				it: 'Queste sono le scorciatoie principali del sito:\n\n← / → : Sprite precedente o successivo.\n↑ / ↓ : Cambia variante.\nSpace : Attiva o disattiva la variante.\nR : Sprite masterizzato casuale.\nU : Riproduci o metti in pausa gli SFX.\nShift + M : Attiva o disattiva Mastered.\nL : Alterna Grid e Locker.\nS : Porta il cursore sulla ricerca.\nShift + S : Apre Sprite Studio.\nI : Apre Stats.\nA : Apre Achievements.\nE : Apre Export.\nG : Apre Sprite Garden.\nH : Apre Collection History.\nM : Apre Map.\nP : Apre Mastery Pod.\nC : Apre Sprite Dust Calculator.\nO : Apre Overrides List.\nT : Secret Overlay C7S5.\nY : Lobby Codes S4.\nW : Winterfest Gifts C8S1.\n\nAltre combinazioni:\n• Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A.\n• Ctrl + Alt + R: Retro Mode S4.\n• Ctrl + Alt + G: Golden Mode S5.\n• Ctrl + Alt + S: Snowfall C8S1.\n• Ctrl + Z: Undo.\n• Ctrl + Y: Redo.\n• ?: Mostra questo menu.',
+				en: 'Here are the main website shortcuts:\n\n← / → : Previous or next Sprite.\n↑ / ↓ : Change variant.\nSpace : Toggle variant.\nR : Random mastered Sprite.\nU : Play or pause SFX.\nShift + M : Toggle Mastered.\nL : Toggle Grid and Locker.\nS : Focus search.\nShift + S : Open Sprite Studio.\nI : Open Stats.\nA : Open Achievements.\nE : Open Export.\nG : Open Sprite Garden.\nH : Open Collection History.\nM : Open Map.\nP : Open Mastery Pod.\nC : Open Sprite Dust Calculator.\nO : Open Overrides List.\nT : C7S5 Secret Overlay.\nY : Lobby Codes S4.\nW : Winterfest Gifts C8S1.\n\nOther combinations:\n• Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A.\n• Ctrl + Alt + R: Retro Mode S4.\n• Ctrl + Alt + G: Golden Mode S5.\n• Ctrl + Alt + S: Snowfall C8S1.\n• Ctrl + Z: Undo.\n• Ctrl + Y: Redo.\n• ?: Show this menu.'
+			},
+
+			// =====================================
+			// SFX
+			// =====================================
+
+			{
+				match: () => has('sfx', 'sound effects', 'effetti sonori', 'suoni', 'audio'),
+				it: 'Gli SFX sono gli effetti sonori riprodotti dal sito durante determinate interazioni e animazioni.\n\nPuoi controllare il volume da More → Settings. La scorciatoia U permette di riprodurre o mettere in pausa gli SFX.\n\nIl volume globale viene applicato agli elementi audio e video del sito. Puoi quindi abbassarlo o disattivarlo senza modificare le impostazioni audio di Fortnite.',
+				en: 'SFX are the sound effects played by the website during certain interactions and animations.\n\nYou can control the volume through More → Settings. The U shortcut plays or pauses SFX.\n\nThe global volume is applied to the website audio and video elements, so you can lower or mute it without changing Fortnite audio settings.'
+			},
+
+			// =====================================
+			// EASTER EGGS
+			// =====================================
+
+			{
+				match: () => has('easter egg', 'easter eggs', 'segreto', 'segreti', 'konami', 'retro mode', 'golden mode', 'snowfall', 'neve'),
+				it: 'Sprite Locker contiene diversi Easter egg e modalità segrete legate alle stagioni.\n\n• Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A. Permette di attivare l\'overlay segreto della stagione riconosciuta.\n• Retro Mode: Ctrl + Alt + R, disponibile per C7S4.\n• Golden Mode: Ctrl + Alt + G, disponibile per C7S5.\n• Snowfall: Ctrl + Alt + S, disponibile per C8S1.\n\nSu mobile alcune modalità possono essere attivate toccando il footer della stagione corrispondente.\n\nQueste funzioni dipendono dalla stagione selezionata: se non sei nella stagione corretta, il sito potrebbe non attivarle.',
+				en: 'Sprite Locker contains several Easter eggs and secret modes linked to specific seasons.\n\n• Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A. Activates the secret overlay for the recognized season.\n• Retro Mode: Ctrl + Alt + R, available for C7S4.\n• Golden Mode: Ctrl + Alt + G, available for C7S5.\n• Snowfall: Ctrl + Alt + S, available for C8S1.\n\nOn mobile, some modes can be activated by tapping the footer season label.\n\nThese features depend on the selected season and may not activate when another season is selected.'
+			},
+
+			// =====================================
+			// CONDIVISIONE COLLEZIONE
+			// =====================================
+
+			{
+				match: () => has(
+					'condividere', 'condivido', 'condividi',
+					'condivisione', 'condividere la collezione',
+					'mandare la collezione', 'inviare la collezione',
+					'mandare i miei sprite', 'inviare i miei sprite',
+					'link condiviso', 'link condivisibile',
+					'share link', 'share collection',
+					'condividere con un amico', 'amico',
+					'passare la collezione', 'share', 'share to my friend',
+					'share my collection', 'collection'
+				),
+				it: 'Puoi condividere la tua collezione con altre persone tramite un link, senza dover necessariamente inviare un file JSON.\n\nCOME CREARE IL LINK\n1. Apri il menu Export.\n2. Scendi alla sezione Community.\n3. Seleziona Copy share link.\n4. Invia il link copiato al tuo amico.\n\nCOME PUÒ USARLO IL TUO AMICO\nCi sono due possibilità:\n• Può aprire direttamente il link: il sito riconosce automaticamente la collezione condivisa e mostra la finestra Import & Compare.\n• Può copiare il link, aprire Export → Data → Import from link e incollarlo.\n\nIl link contiene i dati della collezione condivisa, quindi è un metodo pratico per mostrare i propri progressi e confrontarli con quelli di un amico.',
+				en: 'You can share your collection with other people using a link. You do not necessarily need to send a JSON file.\n\nHOW TO CREATE A LINK\n1. Open the Export menu.\n2. Go to the Community section.\n3. Select Copy share link.\n4. Send the copied link to your friend.\n\nHOW YOUR FRIEND CAN USE IT\nThere are two possibilities:\n• They can open the link directly: the website automatically recognizes the shared collection and displays the Import & Compare window.\n• They can copy the link, open Export → Data → Import from link and paste it.\n\nThe link contains the shared collection data, making it an easy way to show your progress and compare collections with a friend.'
+			},
+
+			// =====================================
+			// CONFRONTO COLLEZIONI
+			// =====================================
+
+			{
+				match: () => has(
+					'confronta', 'confrontare', 'confronto',
+					'confrontare le collezioni',
+					'confronto collezione', 'compare',
+					'compare collection', 'import & compare',
+					'import and compare', 'differenze',
+					'differenze tra collezioni',
+					'cosa ha lui', 'cosa ha lei',
+					'cosa ha il mio amico',
+					'cosa mi manca', 'cosa gli manca',
+					'cosa abbiamo in comune',
+					'sprite in comune', 'sprite che non ho',
+					'varianti che mi mancano',
+					'collezione del mio amico', 'differences',
+					'variants i need'
+				),
+				it: 'Import & Compare Collection permette di confrontare la tua collezione con quella di un\'altra persona.\n\nCOME AVVIARE IL CONFRONTO\n1. Ottieni il link condiviso dell\'altra persona oppure il suo file JSON.\n2. Apri Export → Data.\n3. Se usi un link, seleziona Import from link e incollalo. Se hai un file, seleziona Import JSON.\n4. Il sito calcola automaticamente le differenze e apre la finestra Import & Compare Collection.\n\nCOSA MOSTRA\n• New: le varianti presenti nella collezione importata che non possiedi.\n• Lost: le varianti che possiedi tu ma che non risultano nella collezione importata.\n• Shared: le varianti possedute da entrambi.\n\nPuoi utilizzare i filtri per stagione, rarità e variante e aprire i gruppi per esaminare i risultati.\n\nCOSA FANNO I DUE PULSANTI\n• Merge: aggiunge le nuove varianti selezionate, mantenendo quelle che possiedi già.\n• Replace all: sostituisce i progressi della tua collezione con quelli della collezione importata. Fai attenzione: le varianti che possiedi soltanto tu possono essere rimosse.\n\nPuoi anche annullare l\'operazione senza importare nulla.',
+				en: 'Import & Compare Collection lets you compare your collection with another person\'s collection.\n\nHOW TO START A COMPARISON\n1. Get the other person\'s shared link or JSON file.\n2. Open Export → Data.\n3. If you have a link, select Import from link and paste it. If you have a file, select Import JSON.\n4. The website automatically calculates the differences and opens the Import & Compare Collection window.\n\nWHAT IT SHOWS\n• New: variants in the imported collection that you do not own.\n• Lost: variants you own that are not present in the imported collection.\n• Shared: variants owned by both collections.\n\nYou can filter the results by season, rarity and variant and expand the groups to inspect them.\n\nWHAT THE TWO BUTTONS DO\n• Merge: adds the selected new variants while keeping the ones you already own.\n• Replace all: replaces your collection progress with the imported collection. Be careful: variants owned only by you may be removed.\n\nYou can also cancel without importing anything.'
+			},
+
+			// =====================================
+			// IMPORT / EXPORT
+			// =====================================
+
+			{
+				match: () => has('export', 'esportare', 'esporta', 'esporto', 'backup', 'json'),
+				it: 'Il menu Export offre diverse possibilità:\n\n• Export Image: crea un\'immagine della collezione.\n• Entire collection: esporta l\'intera collezione.\n• Missing only: esporta soltanto gli Sprite mancanti.\n• Current sprite: esporta lo Sprite attualmente selezionato.\n• Export JSON: esporta i dati della collezione.\n\nPuoi inoltre generare un link condivisibile con Copy share link.\n\nPer un backup completo dei tuoi progressi, utilizza Export JSON.',
+				en: 'The Export menu offers several options:\n\n• Export Image: creates a collection image.\n• Entire collection: exports the entire collection.\n• Missing only: exports only missing Sprites.\n• Current sprite: exports the currently selected Sprite.\n• Export JSON: exports collection data.\n\nYou can also generate a shareable link using Copy share link.\n\nFor a complete progress backup, use Export JSON.'
+			},
+
+			{
+				match: () => has('import', 'importare', 'importa', 'import json'),
+				it: 'Import JSON permette di caricare un backup della collezione precedentemente esportato.\n\nSeleziona il file JSON e verifica i dati prima di confermare. Per confrontare due collezioni e decidere quali dati mantenere, puoi usare Import & Compare Collection, che offre Merge e Replace all.\n\nMerge unisce i dati, mentre Replace all sostituisce la collezione corrente: controlla sempre attentamente prima di procedere.',
+				en: 'Import JSON lets you load a previously exported collection backup.\n\nSelect the JSON file and review its data before confirming. To compare two collections and choose what to keep, use Import & Compare Collection, which offers Merge and Replace all.\n\nMerge combines data, while Replace all replaces the current collection. Always review the operation before proceeding.'
+			},
+
+			// =====================================
+			// MASTERY
+			// =====================================
+
+			{
+				match: () => has('mastery', 'masterizzato', 'masterizzati', 'mastered', 'livello', 'level', 'padroneggiato'),
+				it: 'La Mastery è il sistema di progressione degli Sprite che supportano i livelli.\n\nNella scheda dello Sprite puoi vedere il livello corrente, da 1 a 5, e i progressi associati. Il sito permette di contrassegnare gli Sprite come Mastered e di nascondere quelli già completati tramite l\'opzione Hide mastered.\n\nPuoi anche ordinare la collezione per Mastery, dal valore più alto al più basso o viceversa.\n\nAttenzione: non tutti gli Sprite hanno necessariamente varianti o livelli di Mastery. Alcuni sono indicati come consumable sprite e non prevedono progressione.',
+				en: 'Mastery is the progression system for Sprites that support levels.\n\nIn a Sprite details panel you can see its current level, from 1 to 5, and its related progress. The website lets you mark Sprites as Mastered and hide completed ones using Hide mastered.\n\nYou can also sort the collection by Mastery, from highest to lowest or vice versa.\n\nNot every Sprite necessarily has variants or Mastery levels. Some are marked as consumable Sprites and do not support progression.'
+			},
+
+			// =====================================
+			// STATS E HISTORY
+			// =====================================
+
+			{
+				match: () => has('stats', 'statistiche', 'statistica', 'statistics', 'progressi', 'progresso'),
+				it: 'Stats mostra una panoramica dei progressi della tua collezione. Puoi aprirla con I oppure dal pulsante Stats nei controlli principali.\n\nLa schermata riassume i dati di completamento della collezione e permette di avere una visione generale dei tuoi risultati.',
+				en: 'Stats provides an overview of your collection progress. Open it with I or through the Stats button in the main controls.\n\nThe screen summarizes collection completion data and gives you an overview of your results.'
+			},
+
+			{
+				match: () => has('history', 'cronologia', 'undo', 'redo', 'annullare', 'annulla'),
+				it: 'Collection History permette di consultare le modifiche effettuate alla collezione.\n\nPuoi aprirla con H oppure da More → Collection History. Il sito supporta anche Undo e Redo:\n\n• Ctrl + Z: annulla l\'ultima modifica.\n• Ctrl + Y: ripristina la modifica annullata.\n\nLa cronologia è utile per controllare le operazioni recenti e recuperare un cambiamento effettuato per errore.',
+				en: 'Collection History lets you review changes made to your collection.\n\nOpen it with H or through More → Collection History. The website also supports Undo and Redo:\n\n• Ctrl + Z: undo the last change.\n• Ctrl + Y: redo an undone change.\n\nHistory is useful for reviewing recent operations and recovering from accidental changes.'
+			},
+
+			// =====================================
+			// FALLBACK
+			// =====================================
+
+			{
+				match: () => has('grazie', 'thanks', 'thank you', 'thx', 'ty'),
+				it: 'Figurati! Se vuoi approfondire un\'altra funzione di Sprite Locker, chiedimi pure.',
+				en: 'You are welcome! Feel free to ask me about another Sprite Locker feature.'
+			},
+
+			{
+				match: () => has('arrivederci', 'bye', 'goodbye', 'a dopo'),
+				it: 'A presto! Buona collezione!',
+				en: 'See you! Happy collecting!'
+			}
+
+		];
+
+		// Cerca l'intento più specifico nell'elenco.
+		for (const answer of answers) {
+			if (answer.match()) {
+				return answer[lang];
+			}
+		}
+
+		return it
+			? 'Non ho ancora una risposta precisa a questa domanda. Prova a indicarmi il nome della funzione, ad esempio Sprite Garden, Overrides, Dust Calculator, Sprite Studio o Companion. Posso spiegarti come funziona e come si utilizza.'
+			: 'I do not have a precise answer to that question yet. Try mentioning the feature name, such as Sprite Garden, Overrides, Dust Calculator, Sprite Studio or Companion. I can explain how it works and how to use it.';
+	}
+
+	// =====================================
+	// SPRITE ASSISTANT - AZIONI E CONFERME
+	// =====================================
+
+	let pendingAssistantAction = null;
+
+	function getAssistantAction(message) {
+		const text = message.toLowerCase()
+			.normalize('NFD')
+			.replace(/[\u0300-\u036f]/g, '')
+			.replace(/[^\w\s]/g, ' ')
+			.replace(/\s+/g, ' ')
+			.trim();
+
+		const season = document.getElementById('filter-season')?.value;
+
+		const actions = [
+			{
+				id: 'garden',
+				words: ['sprite garden', 'garden', 'giardino'],
+				label: 'Sprite Garden',
+				available: () => true,
+				run: () => openGarden()
+			},
+			{
+				id: 'map',
+				words: ['interactive map', 'mappa interattiva', 'mappa', 'cartina'],
+				label: 'Interactive Map',
+				available: () => true,
+				run: () => openMapModal()
+			},
+			{
+				id: 'overrides',
+				words: ['override list', 'overrides list', 'lista override', 'overrides'],
+				label: 'Overrides List',
+				available: () => season === 'all' || season === '7-4',
+				unavailable: 'La Overrides List è disponibile soltanto in All Seasons oppure Chapter 7 Season 4.',
+				run: () => openOverrideList()
+			},
+			{
+				id: 'winterfest',
+				words: ['winterfest', 'regali di natale', 'regali natalizi', 'christmas gifts'],
+				label: 'Winterfest Gifts',
+				available: () => season === 'all' || season === '8-1',
+				unavailable: 'Winterfest Gifts è disponibile soltanto in All Seasons oppure Chapter 8 Season 1.',
+				run: () => openWinterfestOverlay()
+			},
+			{
+				id: 'codes',
+				words: ['lobby codes', 'lobby code', 'codici lobby'],
+				label: 'Lobby Codes',
+				available: () => season === 'all' || season === '7-4',
+				unavailable: 'Lobby Codes è disponibile soltanto in All Seasons oppure Chapter 7 Season 4.',
+				run: () => openCodesModal()
+			},
+			{
+				id: 'pod',
+				words: ['mastery pod', 'backbling', 'back bling', 'zaino'],
+				label: 'Mastery Pod',
+				available: () => !['6-1', '6-3'].includes(season),
+				unavailable: 'Mastery Pod non è disponibile nelle stagioni legacy di Chapter 6.',
+				run: () => togglePod()
+			},
+			{
+				id: 'studio',
+				words: ['sprite studio', 'studio', 'poster'],
+				label: 'Sprite Studio',
+				available: () => true,
+				run: () => openStudio()
+			},
+			{
+				id: 'dust',
+				words: ['dust calculator', 'sprite dust calculator', 'calcolatrice dust', 'calcolatore dust', 'calcolatrice', 'polvere'],
+				label: 'Sprite Dust Calculator',
+				available: () => true,
+				run: () => openPlanner()
+			},
+			{
+				id: 'stats',
+				words: ['stats', 'statistiche', 'statistica'],
+				label: 'Stats',
+				available: () => true,
+				run: () => openStats()
+			},
+			{
+				id: 'achievements',
+				words: ['achievements', 'achievement', 'obiettivi', 'traguardi'],
+				label: 'Achievements',
+				available: () => true,
+				run: () => openAchievements()
+			},
+			{
+				id: 'history',
+				words: ['collection history', 'history', 'cronologia', 'storico'],
+				label: 'Collection History',
+				available: () => true,
+				run: () => openHistoryOverlay()
+			},
+			{
+				id: 'profile',
+				words: ['profile', 'profilo'],
+				label: 'Profile',
+				available: () => true,
+				run: () => openProfile()
+			},
+			{
+				id: 'treasures',
+				words: ['treasure checklist', 'treasure', 'treasures', 'tesori', 'lista tesori'],
+				label: 'Treasure Checklist',
+				available: () => season === 'all' || season === '7-5',
+				unavailable: 'La Treasure Checklist è disponibile soltanto in All Seasons oppure Chapter 7 Season 5.',
+				run: () => document.getElementById('btn-treasures')?.click()
+			},
+			{
+				id: 'spriteman',
+				words: ['sprite man', 'spriteman', 'minigioco', 'mini gioco', 'pacman', 'pac man'],
+				label: 'Sprite-Man',
+				available: () => true,
+				run: () => openHunt()
+			},
+			{
+				id: 'shortcuts',
+				words: ['shortcuts', 'shortcut', 'scorciatoie', 'tasti rapidi', 'keyboard shortcuts'],
+				label: 'Shortcuts',
+				available: () => true,
+				run: () => toggleShortcutsModal()
+			}
+		];
+
+		return actions.find(action =>
+			action.words.some(word => {
+				const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+				return new RegExp('(^|\\s)' + escaped + '(?=\\s|$)', 'i').test(text);
+			})
+		) || null;
+	}
+
+	function isAssistantYes(message) {
+		return /^(si|sì|yes|certo|ok|okay|va bene|procedi|apri|aprila|aprilo|fallo|confermo)[!. ]*$/i.test(message.trim());
+	}
+
+	function isAssistantNo(message) {
+		return /^(no|no grazie|annulla|lascia stare|non importa|non farlo)[!. ]*$/i.test(message.trim());
+	}
+	
+	function isExplicitOpenRequest(message) {
+		return /\b(apri|aprimi|aprilo|aprila|aprirlo|aprirla|aprirli|aprirle|apriamo|aprir|fammi vedere|mostrami|portami|vai a|vai al|vai alla|puoi aprire|puoi aprirmi|mi apri|me lo apri|me la apri|vorrei aprire|open|open it|show me|take me to|launch)\b/i.test(
+			message.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+		);
+	}
+
+	function executeAssistantAction(action) {
+		if (!action || !action.available()) return false;
+
+		action.run();
+		return true;
+	}
+
+    // =====================================
+    // INVIO DEL MESSAGGIO
+    // =====================================
+
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+
+        const question = input.value.trim();
+
+        if (!question) return;
+
+        addMessage(question, 'user');
+
+        input.value = '';
+        input.focus({ preventScroll: true });
+
+        const sendButton = form.querySelector('button');
+
+		input.disabled = true;
+		sendButton.disabled = true;
+
+		const typing = showTyping();
+
+		setTimeout(() => {
+
+			typing.remove();
+
+			let response;
+
+			const language = getAssistantLanguage(question);
+			const italian = language === 'it';
+
+			// =====================================
+			// RISPOSTA A UNA CONFERMA
+			// =====================================
+
+			if (pendingAssistantAction && isAssistantYes(question)) {
+
+				const action = pendingAssistantAction;
+				pendingAssistantAction = null;
+
+				if (executeAssistantAction(action)) {
+					response = italian
+						? `Perfetto! Ho aperto ${action.label}.`
+						: `Done! I opened ${action.label}.`;
+				} else {
+					response = italian
+						? 'Non posso aprire questa sezione con la stagione attualmente selezionata.'
+						: 'I cannot open this section with the currently selected season.';
+				}
+
+			} else if (pendingAssistantAction && isAssistantNo(question)) {
+
+				pendingAssistantAction = null;
+
+				response = italian
+					? 'Nessun problema! Non apro nulla.'
+					: 'No problem! I will not open anything.';
+
+			// =====================================
+			// NUOVA RICHIESTA
+			// =====================================
+
+			} else {
+
+				// Una nuova domanda annulla un'eventuale conferma precedente.
+				pendingAssistantAction = null;
+
+				const action = getAssistantAction(question);
+				const explicitOpen = isExplicitOpenRequest(question);
+
+				if (action && explicitOpen) {
+
+					// L'utente vuole direttamente aprire una sezione.
+					if (!action.available()) {
+
+						response = italian
+							? (action.unavailable || 'Questa funzione non è disponibile nella stagione selezionata.')
+							: 'This feature is not available in the selected season.';
+
+					} else {
+
+						executeAssistantAction(action);
+
+						response = italian
+							? `Perfetto! Ho aperto ${action.label}.`
+							: `Done! I opened ${action.label}.`;
+					}
+
+				} else {
+
+					// Prima di tutto, spiega sempre la funzionalità.
+					response = getAssistantResponse(question);
+
+					// Se la funzionalità è riconosciuta e può essere aperta,
+					// propone l'apertura DOPO la spiegazione.
+					if (action && action.available()) {
+
+						pendingAssistantAction = action;
+
+						response += italian
+							? `\n\nVuoi che ti apra ${action.label}? Rispondi Sì per confermare oppure No per annullare.`
+							: `\n\nWould you like me to open ${action.label}? Reply Yes to confirm or No to cancel.`;
+
+					}
+				}
+			}
+
+			addMessage(response, 'bot');
+
+			input.disabled = false;
+			sendButton.disabled = false;
+
+			input.focus({ preventScroll: true });
+			scrollToBottom();
+
+		}, 350);
+    });
+
+    // =====================================
+    // RIPRISTINO POSIZIONE PANNELLO
+    // =====================================
+
+    function restorePosition() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(POSITION_KEY));
+
+            if (!saved ||
+                !Number.isFinite(saved.left) ||
+                !Number.isFinite(saved.top)) return;
+
+            const maxLeft = window.innerWidth - panel.offsetWidth;
+            const maxTop = window.innerHeight - panel.offsetHeight;
+
+            panel.style.left = Math.max(0, Math.min(maxLeft, saved.left)) + 'px';
+            panel.style.top = Math.max(0, Math.min(maxTop, saved.top)) + 'px';
+            panel.style.bottom = 'auto';
+
+        } catch (error) {}
+    }
+
+    restorePosition();
+
+    // =====================================
+    // TRASCINAMENTO
+    // =====================================
+
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+
+    drag.addEventListener('pointerdown', event => {
+
+        if (event.target.closest('button')) return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+        dragging = true;
+
+        const rect = panel.getBoundingClientRect();
+
+        startX = event.clientX;
+        startY = event.clientY;
+        startLeft = rect.left;
+        startTop = rect.top;
+
+        drag.setPointerCapture(event.pointerId);
+    });
+
+    drag.addEventListener('pointermove', event => {
+
+        if (!dragging) return;
+
+        const maxLeft = window.innerWidth - panel.offsetWidth;
+        const maxTop = window.innerHeight - panel.offsetHeight;
+
+        const left = Math.max(0, Math.min(
+            maxLeft,
+            startLeft + event.clientX - startX
+        ));
+
+        const top = Math.max(0, Math.min(
+            maxTop,
+            startTop + event.clientY - startY
+        ));
+
+        panel.style.left = left + 'px';
+        panel.style.top = top + 'px';
+        panel.style.bottom = 'auto';
+    });
+
+    function stopDragging() {
+
+        if (!dragging) return;
+
+        dragging = false;
+
+        const rect = panel.getBoundingClientRect();
+
+        try {
+            localStorage.setItem(POSITION_KEY, JSON.stringify({
+                left: rect.left,
+                top: rect.top
+            }));
+        } catch (error) {}
+    }
+
+    drag.addEventListener('pointerup', stopDragging);
+    drag.addEventListener('pointercancel', stopDragging);
+
+    window.addEventListener('resize', () => {
+        if (panel.style.left && panel.style.top) {
+            const rect = panel.getBoundingClientRect();
+
+            panel.style.left = Math.max(
+                0,
+                Math.min(window.innerWidth - panel.offsetWidth, rect.left)
+            ) + 'px';
+
+            panel.style.top = Math.max(
+                0,
+                Math.min(window.innerHeight - panel.offsetHeight, rect.top)
+            ) + 'px';
+        }
+    });
+
+})();
 
 // --- VOLUME GLOBALE (audio + video) ---
 
@@ -21870,6 +23603,8 @@ function renderStamps() {
 
 const TRANSLATIONS = {
     it: {
+	    settings_sprite_assistant: "Sprite Assistant",
+		settings_sprite_assistant_desc: "Attiva o disattiva lo Sprite Assistant.",
         banner_sub: "LA MIA COLLEZIONE DI SPIRITELLI",
 		history_title: "CRONOLOGIA COLLEZIONE",
 		touch_footer_override: "Tap sul footer · C7S4",
@@ -22655,6 +24390,8 @@ const TRANSLATIONS = {
     },
 
     en: {
+		settings_sprite_assistant: "Sprite Assistant",
+		settings_sprite_assistant_desc: "Enable or disable the floating Sprite Assistant.",
         banner_sub: "MY SPRITE COLLECTION",
 		history_title: "COLLECTION HISTORY",
 		touch_footer_override: "Tap footer · C7S4",
@@ -23437,6 +25174,8 @@ const TRANSLATIONS = {
 	},
 
     es: {
+		settings_sprite_assistant: "Sprite Assistant",
+		settings_sprite_assistant_desc: "Activa o desactiva el Sprite Assistant flotante.",
         banner_sub: "MI COLECCIÓN DE SPRITES",
 		history_title: "HISTORIAL DE LA COLECCIÓN",
 		touch_footer_override: "Tocar el pie de página · C7S4",
@@ -24123,10 +25862,10 @@ const TRANSLATIONS = {
 		shortcut_studio: "Abrir Sprite Studio",
 		marker_cat_npcs: "👥 Personajes",
 		sm_hunt_level_1: "Inicio",
-    					sm_hunt_level_2: "Cruce",
-    					sm_hunt_level_3: "Pilares",
-    					sm_hunt_level_4: "Laberinto",
-    					sm_hunt_level_5: "Caos",
+		sm_hunt_level_2: "Cruce",
+		sm_hunt_level_3: "Pilares",
+		sm_hunt_level_4: "Laberinto",
+		sm_hunt_level_5: "Caos",
 		season_7_5: "Capítulo 7 T5 - Cazadores de Tesoros",
 		season_8_1: "Capítulo 8 T1 - INFINIDO",
 		banner_title_season5: "CAPÍTULO 7 • TEMPORADA 5",
@@ -24220,6 +25959,8 @@ const TRANSLATIONS = {
 	},
 
     fr: {
+		settings_sprite_assistant: "Sprite Assistant",
+		settings_sprite_assistant_desc: "Activer ou désactiver le Sprite Assistant flottant.",
         banner_sub: "MA COLLECTION DE SPRITES",
 		history_title: "HISTORIQUE DE LA COLLECTION",
 		touch_footer_override: "Toucher le pied de page · C7S4",
@@ -42608,6 +44349,7 @@ body.retro-mode #line-color-selector {
         width: 100%;
     }
 }
+
 </style>
 <script>
 
