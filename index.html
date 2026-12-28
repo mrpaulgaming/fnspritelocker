@@ -13624,6 +13624,289 @@ body.retro-mode .filter-custom-option[aria-selected="true"] {
     }
 }
 
+/* =====================================
+   SPRITE MUSIC
+===================================== */
+
+.music-modal-content {
+    width: min(540px, 94vw);
+    max-width: 540px;
+    max-height: 88vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.music-modal-content::-webkit-scrollbar {
+    display: none;
+}
+
+.music-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.music-title {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.music-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.music-player {
+    padding: 20px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(80,120,190,.17), rgba(30,40,65,.35));
+    border: 1px solid rgba(120,170,255,.16);
+    text-align: center;
+}
+
+.music-cover {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    background: rgba(0,0,0,.2);
+}
+
+.music-cover img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.music-now-playing {
+    color: var(--primary, #4FC3FF);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.music-current-name {
+    font-size: 20px;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+.music-current-artist {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin: 20px 0 12px;
+}
+
+.music-controls button {
+    border: 0;
+    background: transparent;
+    width: 39px;
+    height: 39px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .2s ease, opacity .2s ease;
+}
+
+.music-controls button:hover {
+    transform: scale(1.13);
+}
+
+.music-controls button img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+}
+
+#music-play-pause {
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+}
+
+#music-play-pause img {
+    width: 34px;
+    height: 34px;
+}
+
+#music-loop.active,
+#music-shuffle.active {
+    filter: drop-shadow(0 0 5px var(--primary, #4FC3FF));
+}
+
+.music-status {
+    font-size: 11px;
+    color: var(--muted);
+    min-height: 16px;
+}
+
+.music-volume {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.music-volume img {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+}
+
+.music-volume input {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-volume span {
+    min-width: 38px;
+    text-align: right;
+    color: #4FC3FF;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.music-library-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 22px 2px 12px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+#music-favorites-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#music-favorites-filter img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+#music-favorites-filter.active {
+    color: #ff4d91;
+}
+
+.music-track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.music-track {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,.035);
+    color: inherit;
+    text-align: left;
+}
+
+.music-track.active {
+    border-color: rgba(79,195,255,.35);
+    background: rgba(79,195,255,.09);
+}
+
+.music-track-cover {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.music-track-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.music-track-info strong {
+    font-size: 13px;
+}
+
+.music-track-info small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.music-track-like {
+    width: 35px;
+    height: 35px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.music-track-like {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.music-track-like img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    filter: none;
+}
+
+.music-track-like.is-favorite img {
+    filter: drop-shadow(0 0 5px rgba(255, 55, 110, .7));
+}
+
+.music-track-like:hover {
+    transform: scale(1.13);
+}
+
+@media (max-width: 600px) {
+    .music-modal-content {
+        width: 94vw;
+        padding: 14px !important;
+    }
+
+    .music-controls {
+        gap: 7px;
+    }
+}
+
 </style>
 
 </head>
@@ -14797,6 +15080,10 @@ body.retro-mode select option {
                         <span>U</span>
                         <span style="color:var(--muted);" data-i18n="shortcut_music">Play/Pause SFX</span>
                     </div>
+					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+						<span>K</span>
+						<span style="color:var(--muted);" data-i18n="shortcut_music_player">Open Sprite Music</span>
+					</div>
                     <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
                         <span>Shift + M</span>
                         <span style="color:var(--muted);" data-i18n="shortcut_mastered">Toggle Mastered</span>
@@ -14849,10 +15136,10 @@ body.retro-mode select option {
 						<span>O</span>
 						<span style="color:var(--muted);" data-i18n="shortcut_overrides">Open Overrides list</span>
 					</div>
-                                        <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
-                        			<span>T</span>
-                        			<span style="color:var(--muted);" data-i18n="shortcut_secret">Secret Overlay (C7S5 only)</span>
-                    			</div>
+					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+						<span>T</span>
+						<span style="color:var(--muted);" data-i18n="shortcut_secret">Secret Overlay (C7S5 only)</span>
+					</div>
 					<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
 						<span>Y</span>
 						<span style="color:var(--muted);" data-i18n="shortcut_lobby_codes">Open Lobby Codes (S4)</span>
@@ -15607,6 +15894,76 @@ body.retro-mode select option {
 
 </video>
 
+<!-- SPRITE MUSIC MODAL -->
+
+<div id="music-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" style="display:none;">
+    <div class="modal music-modal-content" role="document">
+
+        <div class="music-header">
+            <div>
+                <div class="music-title">🎵 Sprite Music</div>
+                <div class="music-subtitle" data-i18n="music_subtitle">Your personal music collection</div>
+            </div>
+            <button id="music-close" class="btn-adaptive ghost" type="button">✕</button>
+        </div>
+
+        <div class="music-player">
+
+            <div class="music-cover">
+                <img id="music-cover-img" src="assets/icons/boombox.png" alt="">
+            </div>
+
+            <div class="music-now-playing">NOW PLAYING</div>
+            <div id="music-track-name" class="music-current-name">Sprite Lobby</div>
+            <div id="music-track-artist" class="music-current-artist">Fortnite Sprite Locker</div>
+
+            <div class="music-controls">
+                <button id="music-shuffle" type="button" title="Shuffle">
+                    <img src="assets/icons/shuffle.png" alt="Shuffle">
+                </button>
+
+                <button id="music-previous" type="button" title="Previous">
+                    <img src="assets/icons/rewind.png" alt="Previous">
+                </button>
+
+                <button id="music-play-pause" type="button" title="Play / Pause">
+                    <img id="music-play-icon" src="assets/icons/play.png" alt="Play">
+                </button>
+
+                <button id="music-next" type="button" title="Next">
+                    <img src="assets/icons/forward.png" alt="Next">
+                </button>
+
+                <button id="music-loop" type="button" title="Loop">
+                    <img src="assets/icons/loop.png" alt="Loop">
+                </button>
+            </div>
+
+            <div id="music-status" class="music-status">
+                Select a track to listen.
+            </div>
+
+            <div class="music-volume">
+                <img src="assets/icons/volume.png" alt="Volume">
+                <input type="range" id="music-volume-slider" min="0" max="1" step="0.01" value="0.1">
+                <span id="music-volume-label">10%</span>
+            </div>
+
+        </div>
+
+        <div class="music-library-heading">
+            <span>YOUR LIBRARY</span>
+            <button id="music-favorites-filter" type="button">
+                <img src="assets/icons/fav.png" alt="">
+                Favorites
+            </button>
+        </div>
+
+        <div id="music-track-list" class="music-track-list"></div>
+
+    </div>
+</div>
+
 <!-- SETTINGS MODAL -->
 
 <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
@@ -15615,18 +15972,6 @@ body.retro-mode select option {
             <span style="font-weight:800; font-size:20px;" data-i18n="settings_title">⚙️ Settings</span>
             <button id="settings-close" class="btn-adaptive ghost">✕</button>
         </div>
-
-        <!-- VOLUME -->
-
-        <div style="margin-bottom:20px;">
-			<label style="display:block; font-weight:700; margin-bottom:12px;" data-i18n="volume_label">🔊 Volume</label>
-
-			<div style="display:flex; align-items:center; gap:14px;">
-				<input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.1">
-
-				<span id="volume-label" style="font-size:13px; font-weight:800; color:#4FC3FF; min-width:38px; text-align:right;">10%</span>
-			</div>
-		</div>
 
 	   <!-- SPRITE ASSISTANT TOGGLE -->
 
@@ -17839,9 +18184,6 @@ document.getElementById('settings-modal').addEventListener('click', function(e) 
 
 // --- VOLUME GLOBALE (audio + video) ---
 
-const volumeSlider = document.getElementById('volume-slider');
-const volumeLabel = document.getElementById('volume-label');
-
 function updateVolumeSlider(value) {
     volumeSlider.style.setProperty(
         '--volume-progress',
@@ -17868,25 +18210,35 @@ function applyVolumeToAll(volume) {
 
 // Carica il volume salvato all'avvio
 
+const musicVolumeSlider = document.getElementById('music-volume-slider');
+const musicVolumeLabel = document.getElementById('music-volume-label');
+
 const savedVolume = parseFloat(localStorage.getItem('sfx_volume')) || 0.1;
-volumeSlider.value = savedVolume;
-updateVolumeSlider(savedVolume);
+
+musicVolumeSlider.value = savedVolume;
+musicVolumeLabel.textContent = Math.round(savedVolume * 100) + '%';
+
 applyVolumeToAll(savedVolume);
-volumeLabel.textContent = Math.round(savedVolume * 100) + '%';
 
-// Quando l'utente muove lo slider
+musicVolumeSlider.addEventListener('input', function() {
+    const value = parseFloat(this.value);
 
-volumeSlider.addEventListener('input', function() {
-    const val = parseFloat(this.value);
-	updateVolumeSlider(val);
-    applyVolumeToAll(val);
-    volumeLabel.textContent = Math.round(val * 100) + '%';
-    localStorage.setItem('sfx_volume', val);
-    if (val === 0) {
-        document.querySelectorAll('audio').forEach(a => {
-            try { a.pause(); a.currentTime = 0; } catch(e){}
-        });
+    musicVolumeLabel.textContent = Math.round(value * 100) + '%';
+
+    const volumeIcon = document.querySelector('.music-volume img');
+
+    if (volumeIcon) {
+        volumeIcon.src = value <= 0.01
+            ? 'assets/icons/volume.png'
+            : value <= 0.33
+                ? 'assets/icons/volume.png'
+                : value <= 0.66
+                    ? 'assets/icons/volume1.png'
+                    : 'assets/icons/volume2.png';
     }
+
+    applyVolumeToAll(value);
+    localStorage.setItem('sfx_volume', value);
 });
 
 const companionToggle = document.getElementById('companion-toggle');
@@ -19477,6 +19829,406 @@ function stopHuntMusic() {
 let musicPlaying = false;
 const musicBtn = document.getElementById('music-toggle');
 
+/* =====================================
+   SPRITE MUSIC LIBRARY
+===================================== */
+
+const MUSIC_TRACKS = [
+    {
+        id: 'lobby',
+        title: 'Sprite Lobby',
+        artist: 'Fortnite Sprite Locker',
+        cover: 'assets/icons/boombox.png',
+        src: 'assets/audios/lobby-music.mp3'
+    },
+    {
+        id: 'symbolism',
+        title: 'Symbolism',
+        artist: 'Electro-Light',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/symbolism.mp3'
+    },
+    {
+        id: 'invincible',
+        title: 'Invincible',
+        artist: 'DEAF KEV',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/invincible.mp3'
+    },
+    {
+        id: 'my-heart',
+        title: 'My Heart',
+        artist: 'Different Heaven, EH!DE',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/my-heart.mp3'
+    },
+    {
+        id: 'sky-high',
+        title: 'Sky High',
+        artist: 'Elektronomia',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/sky-high.mp3'
+    },
+    {
+        id: 'mortals',
+        title: 'Mortals',
+        artist: 'Warriyo, Laura Brehm',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/mortals.mp3'
+    },
+    {
+        id: 'heroes-tonight',
+        title: 'Heroes Tonight',
+        artist: 'Janji, Johnning',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/heroes-tonight.mp3'
+    },
+    {
+        id: 'blank',
+        title: 'Blank',
+        artist: 'Disfigure',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/blank.mp3'
+    },
+    {
+        id: 'on-and-on',
+        title: 'On & On',
+        artist: 'Cartoon, Jéja, Daniel Levi',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/oneon.mp3'
+    },
+    {
+        id: 'why-we-lose',
+        title: 'Why We Lose',
+        artist: 'Cartoon, Jéja, Coleman Trapp',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/why-we-lose.mp3'
+    },
+    {
+        id: 'fearless',
+        title: 'Fearless Pt. II',
+        artist: 'Lost Sky, Chris Linton',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/fearless.mp3'
+    },
+    {
+        id: 'feel-good',
+        title: 'Feel Good',
+        artist: 'Syn Cole',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/feel-good.mp3'
+    },
+	{
+        id: 'everything',
+        title: 'Everything',
+        artist: 'Diamond Eyes',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/everything.mp3'
+    },
+    {
+        id: 'firefly',
+        title: 'Firefly',
+        artist: 'Jim Yosef',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/firefly.mp3'
+    },
+    {
+        id: 'royalty',
+        title: 'Royalty',
+        artist: 'Egzod, Maestro Chives, Neoni',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/royalty.mp3'
+    },
+    {
+        id: 'nekozilla',
+        title: 'Nekozilla',
+        artist: 'Different Heaven',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/nekozilla.mp3'
+    },
+    {
+        id: 'invisible',
+        title: 'Invisible',
+        artist: 'Julius Dreisig, Zeus X Crona',
+        cover: 'assets/icons/player.png',
+        src: 'assets/audios/invisible.mp3'
+    }
+];
+
+let currentMusicTrack = 'lobby';
+let musicFavorites = JSON.parse(
+    localStorage.getItem('spriteMusicFavorites') || '[]'
+);
+let musicFavoritesOnly = false;
+let musicShuffle = false;
+
+const musicModal = document.getElementById('music-modal');
+const musicTrackList = document.getElementById('music-track-list');
+const musicStatus = document.getElementById('music-status');
+const musicPlayIcon = document.getElementById('music-play-icon');
+
+function getMusicTrack(id) {
+    return MUSIC_TRACKS.find(track => track.id === id);
+}
+
+function saveMusicFavorites() {
+    localStorage.setItem(
+        'spriteMusicFavorites',
+        JSON.stringify(musicFavorites)
+    );
+}
+
+function renderMusicLibrary() {
+    musicTrackList.innerHTML = '';
+
+    const tracks = MUSIC_TRACKS.filter(track =>
+        !musicFavoritesOnly || musicFavorites.includes(track.id)
+    );
+
+    tracks.forEach(track => {
+        const isFavorite = musicFavorites.includes(track.id);
+        const isActive = currentMusicTrack === track.id;
+
+        const item = document.createElement('div');
+        item.className = 'music-track' + (isActive ? ' active' : '');
+
+        const selectButton = document.createElement('button');
+        selectButton.type = 'button';
+        selectButton.className = 'music-track';
+        selectButton.style.flex = '1';
+        selectButton.style.minWidth = '0';
+        selectButton.style.padding = '0';
+        selectButton.style.border = '0';
+        selectButton.style.background = 'transparent';
+        selectButton.style.display = 'flex';
+        selectButton.style.alignItems = 'center';
+        selectButton.style.gap = '11px';
+        selectButton.style.color = 'inherit';
+        selectButton.style.textAlign = 'left';
+
+        const cover = document.createElement('img');
+        cover.className = 'music-track-cover';
+        cover.src = track.cover;
+        cover.alt = '';
+
+        const info = document.createElement('span');
+        info.className = 'music-track-info';
+
+        const title = document.createElement('strong');
+        title.textContent = track.title;
+
+        const artist = document.createElement('small');
+        artist.textContent = track.artist;
+
+        info.append(title, artist);
+        selectButton.append(cover, info);
+
+        selectButton.addEventListener('click', () => {
+            selectMusicTrack(track.id);
+        });
+
+        const likeButton = document.createElement('button');
+        likeButton.type = 'button';
+        likeButton.className = 'music-track-like';
+        likeButton.title = isFavorite ? 'Remove from favorites' : 'Add to favorites';
+		likeButton.classList.toggle('is-favorite', isFavorite);
+
+        const likeIcon = document.createElement('img');
+        likeIcon.src = isFavorite
+            ? 'assets/icons/fav2.png'
+            : 'assets/icons/fav.png';
+        likeIcon.alt = isFavorite ? 'Liked' : 'Like';
+
+        likeButton.appendChild(likeIcon);
+
+        likeButton.addEventListener('click', () => {
+            if (musicFavorites.includes(track.id)) {
+                musicFavorites = musicFavorites.filter(id => id !== track.id);
+            } else {
+                musicFavorites.push(track.id);
+            }
+
+            saveMusicFavorites();
+            renderMusicLibrary();
+        });
+
+        item.append(selectButton, likeButton);
+        musicTrackList.appendChild(item);
+    });
+
+    if (tracks.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'music-status';
+        empty.textContent = 'No favorite tracks yet.';
+        musicTrackList.appendChild(empty);
+    }
+}
+
+function updateMusicPlayer() {
+    const track = getMusicTrack(currentMusicTrack);
+    if (!track) return;
+
+    document.getElementById('music-track-name').textContent = track.title;
+    document.getElementById('music-track-artist').textContent = track.artist;
+    document.getElementById('music-cover-img').src = track.cover;
+
+	const volumeSlider = document.getElementById('music-volume-slider');
+	const volumeValue = parseFloat(volumeSlider.value);
+
+	const volumeIcon = document.querySelector('.music-volume img');
+
+	if (volumeIcon) {
+		volumeIcon.src = volumeValue <= 0
+			? 'assets/icons/volume.png'
+			: volumeValue <= 0.33
+				? 'assets/icons/volume.png'
+				: volumeValue <= 0.66
+					? 'assets/icons/volume1.png'
+					: 'assets/icons/volume2.png';
+	}
+    const playing = !audio.paused && musicPlaying;
+
+    musicPlayIcon.src = playing
+        ? 'assets/icons/pause.png'
+        : 'assets/icons/play.png';
+
+    musicPlayIcon.alt = playing ? 'Pause' : 'Play';
+
+    renderMusicLibrary();
+}
+
+function selectMusicTrack(id) {
+    const track = getMusicTrack(id);
+    if (!track) return;
+
+    currentMusicTrack = id;
+
+    audio.pause();
+    musicPlaying = false;
+
+    if (!track.src) {
+        musicStatus.textContent = 'Demo track — MP3 not added yet.';
+        updateMusicPlayer();
+        return;
+    }
+
+    audio.src = track.src;
+    audio.load();
+
+    if (soundEffectsEnabled) {
+        audio.play().then(() => {
+            musicPlaying = true;
+            updateMusicPlayer();
+        }).catch(() => {
+            musicStatus.textContent = 'Playback could not be started.';
+            updateMusicPlayer();
+        });
+    } else {
+        musicStatus.textContent = 'Activate SFX to play music.';
+        updateMusicPlayer();
+    }
+}
+
+function openMusicModal() {
+    musicModal.style.display = 'flex';
+    musicModal.setAttribute('aria-hidden', 'false');
+    updateMusicPlayer();
+}
+
+function closeMusicModal() {
+    musicModal.style.display = 'none';
+    musicModal.setAttribute('aria-hidden', 'true');
+}
+
+document.getElementById('music-close').addEventListener('click', closeMusicModal);
+
+musicModal.addEventListener('click', event => {
+    if (event.target === musicModal) closeMusicModal();
+});
+
+document.getElementById('music-play-pause').addEventListener('click', async () => {
+    const track = getMusicTrack(currentMusicTrack);
+
+    if (!soundEffectsEnabled) {
+        musicStatus.textContent = 'Activate SFX to play music.';
+        return;
+    }
+
+    if (!track || !track.src) {
+        musicStatus.textContent = 'This demo track does not have an MP3 yet.';
+        return;
+    }
+
+    if (!audio.paused) {
+        audio.pause();
+        musicPlaying = false;
+    } else {
+        try {
+            await audio.play();
+            musicPlaying = true;
+        } catch (error) {
+            musicStatus.textContent = 'Playback could not be started.';
+        }
+    }
+
+    updateMusicPlayer();
+});
+
+function playNextMusicTrack(direction = 1) {
+    const currentIndex = MUSIC_TRACKS.findIndex(
+        track => track.id === currentMusicTrack
+    );
+
+    let nextIndex;
+
+    if (musicShuffle && MUSIC_TRACKS.length > 1) {
+        do {
+            nextIndex = Math.floor(Math.random() * MUSIC_TRACKS.length);
+        } while (nextIndex === currentIndex);
+    } else {
+        nextIndex = (currentIndex + direction + MUSIC_TRACKS.length)
+            % MUSIC_TRACKS.length;
+    }
+
+    selectMusicTrack(MUSIC_TRACKS[nextIndex].id);
+}
+
+document.getElementById('music-next').addEventListener('click', () => {
+    playNextMusicTrack(1);
+});
+
+document.getElementById('music-previous').addEventListener('click', () => {
+    playNextMusicTrack(-1);
+});
+
+document.getElementById('music-shuffle').addEventListener('click', function() {
+    musicShuffle = !musicShuffle;
+    this.classList.toggle('active', musicShuffle);
+});
+
+document.getElementById('music-loop').addEventListener('click', function() {
+    audio.loop = !audio.loop;
+    this.classList.toggle('active', audio.loop);
+});
+
+document.getElementById('music-favorites-filter').addEventListener('click', function() {
+    musicFavoritesOnly = !musicFavoritesOnly;
+    this.classList.toggle('active', musicFavoritesOnly);
+    renderMusicLibrary();
+});
+
+audio.addEventListener('ended', () => {
+    if (!audio.loop) {
+        playNextMusicTrack(1);
+    }
+});
+
+audio.addEventListener('play', updateMusicPlayer);
+audio.addEventListener('pause', updateMusicPlayer);
+
+renderMusicLibrary();
+updateMusicPlayer();
+
 /* ---------- SFX CON DUCKING DELLA MUSICA ---------- */
 
 let _bgMusicRestoreVolume = null;
@@ -19568,6 +20320,7 @@ musicBtn.addEventListener('click', async () => {
         soundEffectsEnabled = false;
         animationsEnabled = false;
         musicBtn.textContent = '🔇 SFX';
+		updateMusicPlayer();
         document.querySelectorAll('video').forEach(v => { try { v.pause(); } catch(e){} });
         hideVideo();
         return;
@@ -19575,6 +20328,7 @@ musicBtn.addEventListener('click', async () => {
 
     // ===== TURN ON =====
 
+	const selectedTrack = getMusicTrack(currentMusicTrack);
     const userVol = parseFloat(localStorage.getItem('sfx_volume')) || 0.1;
     const vol = userVol > 0 ? Math.max(0.1, userVol) : 0.1;
     const huntOverlay = document.getElementById('hunt-overlay');
@@ -19588,15 +20342,26 @@ musicBtn.addEventListener('click', async () => {
             musicPlaying = false;
         } else {
 
-            // Lobby normale
+			// Lobby o traccia selezionata
 
-            audio.volume = vol;
-            await audio.play();
-            musicPlaying = true;
-        }
+			if (selectedTrack && selectedTrack.src) {
+				audio.volume = vol;
+
+				if (audio.src !== new URL(selectedTrack.src, document.baseURI).href) {
+					audio.src = selectedTrack.src;
+					audio.load();
+				}
+
+				await audio.play();
+				musicPlaying = true;
+			} else {
+				musicPlaying = false;
+			}
+		}
         soundEffectsEnabled = true;
         animationsEnabled = true;
         musicBtn.textContent = '🔊 SFX';
+		updateMusicPlayer();
         const sp = SPRITES[currentIndex];
         if (sp && !gridMode && selectedVariant === 'basic') {
             videoIndex[sp.id] = 0;
@@ -19608,6 +20373,7 @@ musicBtn.addEventListener('click', async () => {
         soundEffectsEnabled = false;
         animationsEnabled = false;
         musicBtn.textContent = '🔇 SFX';
+		updateMusicPlayer();
         hideVideo();
     }
 });
@@ -23603,6 +24369,13 @@ function renderStamps() {
 
 const TRANSLATIONS = {
     it: {
+		shortcut_music_player: "Apri Sprite Music",
+		music_menu: "Musica",
+		music_title: "🎵 Sprite Music",
+		music_subtitle: "La tua collezione musicale di Fortnite",
+		music_now_playing: "IN RIPRODUZIONE",
+		music_library: "LA TUA LIBRERIA",
+		music_sfx_required: "La musica segue l'impostazione SFX.",
 	    settings_sprite_assistant: "Sprite Assistant",
 		settings_sprite_assistant_desc: "Attiva o disattiva lo Sprite Assistant.",
         banner_sub: "LA MIA COLLEZIONE DI SPIRITELLI",
@@ -24390,6 +25163,7 @@ const TRANSLATIONS = {
     },
 
     en: {
+		shortcut_music_player: "Open Sprite Music",
 		settings_sprite_assistant: "Sprite Assistant",
 		settings_sprite_assistant_desc: "Enable or disable the floating Sprite Assistant.",
         banner_sub: "MY SPRITE COLLECTION",
@@ -25174,6 +25948,7 @@ const TRANSLATIONS = {
 	},
 
     es: {
+		shortcut_music_player: "Abrir Sprite Musica",
 		settings_sprite_assistant: "Sprite Assistant",
 		settings_sprite_assistant_desc: "Activa o desactiva el Sprite Assistant flotante.",
         banner_sub: "MI COLECCIÓN DE SPRITES",
@@ -25959,6 +26734,7 @@ const TRANSLATIONS = {
 	},
 
     fr: {
+		shortcut_music_player: "Ouvrir Sprite Music",
 		settings_sprite_assistant: "Sprite Assistant",
 		settings_sprite_assistant_desc: "Activer ou désactiver le Sprite Assistant flottant.",
         banner_sub: "MA COLLECTION DE SPRITES",
@@ -30751,6 +31527,16 @@ document.addEventListener('keydown', e=>{
     return;
   }
   
+  // K → Open / Close Sprite Music
+
+if (e.key.toLowerCase() === 'k' && !e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey && !e.repeat) {
+    if (!isAnyModalOpen()) {
+        e.preventDefault();
+        openMusicModal();
+    }
+    return;
+}
+
   // Blocca le shortcut globali quando un overlay è aperto
 if (
     isAnyModalOpen() &&
@@ -30945,6 +31731,16 @@ if (
 
   if (e.key === 'Escape') {
 
+	  // Chiudi Sprite Music
+
+      const musicModal = document.getElementById('music-modal');
+
+      if (musicModal && musicModal.style.display === 'flex') {
+          closeMusicModal();
+          e.preventDefault();
+          return;
+      }
+	  
       // Chiudi codici
 
 	  const codesModal = document.getElementById('codes-modal');
@@ -31021,14 +31817,14 @@ if (
 		return;
 	  }
 
-// Chiudi treasures overlay
+	// Chiudi treasures overlay
 
-const secretOverlay = document.getElementById('secret-overlay');
-if (secretOverlay && secretOverlay.classList.contains('active')) {
-    closeSecretOverlay();
-    e.preventDefault();
-    return;
-}
+	const secretOverlay = document.getElementById('secret-overlay');
+	if (secretOverlay && secretOverlay.classList.contains('active')) {
+		closeSecretOverlay();
+		e.preventDefault();
+		return;
+	}
 
 	  // Shortcuts modal
 
